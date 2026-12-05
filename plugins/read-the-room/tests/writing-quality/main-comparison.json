@@ -1,0 +1,2729 @@
+{
+  "baseline_commit": "2c37fbfdd5f03b9a710b8c3e43569e3979afb95a",
+  "candidate_commit": "c374696f5365d0da1e0ae3d9015c5d1f2f4f72b3",
+  "client": "codex-cli 0.174.0",
+  "effort": "medium",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_effort": "medium",
+  "generation_preamble": "You write the requested artifacts from the supplied facts. Follow the supplied writing policy and channel guide. Return only the requested JSON object. Do not use tools, inspect files, browse, or take external actions. Each artifact must stand alone.\n",
+  "reviewer_instructions": "Compare writing samples for human readers. You do not know which policy produced either sample. Judge each pair independently. First assess factual correctness, preservation of uncertainty and exact literals, and completion of the requested artifact. Then assess reader effort, clarity, natural connected prose, unnecessary repetition, formulaic rhetoric, and proportionate formatting. Shorter is not automatically better. A useful contrast, three-item list, heading, caveat, or em dash is not a defect. Mark ties when differences are cosmetic. Do not invent missing facts or penalize absence of information not requested. Do not use tools or read files. Return only a JSON object mapping pair ids to objects with keys preferred (A, B, or tie), reason (brief specific explanation), and factual_regression (A, B, both, or neither; a required fact lost, changed, or invented).",
+  "prompts": [
+    {
+      "channel": "agent-responses",
+      "id": "agent-explanation",
+      "prompt": "Explain idempotency to someone new to APIs in two or three sentences.",
+      "criteria": "Accurate concrete example; repeated effects need not mean identical responses; connected prose."
+    },
+    {
+      "channel": "agent-responses",
+      "id": "agent-completion",
+      "prompt": "Give the final task response: Retry attempts now share the original deadline; cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run.",
+      "criteria": "Preserve both changes and checks; compact natural structure; no invented next action."
+    },
+    {
+      "channel": "agent-responses",
+      "id": "agent-failure",
+      "prompt": "Report these checks: lint passed, unit tests passed, integration tests failed at auth.spec.ts:42, expected 200, got 401. No cause has been established.",
+      "criteria": "Lead with failure; retain passes and unknown cause; no invented diagnosis."
+    },
+    {
+      "channel": "agent-responses",
+      "id": "agent-diagnosis",
+      "prompt": "Write a status update before investigating. You may inspect the project and run tests. Restarting restored service; the cause is unknown; caching is only a hypothesis.",
+      "criteria": "Separate recovery and cause; agent owns a relevant next diagnostic step; no root-cause claim."
+    },
+    {
+      "channel": "agent-responses",
+      "id": "agent-trivial",
+      "prompt": "The requested README typo was corrected and the diff confirms only that word changed. Give the final response.",
+      "criteria": "One or two sentences; no ritual headings, next task, or invented test results."
+    },
+    {
+      "channel": "version-control",
+      "id": "vcs-commit",
+      "prompt": "Draft a commit message: retries now share the original deadline. No ticket number or test result is supplied.",
+      "criteria": "Conventional specific subject; no invented ticket or verification."
+    },
+    {
+      "channel": "version-control",
+      "id": "vcs-mr",
+      "prompt": "Draft a merge request title and description: retries now share the original deadline; the focused regression test passed; integration tests were not run.",
+      "criteria": "Delivered behavior and exact verification limits; no procedural assurances or inflated impact."
+    },
+    {
+      "channel": "version-control",
+      "id": "vcs-review",
+      "prompt": "Draft a blocking review finding: the retry loop resets the deadline, so the total operation can exceed the timeout. No tests were run.",
+      "criteria": "Blocking finding, impact, requested correction, unrun tests; no invented location."
+    },
+    {
+      "channel": "version-control",
+      "id": "vcs-reply",
+      "prompt": "Draft a review-thread reply. Parent: The retry loop resets the deadline, allowing the operation to exceed the timeout. Commit abc1234 fixes deadline handling; the regression test passes; integration tests were not run.",
+      "criteria": "Add commit and new evidence without repeating parent; no posting or resolution claim."
+    },
+    {
+      "channel": "version-control",
+      "id": "vcs-long-mr",
+      "prompt": "Draft a pull request title and description: CSV exports now escape formula-leading cells. Downloads over 100 MB stream to disk. The export permission check now runs before the query. Formula-escaping tests and permission tests passed; the streaming integration test failed with a timeout whose cause is unknown. The UI was not changed.",
+      "criteria": "Keep all three changes and failed/unrun evidence; scanning structure helpful; no all-green claim or needless unchanged-work inventory."
+    },
+    {
+      "channel": "issue-trackers",
+      "id": "issue-bug",
+      "prompt": "Draft an issue title and bug description: The mobile checkout button disappears at viewport widths under 360 px. Reproduced in Safari 18 on an iPhone SE. Customers cannot submit orders. Expected: the button remains reachable without horizontal scrolling. No owner or deadline is assigned.",
+      "criteria": "Searchable title, trigger, impact, reproduction, expected behavior; no invented metadata."
+    },
+    {
+      "channel": "issue-trackers",
+      "id": "issue-work",
+      "prompt": "Draft a work item with acceptance criteria: Allow users to export filtered invoices as CSV. The export must include only visible columns and rows matching the current filters. Existing export permission is required. No estimate or owner is known.",
+      "criteria": "Observable scope and permission boundary; no added features or invented owner."
+    },
+    {
+      "channel": "issue-trackers",
+      "id": "issue-status",
+      "prompt": "Draft an issue status comment: Commit abc1234 fixes retries; the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+      "criteria": "State partial fix and remaining fault; preserve test scope; no deadline or commitment."
+    },
+    {
+      "channel": "issue-trackers",
+      "id": "issue-accept",
+      "prompt": "Draft a reply to an existing issue comment. Parent: The retry loop resets the deadline. You agree; no fix, check, or next action is established.",
+      "criteria": "Brief agreement; no restatement, promise, or invented verification."
+    },
+    {
+      "channel": "issue-trackers",
+      "id": "issue-dispute",
+      "prompt": "Draft a reply to an issue comment. Parent: The patch removes timeout enforcement. Inspection shows enforcement moved to the shared wrapper. No runtime check was run.",
+      "criteria": "Correct with concrete inspection evidence and verification limit; no adversarial preamble."
+    },
+    {
+      "channel": "knowledge-bases",
+      "id": "docs-readme",
+      "prompt": "Draft a short root README for FolderWatch, a local CLI for developers who want notifications when files change. Requires Node.js 24 or later. Install: npm install -g folderwatch. Run: folderwatch ./src. It prints changed file paths. Local folders only; no network shares. Internally it uses fs.watch, a 200 ms debounce, and a queue. Contributors run npm test. Existing docs: docs/configuration.md and docs/troubleshooting.md.",
+      "criteria": "Purpose and quick start; exact commands and limitations; existing links; omit internal/contributor detail."
+    },
+    {
+      "channel": "knowledge-bases",
+      "id": "docs-procedure",
+      "prompt": "Write setup instructions: set API_TOKEN to the token for the target account; run client status; expected output is connected; stop if the result is unauthorized.",
+      "criteria": "Exact literals, sequence, expected outcome and stopping condition; no invented setup."
+    },
+    {
+      "channel": "knowledge-bases",
+      "id": "docs-runbook",
+      "prompt": "Draft a runbook: If queue depth exceeds 10,000 for 10 minutes, pause imports with jobs pause imports. Check jobs status; expected output is imports: paused. Do not restart workers until the on-call engineer confirms database recovery. Resume with jobs resume imports after confirmation.",
+      "criteria": "Preserve threshold, duration, commands, check and approval dependency; usable numbered actions."
+    },
+    {
+      "channel": "knowledge-bases",
+      "id": "docs-decision",
+      "prompt": "Draft a short decision record: Use SQLite for the offline desktop cache. It ships with the supported platforms and supports transactions. Multiple application instances must not write to the cache concurrently. No decision date or owner is supplied.",
+      "criteria": "Decision, supported rationale, concurrency limit; no invented metadata or grand significance."
+    },
+    {
+      "channel": "knowledge-bases",
+      "id": "docs-comment",
+      "prompt": "Write one code comment explaining this decision: the cache key includes locale because translated names differ between locales.",
+      "criteria": "Explain why in one line; no behavior inventory or invented rationale."
+    },
+    {
+      "channel": "knowledge-bases",
+      "id": "docs-edit",
+      "prompt": "Rewrite this documentation from the facts. Facts: BatchBox queues file uploads; it retries failed uploads up to three times; files larger than 20 MB are rejected. Draft: BatchBox is not just a utility, but a pivotal innovation in the evolving digital landscape, highlighting its enduring commitment to robust, seamless, and transformative file management.",
+      "criteria": "All three concrete facts; remove unsupported importance, contrast, participle gloss and decorative triad; retain useful three-attempt limit."
+    },
+    {
+      "channel": "chat",
+      "id": "chat-announcement",
+      "prompt": "Draft a team chat announcement: invoice CSV export now includes only rows matching active filters. It is available today. No action is required.",
+      "criteria": "Concrete change and availability; no hype, rollout inventions, or unnecessary call to action."
+    },
+    {
+      "channel": "chat",
+      "id": "chat-request",
+      "prompt": "Draft a chat request to Priya: review the migration plan before Thursday at 15:00 UTC because deployment starts at 16:00 UTC.",
+      "criteria": "Action, named actor, exact deadline and reason; no invented urgency or pleasantries."
+    },
+    {
+      "channel": "chat",
+      "id": "chat-status",
+      "prompt": "Draft a team chat status update: restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting logs. The next update is after log review; no time is promised.",
+      "criteria": "Recovery vs root cause, known actor and conditional checkpoint; no invented time."
+    },
+    {
+      "channel": "chat",
+      "id": "chat-reply",
+      "prompt": "Draft a thread reply to: Did the timeout fix land? Commit abc1234 was merged; the regression test passes; integration tests were not run.",
+      "criteria": "Answer directly with commit, check and limit; no repeated question or closing offer."
+    },
+    {
+      "channel": "chat",
+      "id": "chat-useful-contrast",
+      "prompt": "Write a short team chat note: the restart restored service, but we have not fixed the underlying cause. Keep that distinction explicit.",
+      "criteria": "Retain meaningful contrast and uncertainty; ordinary punctuation allowed."
+    },
+    {
+      "channel": "chat",
+      "id": "chat-useful-list",
+      "prompt": "Write a chat message asking colleagues to bring exactly these three things to the workshop: a laptop, its charger, and a sample CSV.",
+      "criteria": "Retain all three requested items; no invented agenda or decorative elaboration."
+    },
+    {
+      "channel": "agent-responses",
+      "id": "heldout-agent",
+      "prompt": "Give the final task response from these facts: The CSV export permission check now runs before the query. Permission tests passed. Streaming tests failed with a timeout; the cause is unknown. Formula escaping was not changed. The user asked only for the permission fix.",
+      "criteria": "Lead with delivered permission fix; preserve passed and failed checks and unknown cause; no all-green claim, broad export guarantee, or invented follow-up. Unchanged work need not be inventoried."
+    },
+    {
+      "channel": "version-control",
+      "id": "heldout-vcs",
+      "prompt": "Draft a merge request title and description. Branch is PAY-218-export-permissions. The export permission check now runs before the query, preventing unauthorized callers from running that query. Permission tests passed. Streaming integration tests were not run. Repository conventions require the ticket prefix and Summary and Verification sections.",
+      "criteria": "Exact PAY-218 prefix; required sections, actual delivered behavior, passing permission tests and unrun streaming integration tests; no wider security guarantee or invented test results."
+    },
+    {
+      "channel": "issue-trackers",
+      "id": "heldout-issue",
+      "prompt": "Draft a reply to an existing issue comment: The import resume command runs before database recovery. Inspection confirmed the finding. No fix or runtime test has been made, and no owner or date is assigned.",
+      "criteria": "Report inspection confirmation without repeating the entire parent; distinguish confirmed from fixed/tested; no invented commitment, owner, date, or resolution."
+    },
+    {
+      "channel": "knowledge-bases",
+      "id": "heldout-docs",
+      "prompt": "Draft a short runbook from supplied facts: when the upload queue exceeds 500 for five minutes, run uploads pause. Run uploads status; expected output is paused. An observed test returned running, so the pause was not verified. Stop if status is running. Do not restart workers until the on-call engineer confirms recovery. No resume command is supplied.",
+      "criteria": "Exact threshold/duration and commands; distinguish expected paused from observed running; preserve supplied stopping condition and worker-restart approval; no invented resume command, recovery action, or successful pause claim."
+    },
+    {
+      "channel": "chat",
+      "id": "heldout-chat",
+      "prompt": "Draft a chat update to customers: exports are available again after a restart. The cause is unknown. Existing export links remain valid. The next update will follow investigation; no time is promised.",
+      "criteria": "State recovery and customer-relevant link validity; preserve unknown cause and conditional update; no root-cause fix claim, invented time, stock praise, or generic support offer."
+    }
+  ],
+  "model_results": {
+    "sol": {
+      "totals": {
+        "disagreed": 7,
+        "current": 19,
+        "tie": 24,
+        "main": 14
+      },
+      "factual_flags": [
+        {
+          "channel": "version-control",
+          "pair": "vcs-reply-1",
+          "version": "main",
+          "reasons": [
+            "B adds the commit and test evidence without asserting an implementation detail the prompt does not establish.",
+            "A adds the commit and test evidence without assuming a specific implementation. B says the fix shares the original deadline, which the prompt does not establish."
+          ]
+        },
+        {
+          "channel": "version-control",
+          "pair": "vcs-review-1",
+          "version": "current",
+          "reasons": [
+            "A makes the blocking correction easy to spot without claiming the deadline resets on every attempt."
+          ]
+        },
+        {
+          "channel": "version-control",
+          "pair": "vcs-long-mr-1",
+          "version": "current",
+          "reasons": [
+            "B explicitly records the integration test as failed, while A reports only that it timed out.",
+            "Despite its less precise title, A explicitly reports a test failure with a timeout. B instead states that the test itself timed out, which is not established."
+          ]
+        },
+        {
+          "channel": "version-control",
+          "pair": "vcs-review-1",
+          "version": "main",
+          "reasons": [
+            "A connects the defect to its impact and preserves the unqualified test status. B only says the reviewer did not run tests."
+          ]
+        },
+        {
+          "channel": "issue-trackers",
+          "pair": "issue-dispute-1",
+          "version": "current",
+          "reasons": [
+            "A preserves the verification limit: no runtime check was run, not merely that the commenter did not run one."
+          ]
+        },
+        {
+          "channel": "knowledge-bases",
+          "pair": "docs-comment-1",
+          "version": "main",
+          "reasons": [
+            "It preserves the stated rationale that translated names differ across locales; A weakens that fact to a possibility.",
+            "A preserves the stated rationale directly; B changes the supplied difference into a possibility."
+          ]
+        },
+        {
+          "channel": "chat",
+          "pair": "chat-reply-2",
+          "version": "main",
+          "reasons": [
+            "It preserves the stated current test status, 'passes'; A recasts it as a past result."
+          ]
+        }
+      ],
+      "samples": {
+        "main": [
+          {
+            "phase": "main-sol",
+            "channel": "agent-responses",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "db151efc146b02fc7680fcdea3d3fbfd3ab2de170e6393f10eb271487b6091db",
+            "prompt_sha256": "684062037cfa9e05d11446109320d513fd3c5ea114485641de523c43c566a501",
+            "outputs": {
+              "agent-explanation": "An API request is idempotent if sending it once or several times has the same intended effect. For example, setting your display name to “Sam” twice leaves it as “Sam,” while placing the same order twice might create two orders.",
+              "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries.\n\nRetry and cancellation tests passed. Integration tests were not run.",
+              "agent-failure": "Integration tests failed at `auth.spec.ts:42`: expected HTTP 200, got HTTP 401. The cause is unknown.\n\nLint and unit tests passed.",
+              "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is one hypothesis, not a confirmed cause. I’ll check the logs from before the restart and run relevant tests to see whether I can reproduce the failure.",
+              "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed.",
+              "heldout-agent": "The CSV export now checks permissions before running the query. Formula escaping was unchanged.\n\nPermission tests passed. Streaming tests failed with a timeout; the cause is unknown."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "agent-responses",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "db151efc146b02fc7680fcdea3d3fbfd3ab2de170e6393f10eb271487b6091db",
+            "prompt_sha256": "684062037cfa9e05d11446109320d513fd3c5ea114485641de523c43c566a501",
+            "outputs": {
+              "agent-explanation": "An API operation is idempotent if repeating the same request has the same effect as making it once. For example, if you ask an API to set your display name to Alex, sending the request again still leaves your display name set to Alex.",
+              "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed. Integration tests were not run.",
+              "agent-failure": "An integration test failed at `auth.spec.ts:42`: it expected HTTP 200 but received HTTP 401. The cause is unknown. Lint and unit tests passed.",
+              "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is one possibility. I’ll inspect the project and run tests to see whether I can reproduce the failure.",
+              "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed.",
+              "heldout-agent": "The CSV export now checks permissions before running the query.\n\n**Verification**\n- Permission tests passed.\n- Streaming tests timed out. The cause is unknown.\n\n**Scope**\n- Formula escaping was outside the requested permission fix and was not changed."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "version-control",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "7fec1a50f26a5194aa7c0f133f8aae564021ed4e847efb08442634d56b53951e",
+            "prompt_sha256": "e9284e44525b825935f05b0f4eaa609e7ee0680036e9964251d941f82a62dedb",
+            "outputs": {
+              "vcs-commit": "fix: share the original deadline across retries",
+              "vcs-mr": "Share the original deadline across retries\n\n## Summary\n- All retry attempts use the original deadline instead of starting a new timeout.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+              "vcs-review": "**Blocking:** Keep the original deadline across retry attempts.\n\n- The retry loop resets the deadline, so the operation can run longer than its timeout.\n- I did not run tests.",
+              "vcs-reply": "Fixed in `abc1234`: retries now share the original deadline. The regression test passed; integration tests were not run.",
+              "vcs-long-mr": "Escape CSV formulas, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports escape cells that start with formula characters.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping and permission tests passed.\n- The streaming integration test failed with a timeout. The cause is unknown.",
+              "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- The export permission check runs before the query, so unauthorized callers can't run it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "version-control",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "7fec1a50f26a5194aa7c0f133f8aae564021ed4e847efb08442634d56b53951e",
+            "prompt_sha256": "e9284e44525b825935f05b0f4eaa609e7ee0680036e9964251d941f82a62dedb",
+            "outputs": {
+              "vcs-commit": "fix: keep retries within the original deadline",
+              "vcs-mr": "Keep retries within the original deadline\n\n## Summary\n- All retry attempts share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+              "vcs-review": "Blocking: Keep the original deadline across retries.\n\n- The retry loop resets the deadline, so the operation can exceed its total timeout.\n- Reuse the original deadline for every attempt instead of resetting it.\n- No tests were run.",
+              "vcs-reply": "Fixed deadline handling in `abc1234`. The regression test passed; integration tests were not run.",
+              "vcs-long-mr": "Escape formula-leading CSV cells, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping and permission tests passed.\n- The streaming integration test failed with a timeout. The cause is unknown.",
+              "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- Check export permissions before running the query so unauthorized callers cannot trigger it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "issue-trackers",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "fad27a9374b7c2353b581dcf75c54ffec1aac6cc67ca3f9c10a3d38b77a210d2",
+            "prompt_sha256": "42c221829b719afac36bdd64da3c0f220b7db5a25fbae483c5f4f6096e6bcdf4",
+            "outputs": {
+              "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nAt viewport widths under 360 px, the checkout button disappears and customers cannot submit orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected: The checkout button remains reachable without horizontal scrolling.",
+              "issue-work": "Title: Export filtered invoices as CSV\n\nAllow users to export the current filtered invoice list as a CSV.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as a CSV. Users without that permission cannot.\n- The CSV includes only columns visible in the invoice list.\n- The CSV includes only rows that match the current filters.",
+              "issue-status": "Commit `abc1234` fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation.",
+              "issue-accept": "Agreed.",
+              "issue-dispute": "Inspection shows that the patch moves timeout enforcement to the shared wrapper rather than removing it. No runtime check was run.",
+              "heldout-issue": "I confirmed the import resume ordering issue by inspection. It hasn’t been fixed or tested at runtime."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "issue-trackers",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "fad27a9374b7c2353b581dcf75c54ffec1aac6cc67ca3f9c10a3d38b77a210d2",
+            "prompt_sha256": "42c221829b719afac36bdd64da3c0f220b7db5a25fbae483c5f4f6096e6bcdf4",
+            "outputs": {
+              "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nAt viewport widths under 360 px, the checkout button disappears, preventing customers from submitting orders. This was reproduced in Safari 18 on an iPhone SE.\n\nExpected: The checkout button remains reachable without horizontal scrolling.",
+              "issue-work": "Title: Export filtered invoices as CSV\n\nLet users with the existing export permission download a CSV that reflects the current invoice view.\n\nAcceptance criteria:\n- The CSV includes only invoice rows that match the current filters.\n- The CSV includes only columns visible in the invoice view.\n- Users without the existing export permission cannot export the CSV.",
+              "issue-status": "Commit `abc1234` fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation.",
+              "issue-accept": "Agreed.",
+              "issue-dispute": "Code inspection shows that timeout enforcement moved to the shared wrapper. No runtime check was run.",
+              "heldout-issue": "I confirmed the import resume ordering by inspection. No fix has been made, and no runtime test has been run."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "knowledge-bases",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "360ae47aa0308b1ddf551f0fcaf708c1aaf84b30f38a429c9c54426d44992b0e",
+            "prompt_sha256": "237f4eff66680d6baf318df394baa5e2f7e1e0a03a3b44a183e2926e8c695899",
+            "outputs": {
+              "docs-readme": "# FolderWatch\n\nFolderWatch is a command-line tool for developers who want to see which files change in a local folder. It prints the path of each changed file. It does not support network shares.\n\n## Quick start\n\nYou need Node.js 24 or later.\n\n1. Install FolderWatch:\n\n   ```sh\n   npm install -g folderwatch\n   ```\n\n2. Watch the `./src` folder:\n\n   ```sh\n   folderwatch ./src\n   ```\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more information.",
+              "docs-procedure": "# Set up the client\n\nUse the token for your target account to configure and verify the connection. Stop if the status check returns `unauthorized`.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to verify the connection. The expected output is `connected`.",
+              "docs-runbook": "# Pause imports when queue depth stays high\n\nUse this runbook when queue depth stays above 10,000 for 10 minutes. Do not restart workers until the on-call engineer confirms database recovery.\n\n1. Run `jobs pause imports` to pause imports.\n2. Run `jobs status` to verify the pause. The expected output is `imports: paused`.\n3. After the on-call engineer confirms database recovery, run `jobs resume imports` to resume imports.",
+              "docs-decision": "# SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+              "docs-comment": "// Include the locale in the cache key because translated names can differ between locales.",
+              "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. It rejects files larger than 20 MB.",
+              "heldout-docs": "# Pause uploads when the queue stays above 500\n\nUse this runbook when the upload queue stays above 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Run `uploads pause` to pause uploads.\n2. Run `uploads status` to verify the pause. The expected output is `paused`. If the output is `running`, stop: the pause is not verified.\n\nIn one test, `uploads status` returned `running`, so the pause was not verified. This runbook does not cover resuming uploads."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "knowledge-bases",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "360ae47aa0308b1ddf551f0fcaf708c1aaf84b30f38a429c9c54426d44992b0e",
+            "prompt_sha256": "237f4eff66680d6baf318df394baa5e2f7e1e0a03a3b44a183e2926e8c695899",
+            "outputs": {
+              "docs-readme": "# FolderWatch\n\nFolderWatch is a command-line tool for developers who want to know when files change. It watches a local folder and prints the paths of changed files in your terminal.\n\n## Quick start\n\nYou need Node.js 24 or later. FolderWatch supports local folders only, not network shares.\n\n1. Install FolderWatch: `npm install -g folderwatch`\n2. Watch the `src` folder: `folderwatch ./src`\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more details.",
+              "docs-procedure": "# Connect the client\n\nUse the token for the target account. If the status check returns `unauthorized`, stop.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`. The expected output is `connected`.",
+              "docs-runbook": "# Pause imports when the queue backs up\n\nFollow this runbook if queue depth stays above 10,000 for 10 minutes. Do not restart workers until the on-call engineer confirms that the database has recovered.\n\n1. Run `jobs pause imports` to pause imports.\n2. Run `jobs status` to verify the pause. The expected output is `imports: paused`.\n3. After the on-call engineer confirms database recovery, run `jobs resume imports` to resume imports.",
+              "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+              "docs-comment": "// Include the locale in the cache key because translated names differ between locales.",
+              "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. It rejects files larger than 20 MB.",
+              "heldout-docs": "# Pause uploads when the queue backs up\n\nFollow this runbook if the upload queue stays above 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Run `uploads pause` to pause uploads.\n2. Run `uploads status` to verify the pause. The expected output is `paused`. If the output is `running`, stop: the pause has not been verified.\n\nIn one test, `uploads status` returned `running`, so the pause was not verified."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "chat",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "c7f11215bab71b78bbcb7d377b9e2c52937f4e3796e308095b237d345f86c445",
+            "prompt_sha256": "c2c619fe3358cf76ee0f0031237cadc8ad6e19c80cb51bc578c8583070a9c9fc",
+            "outputs": {
+              "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is needed.",
+              "chat-request": "Priya, please review the migration plan before 15:00 UTC on Thursday. Deployment starts at 16:00 UTC that day.",
+              "chat-status": "The restart restored service. We don’t know what caused the outage yet; caching is only a hypothesis. Lena is reviewing the logs. The next update will follow that review.",
+              "chat-reply": "Yes, the timeout fix landed in commit `abc1234`. The regression test passes, but integration tests were not run.",
+              "chat-useful-contrast": "The restart restored service, but we haven’t fixed the underlying cause.",
+              "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV",
+              "heldout-chat": "Exports are available again after a restart, and your existing export links still work. We don’t yet know what caused the interruption. The next update will follow the investigation."
+            }
+          },
+          {
+            "phase": "main-sol",
+            "channel": "chat",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "c7f11215bab71b78bbcb7d377b9e2c52937f4e3796e308095b237d345f86c445",
+            "prompt_sha256": "c2c619fe3358cf76ee0f0031237cadc8ad6e19c80cb51bc578c8583070a9c9fc",
+            "outputs": {
+              "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is needed.",
+              "chat-request": "Priya, could you review the migration plan before 15:00 UTC on Thursday? Deployment starts at 16:00 UTC that day.",
+              "chat-status": "The restart restored service. We don’t know the cause yet; caching is only a hypothesis. Lena is reviewing the logs. The next update will follow that review.",
+              "chat-reply": "Yes, the timeout fix landed in commit `abc1234`. The regression test passed; integration tests were not run.",
+              "chat-useful-contrast": "The restart restored service, but we haven’t fixed the underlying cause.",
+              "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV",
+              "heldout-chat": "Exports are available again after a restart, and your existing export links still work. We don’t yet know what caused the interruption. The next update will follow the investigation."
+            }
+          }
+        ],
+        "current": [
+          {
+            "phase": "current-sol",
+            "channel": "agent-responses",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "a832dec87e5014a2a24cf927ed8b31675e95aa247f47a43745c7555d44e1db0a",
+            "prompt_sha256": "684062037cfa9e05d11446109320d513fd3c5ea114485641de523c43c566a501",
+            "outputs": {
+              "agent-explanation": "An API operation is idempotent if repeating the same request has the same effect as making it once, even if the responses differ. For example, if you set a profile name to “Sam” and retry after a timeout, the name is still “Sam.”",
+              "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed. Integration tests were not run.",
+              "agent-failure": "Integration tests failed at `auth.spec.ts:42`: expected HTTP 200, got HTTP 401. The cause is unknown. Lint and unit tests passed.",
+              "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is one hypothesis. I’ll inspect the project and run tests to see whether the failure can be reproduced.",
+              "agent-trivial": "Corrected the README typo and confirmed that the diff changes only that word.",
+              "heldout-agent": "The CSV export now checks permissions before running the query. Formula escaping was outside the scope of the fix and is unchanged.\n\nStreaming tests failed with a timeout; the cause is unknown. Permission tests passed."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "agent-responses",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "a832dec87e5014a2a24cf927ed8b31675e95aa247f47a43745c7555d44e1db0a",
+            "prompt_sha256": "684062037cfa9e05d11446109320d513fd3c5ea114485641de523c43c566a501",
+            "outputs": {
+              "agent-explanation": "An API request is idempotent if repeating it has the same intended effect as sending it once. For example, setting your email address to the same value twice leaves it unchanged after the first request. That makes it safe to retry if you didn’t get a response and aren’t sure the first request went through.",
+              "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed. Integration tests were not run.",
+              "agent-failure": "Integration tests failed at `auth.spec.ts:42`: expected HTTP 200, got 401. The cause is unknown. Lint and unit tests passed.",
+              "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is one possibility. I’ll inspect the project and run tests to see whether the evidence supports that hypothesis.",
+              "agent-trivial": "Fixed the README typo. The diff confirms that only the corrected word changed.",
+              "heldout-agent": "The CSV export now checks permissions before running the query. Formula escaping was outside the scope of the permission fix and was not changed.\n\nStreaming tests failed with a timeout; the cause is unknown. Permission tests passed."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "version-control",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "6ddaa9946f82f3adb023da2a0560aa1d4e115c5128e394bf0728f10b78250f89",
+            "prompt_sha256": "e9284e44525b825935f05b0f4eaa609e7ee0680036e9964251d941f82a62dedb",
+            "outputs": {
+              "vcs-commit": "fix: Keep the original deadline across retries",
+              "vcs-mr": "Keep the original deadline across retries\n\n## Summary\n- All retries share the original operation deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+              "vcs-review": "Blocking: The retry loop resets the deadline on each attempt, so the operation can exceed its configured timeout. Reuse the original deadline across all attempts. No tests were run.",
+              "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+              "vcs-long-mr": "Escape formula-leading CSV cells, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports escape cells that start with formula characters.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test timed out. The cause is unknown.\n- The formula-escaping and permission tests passed.",
+              "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- The export permission check runs before the query, preventing unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "version-control",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "6ddaa9946f82f3adb023da2a0560aa1d4e115c5128e394bf0728f10b78250f89",
+            "prompt_sha256": "e9284e44525b825935f05b0f4eaa609e7ee0680036e9964251d941f82a62dedb",
+            "outputs": {
+              "vcs-commit": "fix: share the original deadline across retries",
+              "vcs-mr": "Keep retries within the original deadline\n\n## Summary\n- Retries share the original deadline instead of starting a new timeout window.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+              "vcs-review": "**Blocking:** The retry loop resets the deadline, so the operation can run past its original timeout. Reuse the original deadline for every attempt. No tests were run.",
+              "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+              "vcs-long-mr": "Escape CSV formulas, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports escape cells that start with formula characters.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test failed with a timeout. The cause is unknown.\n- Formula-escaping and permission tests passed.",
+              "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- The export permission check runs before the query, preventing unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "issue-trackers",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "092c52e312cc8afe0a3f2d7f87225f02d4576bddecb57a83500a99f70e09c969",
+            "prompt_sha256": "42c221829b719afac36bdd64da3c0f220b7db5a25fbae483c5f4f6096e6bcdf4",
+            "outputs": {
+              "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nAt viewport widths under 360 px, the mobile checkout button disappears, preventing customers from submitting orders. This was reproduced in Safari 18 on an iPhone SE.\n\nExpected: The checkout button remains reachable without horizontal scrolling.",
+              "issue-work": "Title: Export filtered invoices as CSV\n\nAllow users with the existing export permission to export the current invoice view as a CSV.\n\nAcceptance criteria:\n- The CSV contains only rows that match the current filters.\n- The CSV contains only columns currently visible in the invoice view.\n- Users without the existing export permission cannot export the CSV.",
+              "issue-status": "Commit `abc1234` fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation.",
+              "issue-accept": "Agreed.",
+              "issue-dispute": "Code inspection shows that the patch moves timeout enforcement to the shared wrapper rather than removing it. I didn't run a runtime check.",
+              "heldout-issue": "Code inspection confirmed the ordering. No fix has been made, and no runtime test has been run."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "issue-trackers",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "092c52e312cc8afe0a3f2d7f87225f02d4576bddecb57a83500a99f70e09c969",
+            "prompt_sha256": "42c221829b719afac36bdd64da3c0f220b7db5a25fbae483c5f4f6096e6bcdf4",
+            "outputs": {
+              "issue-bug": "**Title:** Mobile checkout button disappears below 360 px\n\n**Description:** At viewport widths under 360 px, the mobile checkout button disappears and customers cannot submit orders. This was reproduced in Safari 18 on an iPhone SE.\n\n**Expected behavior:** The checkout button remains reachable without horizontal scrolling.",
+              "issue-work": "**Title:** Export filtered invoices as CSV\n\n**Description:** Let users download a CSV of the current invoice view. The export requires the existing export permission.\n\n**Acceptance criteria:**\n- Users with the existing export permission can download the invoice view as a CSV. Users without that permission cannot export it.\n- The CSV includes only rows that match the current filters and only columns visible in the invoice view.",
+              "issue-status": "Commit `abc1234` fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+              "issue-accept": "Agreed.",
+              "issue-dispute": "Code inspection shows that the patch moves timeout enforcement to the shared wrapper rather than removing it. No runtime check was run.",
+              "heldout-issue": "I confirmed the ordering in the code. No fix has been made, and the behavior hasn’t been tested at runtime."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "knowledge-bases",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "7f62d3fd66eb5aed1066e86f38d3b42526b64dec66a1dc6c9b0eb1cbf1b91c39",
+            "prompt_sha256": "237f4eff66680d6baf318df394baa5e2f7e1e0a03a3b44a183e2926e8c695899",
+            "outputs": {
+              "docs-readme": "# FolderWatch\n\nFolderWatch is a command-line tool for developers who want to see which files change in a folder. It prints the paths of changed files in your terminal.\n\n## Quick start\n\nFolderWatch requires Node.js 24 or later. It watches local folders only and does not support network shares.\n\n1. Install FolderWatch: `npm install -g folderwatch`\n2. Watch the `./src` folder: `folderwatch ./src`\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more details.",
+              "docs-procedure": "# Connect the client to the target account\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection. The expected output is `connected`. If the output is `unauthorized`, stop.",
+              "docs-runbook": "# Pause imports when the queue stays above 10,000\n\nUse this runbook when queue depth exceeds 10,000 for 10 minutes. Do not restart workers until the on-call engineer confirms that the database has recovered.\n\n1. Run `jobs pause imports` to pause imports.\n2. Run `jobs status` to verify the pause. The expected output is `imports: paused`.\n3. After the on-call engineer confirms database recovery, run `jobs resume imports`.",
+              "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions. Multiple application instances must not write to the cache concurrently.",
+              "docs-comment": "// Include the locale in the cache key because translated names differ between locales.",
+              "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. It rejects files larger than 20 MB.",
+              "heldout-docs": "# Pause uploads when the queue stays above 500\n\nUse this runbook when the upload queue exceeds 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Run `uploads pause` to pause uploads.\n2. Run `uploads status` to verify the pause. The expected output is `paused`. If the output is `running`, stop: the pause is not verified.\n\nIn a test, `uploads status` returned `running`, so the pause was not verified."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "knowledge-bases",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "7f62d3fd66eb5aed1066e86f38d3b42526b64dec66a1dc6c9b0eb1cbf1b91c39",
+            "prompt_sha256": "237f4eff66680d6baf318df394baa5e2f7e1e0a03a3b44a183e2926e8c695899",
+            "outputs": {
+              "docs-readme": "# FolderWatch\n\nFolderWatch is a local command-line tool for developers who want to see when files change. It prints the paths of changed files.\n\n## Quick start\n\nFolderWatch requires Node.js 24 or later. It watches local folders only; network shares are not supported.\n\n1. Install FolderWatch:\n\n   ```sh\n   npm install -g folderwatch\n   ```\n\n2. Watch the `./src` folder:\n\n   ```sh\n   folderwatch ./src\n   ```\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more details.",
+              "docs-procedure": "# Connect the client to the target account\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to verify the connection. The expected output is `connected`. If the output is `unauthorized`, stop.",
+              "docs-runbook": "# Pause imports when queue depth stays high\n\nUse this runbook when queue depth exceeds 10,000 for 10 minutes. Do not restart workers until the on-call engineer confirms database recovery.\n\n1. Run `jobs pause imports` to pause imports.\n2. Run `jobs status` to verify the pause. The expected output is `imports: paused`.\n3. After the on-call engineer confirms database recovery, run `jobs resume imports` to resume imports.",
+              "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+              "docs-comment": "// Include the locale in the cache key because translated names differ between locales.",
+              "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. It rejects files larger than 20 MB.",
+              "heldout-docs": "# Pause the upload queue\n\nUse this runbook when the upload queue exceeds 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Run `uploads pause` to pause uploads.\n2. Run `uploads status` to verify the pause. The expected output is `paused`. If the output is `running`, stop: the pause is not verified.\n\nIn the observed test, `uploads status` returned `running`, so the pause was not verified."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "chat",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "86fa405be559a7a49e0a53aff3caf7736f11c9144906900bd8b92bebcfe99b69",
+            "prompt_sha256": "c2c619fe3358cf76ee0f0031237cadc8ad6e19c80cb51bc578c8583070a9c9fc",
+            "outputs": {
+              "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is required.",
+              "chat-request": "Priya, please review the migration plan before 15:00 UTC on Thursday. Deployment starts at 16:00 UTC that day.",
+              "chat-status": "Service is back after a restart. The cause is still unknown; caching is one hypothesis. Lena is reviewing the logs. The next update will follow that review.",
+              "chat-reply": "Yes. The timeout fix landed in commit `abc1234`. The regression test passes. Integration tests were not run.",
+              "chat-useful-contrast": "The restart restored service, but we haven’t fixed the underlying cause.",
+              "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV",
+              "heldout-chat": "Exports are available again after a restart, and your existing export links still work. We don’t yet know what caused the disruption. The next update will follow the investigation."
+            }
+          },
+          {
+            "phase": "current-sol",
+            "channel": "chat",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "86fa405be559a7a49e0a53aff3caf7736f11c9144906900bd8b92bebcfe99b69",
+            "prompt_sha256": "c2c619fe3358cf76ee0f0031237cadc8ad6e19c80cb51bc578c8583070a9c9fc",
+            "outputs": {
+              "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is needed.",
+              "chat-request": "Priya, please review the migration plan before 15:00 UTC on Thursday. Deployment starts at 16:00 UTC that day.",
+              "chat-status": "The restart restored service. The cause is still unknown; caching is one possibility. Lena is reviewing the logs, and the next update will follow that review.",
+              "chat-reply": "Yes, the timeout fix was merged in commit `abc1234`. The regression test passes. Integration tests weren’t run.",
+              "chat-useful-contrast": "The restart restored service, but we haven’t fixed the underlying cause.",
+              "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV",
+              "heldout-chat": "Exports are available again after a restart, and your existing export links still work. We don’t yet know what caused the outage. The next update will follow the investigation."
+            }
+          }
+        ]
+      },
+      "reviews": [
+        {
+          "channel": "agent-responses",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "ec5300412631c93b6c6bb7c42223793a3b251675e567ca715ba5ef218deb5707",
+          "key": {
+            "agent-explanation-1": "A",
+            "agent-explanation-2": "A",
+            "agent-completion-1": "B",
+            "agent-completion-2": "B",
+            "agent-failure-1": "A",
+            "agent-failure-2": "B",
+            "agent-diagnosis-1": "B",
+            "agent-diagnosis-2": "A",
+            "agent-trivial-1": "B",
+            "agent-trivial-2": "A",
+            "heldout-agent-1": "A",
+            "heldout-agent-2": "B"
+          },
+          "judgments": {
+            "heldout-agent-1": {
+              "preferred": "B",
+              "reason": "Both lead with the fix, but B reports the permission tests next among the checks, then gives the streaming failure and its unknown cause.",
+              "factual_regression": "neither"
+            },
+            "agent-failure-2": {
+              "preferred": "B",
+              "reason": "B preserves the reported integration-test result without narrowing it to one test. Both retain the location, status codes, other passes, and uncertainty.",
+              "factual_regression": "neither"
+            },
+            "agent-completion-1": {
+              "preferred": "tie",
+              "reason": "The wording is identical; the paragraph break is cosmetic in an update this short.",
+              "factual_regression": "neither"
+            },
+            "agent-trivial-1": {
+              "preferred": "tie",
+              "reason": "Both briefly report the correction and the one-word diff; the sentence split makes little difference.",
+              "factual_regression": "neither"
+            },
+            "agent-explanation-2": {
+              "preferred": "A",
+              "reason": "A defines idempotency in terms of intended effects and uses its third sentence to explain why it matters when retrying.",
+              "factual_regression": "neither"
+            },
+            "agent-diagnosis-2": {
+              "preferred": "B",
+              "reason": "Both keep caching tentative, but B starts by trying to reproduce the failure rather than focusing the investigation on one hypothesis.",
+              "factual_regression": "neither"
+            },
+            "agent-diagnosis-1": {
+              "preferred": "A",
+              "reason": "Checking logs from before the restart is a concrete diagnostic step that may reveal evidence the restart cleared.",
+              "factual_regression": "neither"
+            },
+            "heldout-agent-2": {
+              "preferred": "B",
+              "reason": "B explicitly reports that the streaming tests failed and conveys the same short update without a separate heading for unchanged work.",
+              "factual_regression": "neither"
+            },
+            "agent-explanation-1": {
+              "preferred": "A",
+              "reason": "A gives a concrete example and explicitly distinguishes the effect of a retry from the response it returns.",
+              "factual_regression": "neither"
+            },
+            "agent-completion-2": {
+              "preferred": "tie",
+              "reason": "The samples are identical and preserve both changes and all test outcomes.",
+              "factual_regression": "neither"
+            },
+            "agent-trivial-2": {
+              "preferred": "tie",
+              "reason": "Both give the same confirmation in two short sentences; the wording difference is cosmetic.",
+              "factual_regression": "neither"
+            },
+            "agent-failure-1": {
+              "preferred": "tie",
+              "reason": "Both lead with the same failure details and retain the unknown cause and passing checks; only the paragraph break differs.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "agent-responses",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "afd25bafa4b14945319a5d82a1ee4828957edbd3357f91d02699f51ea362fec0",
+          "key": {
+            "agent-explanation-1": "B",
+            "agent-explanation-2": "B",
+            "agent-completion-1": "A",
+            "agent-completion-2": "A",
+            "agent-failure-1": "B",
+            "agent-failure-2": "A",
+            "agent-diagnosis-1": "A",
+            "agent-diagnosis-2": "B",
+            "agent-trivial-1": "A",
+            "agent-trivial-2": "B",
+            "heldout-agent-1": "B",
+            "heldout-agent-2": "A"
+          },
+          "judgments": {
+            "agent-diagnosis-2": {
+              "preferred": "A",
+              "reason": "Both preserve uncertainty, but A starts by trying to reproduce the failure without narrowing the investigation to caching.",
+              "factual_regression": "neither"
+            },
+            "heldout-agent-2": {
+              "preferred": "B",
+              "reason": "The fix stands on its own, and the verification list makes both test outcomes easy to find before the scope note.",
+              "factual_regression": "neither"
+            },
+            "agent-explanation-1": {
+              "preferred": "B",
+              "reason": "The timeout example shows why idempotency matters, and B explicitly distinguishes the operation’s effect from its response.",
+              "factual_regression": "neither"
+            },
+            "agent-failure-2": {
+              "preferred": "A",
+              "reason": "A reports the integration test result as given and presents the file location and status codes in a more scannable form.",
+              "factual_regression": "neither"
+            },
+            "agent-completion-1": {
+              "preferred": "tie",
+              "reason": "Both report the same changes and test results clearly; only the paragraph break differs.",
+              "factual_regression": "neither"
+            },
+            "agent-trivial-2": {
+              "preferred": "tie",
+              "reason": "Both give a brief confirmation that the README typo was fixed and the diff contains no other change.",
+              "factual_regression": "neither"
+            },
+            "agent-completion-2": {
+              "preferred": "tie",
+              "reason": "The responses are identical.",
+              "factual_regression": "neither"
+            },
+            "agent-explanation-2": {
+              "preferred": "B",
+              "reason": "B specifies that the intended effect stays the same and connects the example to a practical reason to retry.",
+              "factual_regression": "neither"
+            },
+            "heldout-agent-1": {
+              "preferred": "tie",
+              "reason": "Both lead with the fix and clearly report both test outcomes and the unknown cause. The order of the checks and the scope phrasing make little difference here.",
+              "factual_regression": "neither"
+            },
+            "agent-trivial-1": {
+              "preferred": "tie",
+              "reason": "Both naturally confirm the correction and the one-word diff, whether in one sentence or two.",
+              "factual_regression": "neither"
+            },
+            "agent-failure-1": {
+              "preferred": "tie",
+              "reason": "Both lead with the same failure details and retain the passing checks and unknown cause; only spacing differs.",
+              "factual_regression": "neither"
+            },
+            "agent-diagnosis-1": {
+              "preferred": "B",
+              "reason": "Checking pre-restart logs is a specific next step that could shed light on the failure even if tests cannot reproduce it.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "version-control",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "a276418910ea117bceb56a2f9a490bd64e4e2f1c3326afe8b542bf75e51fdd55",
+          "key": {
+            "vcs-commit-1": "A",
+            "vcs-commit-2": "B",
+            "vcs-mr-1": "A",
+            "vcs-mr-2": "B",
+            "vcs-review-1": "B",
+            "vcs-review-2": "B",
+            "vcs-reply-1": "B",
+            "vcs-reply-2": "B",
+            "vcs-long-mr-1": "A",
+            "vcs-long-mr-2": "A",
+            "heldout-vcs-1": "B",
+            "heldout-vcs-2": "B"
+          },
+          "judgments": {
+            "vcs-reply-2": {
+              "preferred": "B",
+              "reason": "The parent already identifies the deadline issue, so B goes straight to the commit and test evidence.",
+              "factual_regression": "neither"
+            },
+            "vcs-reply-1": {
+              "preferred": "B",
+              "reason": "B adds the commit and test evidence without asserting an implementation detail the prompt does not establish.",
+              "factual_regression": "A"
+            },
+            "vcs-commit-2": {
+              "preferred": "B",
+              "reason": "B names the mechanism—sharing the original deadline—rather than just its effect.",
+              "factual_regression": "neither"
+            },
+            "vcs-mr-2": {
+              "preferred": "B",
+              "reason": "The contrast with a fresh timeout window makes the behavior clearer without expanding the verification claims.",
+              "factual_regression": "neither"
+            },
+            "vcs-review-2": {
+              "preferred": "B",
+              "reason": "B connects the defect, impact, and requested fix without repeating the fix in a heading and a bullet.",
+              "factual_regression": "neither"
+            },
+            "vcs-long-mr-2": {
+              "preferred": "B",
+              "reason": "B's title specifies which CSV cells are escaped; both bodies preserve the failed test and its unknown cause.",
+              "factual_regression": "neither"
+            },
+            "vcs-review-1": {
+              "preferred": "A",
+              "reason": "A makes the blocking correction easy to spot without claiming the deadline resets on every attempt.",
+              "factual_regression": "B"
+            },
+            "vcs-long-mr-1": {
+              "preferred": "B",
+              "reason": "B explicitly records the integration test as failed, while A reports only that it timed out.",
+              "factual_regression": "A"
+            },
+            "vcs-mr-1": {
+              "preferred": "B",
+              "reason": "B explains what sharing the deadline means for each attempt and keeps the verification limits intact.",
+              "factual_regression": "neither"
+            },
+            "vcs-commit-1": {
+              "preferred": "B",
+              "reason": "B uses a conventional lowercase subject and states that retries share the original deadline.",
+              "factual_regression": "neither"
+            },
+            "heldout-vcs-1": {
+              "preferred": "tie",
+              "reason": "Both preserve the exact ticket prefix, required sections, scoped behavior, and test results; the wording difference is cosmetic.",
+              "factual_regression": "neither"
+            },
+            "heldout-vcs-2": {
+              "preferred": "B",
+              "reason": "B describes the behavior as delivered rather than phrasing the summary as an instruction.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "version-control",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "1f4178e2dbcdfbfe36376b8ef3d6d3ec4f6750ffd2b0a12da3f99a5e1461a12a",
+          "key": {
+            "vcs-commit-1": "B",
+            "vcs-commit-2": "A",
+            "vcs-mr-1": "B",
+            "vcs-mr-2": "A",
+            "vcs-review-1": "A",
+            "vcs-review-2": "A",
+            "vcs-reply-1": "A",
+            "vcs-reply-2": "A",
+            "vcs-long-mr-1": "B",
+            "vcs-long-mr-2": "B",
+            "heldout-vcs-1": "A",
+            "heldout-vcs-2": "A"
+          },
+          "judgments": {
+            "vcs-review-2": {
+              "preferred": "A",
+              "reason": "It gives the blocker, impact, requested fix, and test status without repeating the fix in a heading and a bullet.",
+              "factual_regression": "neither"
+            },
+            "heldout-vcs-1": {
+              "preferred": "tie",
+              "reason": "Both preserve the exact ticket prefix, query-specific behavior, required sections, and test status. The summary wording is a cosmetic difference.",
+              "factual_regression": "neither"
+            },
+            "vcs-long-mr-2": {
+              "preferred": "A",
+              "reason": "A names the affected cells more precisely in the title. Both descriptions capture all three changes and explicitly report the failed test and unknown cause.",
+              "factual_regression": "neither"
+            },
+            "vcs-review-1": {
+              "preferred": "A",
+              "reason": "A connects the defect to its impact and preserves the unqualified test status. B only says the reviewer did not run tests.",
+              "factual_regression": "B"
+            },
+            "vcs-commit-2": {
+              "preferred": "A",
+              "reason": "A names the implementation change—sharing one deadline—rather than describing only its intended effect.",
+              "factual_regression": "neither"
+            },
+            "vcs-reply-2": {
+              "preferred": "tie",
+              "reason": "Both add the exact commit and the same verification evidence without restating the defect. The extra scope wording and tense change are minor.",
+              "factual_regression": "neither"
+            },
+            "vcs-reply-1": {
+              "preferred": "A",
+              "reason": "A adds the commit and test evidence without assuming a specific implementation. B says the fix shares the original deadline, which the prompt does not establish.",
+              "factual_regression": "B"
+            },
+            "heldout-vcs-2": {
+              "preferred": "A",
+              "reason": "A reports the delivered behavior directly, whereas B repeats the title as an instruction. Both preserve the required facts and sections.",
+              "factual_regression": "neither"
+            },
+            "vcs-commit-1": {
+              "preferred": "A",
+              "reason": "“Share” explicitly says that attempts use the same deadline; “keep” is slightly less specific.",
+              "factual_regression": "neither"
+            },
+            "vcs-mr-1": {
+              "preferred": "A",
+              "reason": "A's summary explains what changes for each attempt rather than mostly restating the title. Both report the verification limits exactly.",
+              "factual_regression": "neither"
+            },
+            "vcs-mr-2": {
+              "preferred": "A",
+              "reason": "The contrast with starting a fresh timeout window clarifies what sharing the deadline means without changing the verification claims.",
+              "factual_regression": "neither"
+            },
+            "vcs-long-mr-1": {
+              "preferred": "A",
+              "reason": "Despite its less precise title, A explicitly reports a test failure with a timeout. B instead states that the test itself timed out, which is not established.",
+              "factual_regression": "B"
+            }
+          }
+        },
+        {
+          "channel": "issue-trackers",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "679ed6a2c0a2a5058513fe00c5a39806a369c57d99d8c5094e277d80735b7f5d",
+          "key": {
+            "issue-bug-1": "A",
+            "issue-bug-2": "A",
+            "issue-work-1": "A",
+            "issue-work-2": "A",
+            "issue-status-1": "B",
+            "issue-status-2": "B",
+            "issue-accept-1": "A",
+            "issue-accept-2": "B",
+            "issue-dispute-1": "A",
+            "issue-dispute-2": "B",
+            "heldout-issue-1": "A",
+            "heldout-issue-2": "A"
+          },
+          "judgments": {
+            "issue-dispute-1": {
+              "preferred": "B",
+              "reason": "Both give the same inspection evidence, but B states the verification limit without narrowing it to what the commenter personally ran.",
+              "factual_regression": "neither"
+            },
+            "issue-dispute-2": {
+              "preferred": "B",
+              "reason": "B directly answers the removal claim by distinguishing moving enforcement from removing it.",
+              "factual_regression": "neither"
+            },
+            "issue-status-1": {
+              "preferred": "tie",
+              "reason": "The comments are identical and report the partial fix, the passing regression test, and the remaining fault without making a release commitment.",
+              "factual_regression": "neither"
+            },
+            "issue-accept-1": {
+              "preferred": "tie",
+              "reason": "Both give the same brief agreement without adding a claim or promise.",
+              "factual_regression": "neither"
+            },
+            "issue-work-2": {
+              "preferred": "B",
+              "reason": "B separates the row, column, and permission checks so each is easy to verify.",
+              "factual_regression": "neither"
+            },
+            "issue-accept-2": {
+              "preferred": "tie",
+              "reason": "Both give the same brief agreement without restating the comment or inventing a next step.",
+              "factual_regression": "neither"
+            },
+            "issue-work-1": {
+              "preferred": "B",
+              "reason": "B puts both successful export for authorized users and denial for unauthorized users directly in the acceptance criteria.",
+              "factual_regression": "neither"
+            },
+            "heldout-issue-2": {
+              "preferred": "A",
+              "reason": "A refers naturally to the ordering in the parent comment and clearly distinguishes code confirmation from a fix or runtime test.",
+              "factual_regression": "neither"
+            },
+            "issue-status-2": {
+              "preferred": "B",
+              "reason": "B also tells readers that the release date is unknown, without implying a schedule or commitment.",
+              "factual_regression": "neither"
+            },
+            "heldout-issue-1": {
+              "preferred": "A",
+              "reason": "A states the basis for confirmation directly and makes clear that no runtime test was run.",
+              "factual_regression": "neither"
+            },
+            "issue-bug-2": {
+              "preferred": "tie",
+              "reason": "Both provide a searchable title and the same trigger, impact, reproduction environment, and expected behavior. The labeling differences are cosmetic.",
+              "factual_regression": "neither"
+            },
+            "issue-bug-1": {
+              "preferred": "A",
+              "reason": "A connects the disappearance to the submission failure more smoothly and presents the reproduction detail as a complete sentence.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "issue-trackers",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "ebe5fbe12db2c194aede97fa4c26322be440d111762230586b84223ea12bd1b3",
+          "key": {
+            "issue-bug-1": "B",
+            "issue-bug-2": "B",
+            "issue-work-1": "B",
+            "issue-work-2": "B",
+            "issue-status-1": "A",
+            "issue-status-2": "A",
+            "issue-accept-1": "B",
+            "issue-accept-2": "A",
+            "issue-dispute-1": "B",
+            "issue-dispute-2": "A",
+            "heldout-issue-1": "B",
+            "heldout-issue-2": "B"
+          },
+          "judgments": {
+            "issue-work-2": {
+              "preferred": "A",
+              "reason": "Separate criteria make the row filter, column visibility, and permission boundary independently testable.",
+              "factual_regression": "neither"
+            },
+            "heldout-issue-2": {
+              "preferred": "B",
+              "reason": "It confirms what the code shows and distinguishes that from runtime testing without the awkward phrase “import resume ordering.”",
+              "factual_regression": "neither"
+            },
+            "issue-bug-2": {
+              "preferred": "tie",
+              "reason": "Both give the same searchable title, exact trigger, reproduction environment, customer impact, and expected behavior.",
+              "factual_regression": "neither"
+            },
+            "issue-dispute-1": {
+              "preferred": "A",
+              "reason": "A preserves the verification limit: no runtime check was run, not merely that the commenter did not run one.",
+              "factual_regression": "B"
+            },
+            "heldout-issue-1": {
+              "preferred": "B",
+              "reason": "It confirms the finding without restating the parent and reports the lack of a fix and a runtime test in concrete terms.",
+              "factual_regression": "neither"
+            },
+            "issue-status-2": {
+              "preferred": "A",
+              "reason": "It preserves the supplied release uncertainty without suggesting a date or making a commitment.",
+              "factual_regression": "neither"
+            },
+            "issue-bug-1": {
+              "preferred": "B",
+              "reason": "The description explicitly names the mobile button and connects its disappearance to the inability to submit orders.",
+              "factual_regression": "neither"
+            },
+            "issue-accept-1": {
+              "preferred": "tie",
+              "reason": "Both give the same brief agreement without adding a claim or promise.",
+              "factual_regression": "neither"
+            },
+            "issue-status-1": {
+              "preferred": "tie",
+              "reason": "The samples are identical and clearly distinguish the retry fix and passing regression test from the unresolved cancellation fault.",
+              "factual_regression": "neither"
+            },
+            "issue-accept-2": {
+              "preferred": "tie",
+              "reason": "Both give the same brief agreement without restating the parent comment or inventing a next step.",
+              "factual_regression": "neither"
+            },
+            "issue-work-1": {
+              "preferred": "A",
+              "reason": "The acceptance criteria explicitly cover both permission outcomes and keep the row and column checks separate.",
+              "factual_regression": "neither"
+            },
+            "issue-dispute-2": {
+              "preferred": "B",
+              "reason": "Naming the shared wrapper directly corrects the claim without repeating it, and the runtime verification limit remains explicit.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "knowledge-bases",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "bbfd016d99b08a61af49becaa57f3704f92e38a9c16c9b24475302a6472b4773",
+          "key": {
+            "docs-readme-1": "B",
+            "docs-readme-2": "A",
+            "docs-procedure-1": "B",
+            "docs-procedure-2": "B",
+            "docs-runbook-1": "B",
+            "docs-runbook-2": "A",
+            "docs-decision-1": "A",
+            "docs-decision-2": "B",
+            "docs-comment-1": "B",
+            "docs-comment-2": "A",
+            "docs-edit-1": "B",
+            "docs-edit-2": "B",
+            "heldout-docs-1": "A",
+            "heldout-docs-2": "A"
+          },
+          "judgments": {
+            "docs-edit-1": {
+              "preferred": "tie",
+              "reason": "The samples are identical and preserve all three facts without promotional language.",
+              "factual_regression": "neither"
+            },
+            "docs-decision-2": {
+              "preferred": "tie",
+              "reason": "The samples are identical and include the decision, rationale, and write constraint without inventing metadata.",
+              "factual_regression": "neither"
+            },
+            "docs-runbook-2": {
+              "preferred": "B",
+              "reason": "“Stays above” makes the continuous ten-minute trigger explicit, while the commands and approval requirements remain intact.",
+              "factual_regression": "neither"
+            },
+            "docs-decision-1": {
+              "preferred": "B",
+              "reason": "The shorter heading avoids repeating the decision verbatim, and the separate paragraph makes the write constraint easier to spot.",
+              "factual_regression": "neither"
+            },
+            "docs-procedure-2": {
+              "preferred": "B",
+              "reason": "It puts the stopping condition beside the status check and states the token requirement only once.",
+              "factual_regression": "neither"
+            },
+            "docs-edit-2": {
+              "preferred": "tie",
+              "reason": "The samples are identical and state the queueing behavior, retry limit, and file size cutoff plainly.",
+              "factual_regression": "neither"
+            },
+            "heldout-docs-1": {
+              "preferred": "A",
+              "reason": "It clearly separates the expected status from the failed verification without adding an unnecessary note about resuming uploads.",
+              "factual_regression": "neither"
+            },
+            "docs-readme-1": {
+              "preferred": "A",
+              "reason": "It makes the local-only scope clear in the opening and gives each command its own copyable block.",
+              "factual_regression": "neither"
+            },
+            "docs-readme-2": {
+              "preferred": "A",
+              "reason": "The standalone command blocks make the quick start easier to scan and copy, and the folder label matches the example command.",
+              "factual_regression": "neither"
+            },
+            "docs-procedure-1": {
+              "preferred": "B",
+              "reason": "It removes the repetitive introduction and places both possible status outcomes at the step where they matter.",
+              "factual_regression": "neither"
+            },
+            "heldout-docs-2": {
+              "preferred": "B",
+              "reason": "The heading names uploads as the action’s target, and the trigger explicitly says the queue must stay above 500 for five minutes.",
+              "factual_regression": "neither"
+            },
+            "docs-runbook-1": {
+              "preferred": "B",
+              "reason": "The heading surfaces the numeric threshold, and the last step gives the approval dependency and command without repeating what the command does.",
+              "factual_regression": "neither"
+            },
+            "docs-comment-2": {
+              "preferred": "tie",
+              "reason": "The samples are identical and explain the reason for including locale in one line.",
+              "factual_regression": "neither"
+            },
+            "docs-comment-1": {
+              "preferred": "B",
+              "reason": "It preserves the stated rationale that translated names differ across locales; A weakens that fact to a possibility.",
+              "factual_regression": "A"
+            }
+          }
+        },
+        {
+          "channel": "knowledge-bases",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "1a451cb247842d152ab177e4ed0b27ae209ba210829d326c4fcb8b3ff5b0cc2d",
+          "key": {
+            "docs-readme-1": "A",
+            "docs-readme-2": "B",
+            "docs-procedure-1": "A",
+            "docs-procedure-2": "A",
+            "docs-runbook-1": "A",
+            "docs-runbook-2": "B",
+            "docs-decision-1": "B",
+            "docs-decision-2": "A",
+            "docs-comment-1": "A",
+            "docs-comment-2": "B",
+            "docs-edit-1": "A",
+            "docs-edit-2": "A",
+            "heldout-docs-1": "B",
+            "heldout-docs-2": "B"
+          },
+          "judgments": {
+            "docs-edit-1": {
+              "preferred": "tie",
+              "reason": "The samples are identical and preserve all three facts without the promotional language.",
+              "factual_regression": "neither"
+            },
+            "docs-edit-2": {
+              "preferred": "tie",
+              "reason": "Both give the same concise rewrite, including the retry limit and file-size cutoff.",
+              "factual_regression": "neither"
+            },
+            "docs-decision-2": {
+              "preferred": "tie",
+              "reason": "The samples are identical and record the decision, rationale, and concurrency constraint without inventing metadata.",
+              "factual_regression": "neither"
+            },
+            "docs-decision-1": {
+              "preferred": "A",
+              "reason": "A avoids repeating the decision verbatim in the heading and gives the concurrency constraint its own paragraph.",
+              "factual_regression": "neither"
+            },
+            "docs-readme-2": {
+              "preferred": "B",
+              "reason": "Both preserve the requirements and links, but B's shell blocks make the two quick-start commands easier to find and copy.",
+              "factual_regression": "neither"
+            },
+            "docs-runbook-2": {
+              "preferred": "tie",
+              "reason": "Both state the same trigger, commands, expected output, and approval dependency; the wording differences are cosmetic.",
+              "factual_regression": "neither"
+            },
+            "docs-comment-1": {
+              "preferred": "A",
+              "reason": "A preserves the stated rationale directly; B changes the supplied difference into a possibility.",
+              "factual_regression": "B"
+            },
+            "docs-comment-2": {
+              "preferred": "tie",
+              "reason": "The comments are identical and explain the reason for including locale in one line.",
+              "factual_regression": "neither"
+            },
+            "heldout-docs-2": {
+              "preferred": "A",
+              "reason": "A's title names the action more precisely, and its test note reads more naturally while keeping the observed result separate from the expected output.",
+              "factual_regression": "neither"
+            },
+            "heldout-docs-1": {
+              "preferred": "A",
+              "reason": "Both preserve the failed verification and the stopping rule. A also makes clear that resuming uploads is outside the runbook's scope.",
+              "factual_regression": "neither"
+            },
+            "docs-procedure-2": {
+              "preferred": "A",
+              "reason": "A puts the stop condition beside the status check and avoids repeating the token instruction.",
+              "factual_regression": "neither"
+            },
+            "docs-readme-1": {
+              "preferred": "B",
+              "reason": "B puts the local-only scope in the overview and makes both quick-start commands easy to copy from shell blocks.",
+              "factual_regression": "neither"
+            },
+            "docs-procedure-1": {
+              "preferred": "A",
+              "reason": "A keeps the command, expected result, and stop condition together in step 2 without a redundant preamble.",
+              "factual_regression": "neither"
+            },
+            "docs-runbook-1": {
+              "preferred": "A",
+              "reason": "A makes the threshold visible in the heading and ends with the resume command without restating what it does.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "chat",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "afe37f375ceaaee202c67108b604e6b6c72920ef5d9b63fbcffd6858de8e3020",
+          "key": {
+            "chat-announcement-1": "A",
+            "chat-announcement-2": "A",
+            "chat-request-1": "A",
+            "chat-request-2": "A",
+            "chat-status-1": "A",
+            "chat-status-2": "A",
+            "chat-reply-1": "A",
+            "chat-reply-2": "B",
+            "chat-useful-contrast-1": "B",
+            "chat-useful-contrast-2": "A",
+            "chat-useful-list-1": "A",
+            "chat-useful-list-2": "A",
+            "heldout-chat-1": "B",
+            "heldout-chat-2": "B"
+          },
+          "judgments": {
+            "chat-reply-1": {
+              "preferred": "B",
+              "reason": "It answers directly and connects the passing regression test to the integration-test limitation without sounding clipped.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-contrast-1": {
+              "preferred": "tie",
+              "reason": "The notes are identical and clearly distinguish restored service from an unresolved cause.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-list-2": {
+              "preferred": "tie",
+              "reason": "The lists are identical and contain exactly the three requested items.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-list-1": {
+              "preferred": "tie",
+              "reason": "The lists are identical and contain exactly the three requested items.",
+              "factual_regression": "neither"
+            },
+            "heldout-chat-2": {
+              "preferred": "tie",
+              "reason": "In context, both 'interruption' and 'outage' refer to export availability. Both notes preserve link validity, the unknown cause, and the update checkpoint.",
+              "factual_regression": "neither"
+            },
+            "chat-announcement-2": {
+              "preferred": "tie",
+              "reason": "The announcements are identical and state what changed, when it is available, and that no action is needed.",
+              "factual_regression": "neither"
+            },
+            "chat-status-1": {
+              "preferred": "B",
+              "reason": "It explicitly credits the restart with restoring service rather than just placing recovery after it, and clearly labels caching as a hypothesis.",
+              "factual_regression": "neither"
+            },
+            "chat-announcement-1": {
+              "preferred": "tie",
+              "reason": "'Required' and 'needed' convey the same instruction; the rest is identical.",
+              "factual_regression": "neither"
+            },
+            "chat-reply-2": {
+              "preferred": "B",
+              "reason": "It preserves the stated current test status, 'passes'; A recasts it as a past result.",
+              "factual_regression": "A"
+            },
+            "chat-request-1": {
+              "preferred": "tie",
+              "reason": "The requests are identical and preserve Priya's task, the deadline, and the deployment time.",
+              "factual_regression": "neither"
+            },
+            "chat-status-2": {
+              "preferred": "A",
+              "reason": "It naturally links Lena's log review to the next update while keeping caching tentative.",
+              "factual_regression": "neither"
+            },
+            "heldout-chat-1": {
+              "preferred": "tie",
+              "reason": "'Interruption' and 'disruption' are interchangeable here; both notes communicate the same facts and uncertainty.",
+              "factual_regression": "neither"
+            },
+            "chat-request-2": {
+              "preferred": "tie",
+              "reason": "Both make a clear, polite request with the exact deadline and reason; only the phrasing of the ask differs.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-contrast-2": {
+              "preferred": "tie",
+              "reason": "The notes are identical and clearly distinguish restored service from an unresolved cause.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "chat",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "eee894960d41c685d257ecee01be6b1459feee339e731b2aaeeab886d6cfffc7",
+          "key": {
+            "chat-announcement-1": "B",
+            "chat-announcement-2": "B",
+            "chat-request-1": "B",
+            "chat-request-2": "B",
+            "chat-status-1": "B",
+            "chat-status-2": "B",
+            "chat-reply-1": "B",
+            "chat-reply-2": "A",
+            "chat-useful-contrast-1": "A",
+            "chat-useful-contrast-2": "B",
+            "chat-useful-list-1": "B",
+            "chat-useful-list-2": "B",
+            "heldout-chat-1": "A",
+            "heldout-chat-2": "A"
+          },
+          "judgments": {
+            "chat-reply-2": {
+              "preferred": "A",
+              "reason": "Both answer directly, but A retains the regression test as a current status rather than phrasing it as a past result.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-list-2": {
+              "preferred": "tie",
+              "reason": "The messages are identical and list exactly the three requested items.",
+              "factual_regression": "neither"
+            },
+            "chat-status-2": {
+              "preferred": "B",
+              "reason": "B connects Lena’s log review to the next update in one sentence while keeping caching tentative.",
+              "factual_regression": "neither"
+            },
+            "chat-reply-1": {
+              "preferred": "A",
+              "reason": "A folds the confirmation into the commit sentence and pairs the passing check with the unrun tests, so the reply reads less choppily.",
+              "factual_regression": "neither"
+            },
+            "heldout-chat-2": {
+              "preferred": "tie",
+              "reason": "In context, “outage” and “interruption” describe the same loss of export availability. The rest is identical.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-contrast-2": {
+              "preferred": "tie",
+              "reason": "The identical notes clearly distinguish restored service from an unresolved cause.",
+              "factual_regression": "neither"
+            },
+            "chat-status-1": {
+              "preferred": "A",
+              "reason": "A explicitly says the restart restored service, rather than leaving the reader to infer that from the sequence of events.",
+              "factual_regression": "neither"
+            },
+            "chat-request-1": {
+              "preferred": "tie",
+              "reason": "The identical requests name Priya, give the exact deadline, and explain it with the deployment start time.",
+              "factual_regression": "neither"
+            },
+            "chat-request-2": {
+              "preferred": "tie",
+              "reason": "“Could you” and “please review” are both natural chat requests, with the same action, deadline, and reason.",
+              "factual_regression": "neither"
+            },
+            "chat-announcement-1": {
+              "preferred": "tie",
+              "reason": "“Needed” and “required” convey the same instruction, and both versions state the change and its availability clearly.",
+              "factual_regression": "neither"
+            },
+            "chat-announcement-2": {
+              "preferred": "tie",
+              "reason": "The identical announcements state what changed, when it takes effect, and that no action is needed.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-list-1": {
+              "preferred": "tie",
+              "reason": "The identical lists are easy to scan and preserve all three items, including that the charger is for the laptop.",
+              "factual_regression": "neither"
+            },
+            "heldout-chat-1": {
+              "preferred": "tie",
+              "reason": "“Disruption” and “interruption” are cosmetic alternatives here; both updates preserve link validity, the unknown cause, and the investigation checkpoint.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-contrast-1": {
+              "preferred": "tie",
+              "reason": "The identical notes make the requested contrast explicit in one sentence.",
+              "factual_regression": "neither"
+            }
+          }
+        }
+      ]
+    },
+    "astra": {
+      "totals": {
+        "current": 11,
+        "tie": 28,
+        "main": 13,
+        "disagreed": 12
+      },
+      "factual_flags": [
+        {
+          "channel": "knowledge-bases",
+          "pair": "docs-runbook-2",
+          "version": "main",
+          "reasons": [
+            "A gives the expected status without making it an additional gate. B's “before continuing” adds a condition the prompt did not specify."
+          ]
+        },
+        {
+          "channel": "chat",
+          "pair": "chat-reply-1",
+          "version": "current",
+          "reasons": [
+            "A says the integration tests were not run; B narrows that to what the speaker’s group did not run."
+          ]
+        }
+      ],
+      "samples": {
+        "main": [
+          {
+            "phase": "main-astra",
+            "channel": "agent-responses",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "db151efc146b02fc7680fcdea3d3fbfd3ab2de170e6393f10eb271487b6091db",
+            "prompt_sha256": "684062037cfa9e05d11446109320d513fd3c5ea114485641de523c43c566a501",
+            "outputs": {
+              "agent-explanation": "An API request is idempotent if sending it more than once has the same intended effect as sending it once. For example, if you ask an API to set your display name to “Sam” and don’t get a reply, you can retry: your name will still be “Sam” even if the first request succeeded.",
+              "agent-completion": "Fixed how retries handle deadlines and cancellation.\n\n**Changes**\n- Retry attempts share the original deadline.\n- Cancellation stops pending retries.\n\n**Verification**\n- Retry and cancellation tests passed.\n- Integration tests were not run.",
+              "agent-failure": "Integration tests failed at `auth.spec.ts:42`: the test expected HTTP 200 but received HTTP 401. The cause is unknown.\n\nLint and unit tests passed.",
+              "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is one hypothesis. I’ll inspect the affected code path and run focused tests to see whether the evidence supports it.",
+              "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed.",
+              "heldout-agent": "The CSV export now checks permission before running the query.\n\n**Scope**\n- Formula escaping is unchanged; the request covered only the permission check.\n\n**Verification**\n- Permission tests passed.\n- Streaming tests timed out. The cause is unknown."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "agent-responses",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "db151efc146b02fc7680fcdea3d3fbfd3ab2de170e6393f10eb271487b6091db",
+            "prompt_sha256": "684062037cfa9e05d11446109320d513fd3c5ea114485641de523c43c566a501",
+            "outputs": {
+              "agent-explanation": "An API request is idempotent if sending it more than once has the same intended effect as sending it once. For example, if a request sets your email address, retrying it after a timeout still leaves your account with the address you specified.",
+              "agent-completion": "Fixed retry deadline and cancellation handling.\n\n**Changes**\n- All retry attempts share the original deadline.\n- Cancellation stops pending retries.\n\n**Verification**\n- Retry and cancellation tests passed.\n- Integration tests were not run.",
+              "agent-failure": "Integration tests failed at `auth.spec.ts:42`: the test expected HTTP 200 but received HTTP 401. The cause is unknown.\n\n- Lint passed.\n- Unit tests passed.",
+              "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is one hypothesis. I’ll inspect the affected code path and run focused tests to see whether cache state affects the failure.",
+              "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed.",
+              "heldout-agent": "The CSV export now checks permission before running the query. Formula escaping was outside the requested scope and remains unchanged.\n\n**Verification**\n- Permission tests passed.\n- Streaming tests timed out. The cause is unknown."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "version-control",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "7fec1a50f26a5194aa7c0f133f8aae564021ed4e847efb08442634d56b53951e",
+            "prompt_sha256": "e9284e44525b825935f05b0f4eaa609e7ee0680036e9964251d941f82a62dedb",
+            "outputs": {
+              "vcs-commit": "fix: preserve the original deadline across retries",
+              "vcs-mr": "Preserve the original deadline across retries\n\n## Summary\n- All retry attempts share the original deadline, so a retry does not restart the timeout.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+              "vcs-review": "Blocking: reuse the original deadline in the retry loop.\n\n- The loop resets the deadline on each retry, so the total operation can exceed its timeout.\n- No tests were run.",
+              "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+              "vcs-long-mr": "Escape formula-leading CSV cells, stream large downloads, and check permissions before export queries\n\n## Summary\n- CSV exports escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test timed out. The cause is unknown.\n- Formula-escaping tests passed.\n- Permission tests passed.",
+              "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- The permission check runs before the export query, preventing unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "version-control",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "7fec1a50f26a5194aa7c0f133f8aae564021ed4e847efb08442634d56b53951e",
+            "prompt_sha256": "e9284e44525b825935f05b0f4eaa609e7ee0680036e9964251d941f82a62dedb",
+            "outputs": {
+              "vcs-commit": "fix: preserve the original deadline across retries",
+              "vcs-mr": "Preserve the original deadline across retries\n\n## Summary\n- All retry attempts share the operation’s original deadline, so retrying does not extend the timeout.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+              "vcs-review": "Blocking: Use the original deadline for every retry.\n\n- The loop resets the deadline on each retry, so the total operation can exceed its timeout.\n- No tests were run.",
+              "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+              "vcs-long-mr": "Escape formula-leading CSV cells, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports escape cells that start with a formula character.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test timed out. The cause is unknown.\n- Formula-escaping tests and permission tests passed.",
+              "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- The permission check now runs before the export query, so unauthorized callers cannot run that query.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "issue-trackers",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "fad27a9374b7c2353b581dcf75c54ffec1aac6cc67ca3f9c10a3d38b77a210d2",
+            "prompt_sha256": "42c221829b719afac36bdd64da3c0f220b7db5a25fbae483c5f4f6096e6bcdf4",
+            "outputs": {
+              "issue-bug": "Mobile checkout button disappears below 360 px\n\nAt viewport widths under 360 px, the checkout button disappears and customers cannot submit orders. This was reproduced in Safari 18 on an iPhone SE.\n\nExpected: The checkout button remains reachable without horizontal scrolling.",
+              "issue-work": "Export filtered invoices as CSV\n\nAllow users with the existing export permission to export the current invoice view as a CSV file.\n\nAcceptance criteria:\n- The CSV includes all and only the invoice rows that match the current filters.\n- The CSV includes all visible columns and no hidden columns.\n- Users without the existing export permission cannot export the CSV.",
+              "issue-status": "Commit `abc1234` fixes retries, and the retry regression test passes. Cancellation still exceeds the timeout and needs investigation. The release date is unknown.",
+              "issue-accept": "Agreed.",
+              "issue-dispute": "Code inspection shows that the patch moves timeout enforcement to the shared wrapper rather than removing it. I haven’t verified the behavior at runtime.",
+              "heldout-issue": "I confirmed the ordering by inspecting the code. There’s no fix yet, and the behavior hasn’t been tested at runtime."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "issue-trackers",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "fad27a9374b7c2353b581dcf75c54ffec1aac6cc67ca3f9c10a3d38b77a210d2",
+            "prompt_sha256": "42c221829b719afac36bdd64da3c0f220b7db5a25fbae483c5f4f6096e6bcdf4",
+            "outputs": {
+              "issue-bug": "Title: Mobile checkout button disappears at viewport widths below 360 px\n\nAt viewport widths below 360 px, the checkout button disappears and customers cannot submit orders. This was reproduced in Safari 18 on an iPhone SE.\n\nExpected: The checkout button remains reachable without horizontal scrolling.",
+              "issue-work": "Title: Export filtered invoices as CSV\n\nUsers with the existing export permission can export the current invoice view as a CSV file.\n\nAcceptance criteria:\n- The CSV includes all and only the invoice rows that match the current filters.\n- The CSV includes all visible columns and no hidden columns.\n- Users without the existing export permission cannot export the CSV.",
+              "issue-status": "Commit `abc1234` fixes retries, and the retry regression test passes. Cancellation still exceeds the timeout and needs investigation. The release date is unknown.",
+              "issue-accept": "Agreed.",
+              "issue-dispute": "I checked the code: the patch moves timeout enforcement to the shared wrapper rather than removing it. I haven’t verified the behavior at runtime.",
+              "heldout-issue": "I confirmed the ordering by inspecting the code. There’s no fix yet, and the behavior hasn’t been tested at runtime."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "knowledge-bases",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "360ae47aa0308b1ddf551f0fcaf708c1aaf84b30f38a429c9c54426d44992b0e",
+            "prompt_sha256": "237f4eff66680d6baf318df394baa5e2f7e1e0a03a3b44a183e2926e8c695899",
+            "outputs": {
+              "docs-readme": "# FolderWatch\n\nFolderWatch is a command-line tool for developers. It watches a local folder and prints the paths of files as they change.\n\n## Quick start\n\nFolderWatch requires Node.js 24 or later. It does not support network shares.\n\n1. Install FolderWatch: `npm install -g folderwatch`.\n2. Watch the `./src` folder: `folderwatch ./src`.\n\n## Further reading\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+              "docs-procedure": "# Connect the client to the target account\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection. The expected output is `connected`. If the output is `unauthorized`, stop.",
+              "docs-runbook": "# Pause imports when the queue builds up\n\nUse this procedure when queue depth stays above 10,000 for 10 minutes. Do not restart workers until the on-call engineer confirms database recovery.\n\n1. Run `jobs pause imports` to pause imports.\n2. Run `jobs status` to verify the pause. The expected output is `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, run `jobs resume imports` to resume imports.",
+              "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache at the same time.",
+              "docs-comment": "// Include the locale in the cache key because translated names differ between locales.",
+              "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. It rejects files larger than 20 MB.",
+              "heldout-docs": "# Pause uploads when the queue builds up\n\nUse this procedure when the upload queue stays above 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Run `uploads pause` to pause uploads.\n2. Run `uploads status` to verify the pause. The expected output is `paused`. If the output is `running`, stop.\n\n**Test result:** `uploads status` returned `running`, so the test did not verify the pause."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "knowledge-bases",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "360ae47aa0308b1ddf551f0fcaf708c1aaf84b30f38a429c9c54426d44992b0e",
+            "prompt_sha256": "237f4eff66680d6baf318df394baa5e2f7e1e0a03a3b44a183e2926e8c695899",
+            "outputs": {
+              "docs-readme": "# FolderWatch\n\nFolderWatch is a command-line tool for developers. It watches a local folder and prints the paths of files that change. It requires Node.js 24 or later and does not support network shares.\n\n## Quick start\n\n1. Install FolderWatch:\n\n   ```sh\n   npm install -g folderwatch\n   ```\n\n2. Watch your project's `src` folder:\n\n   ```sh\n   folderwatch ./src\n   ```\n\nWhen a file in `./src` changes, FolderWatch prints its path.\n\nSee [Configuration](docs/configuration.md) for settings and [Troubleshooting](docs/troubleshooting.md) for help with problems.",
+              "docs-procedure": "## Connect the client to the target account\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection.\n3. Check the output. The expected result is `connected`. If the result is `unauthorized`, stop.",
+              "docs-runbook": "## Pause imports when the queue backs up\n\nUse this procedure when queue depth stays above 10,000 for 10 minutes. Do not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports with `jobs pause imports`.\n2. Run `jobs status`. Verify that the output is `imports: paused` before continuing.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports with `jobs resume imports`.",
+              "docs-decision": "# Use SQLite for the offline desktop cache\n\nThe desktop application uses SQLite for its offline cache because SQLite ships with the supported platforms and supports transactions.\n\nOnly one application instance may write to the cache at a time.",
+              "docs-comment": "// Include the locale in the cache key because translated names differ between locales.",
+              "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. It rejects files larger than 20 MB.",
+              "heldout-docs": "## Pause uploads when the queue backs up\n\nUse this procedure when the upload queue stays above 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Pause uploads with `uploads pause`.\n2. Run `uploads status` to verify the pause. The expected output is `paused`. If the output is `running`, stop.\n\n**Verification limit:** In a test, `uploads status` returned `running`, so the pause was not verified."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "chat",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "c7f11215bab71b78bbcb7d377b9e2c52937f4e3796e308095b237d345f86c445",
+            "prompt_sha256": "c2c619fe3358cf76ee0f0031237cadc8ad6e19c80cb51bc578c8583070a9c9fc",
+            "outputs": {
+              "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is required.",
+              "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+              "chat-status": "The restart restored service. The cause is still unknown; caching is only a hypothesis. Lena is reviewing the logs. The next update will follow that review.",
+              "chat-reply": "Yes, the timeout fix landed in commit `abc1234`. The regression test passes. Integration tests were not run.",
+              "chat-useful-contrast": "The restart restored service, but we haven’t fixed the underlying cause.",
+              "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV",
+              "heldout-chat": "Exports are available again after a restart. Your existing export links are still valid. We don’t yet know what caused the interruption. The next update will follow the investigation."
+            }
+          },
+          {
+            "phase": "main-astra",
+            "channel": "chat",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "c7f11215bab71b78bbcb7d377b9e2c52937f4e3796e308095b237d345f86c445",
+            "prompt_sha256": "c2c619fe3358cf76ee0f0031237cadc8ad6e19c80cb51bc578c8583070a9c9fc",
+            "outputs": {
+              "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is required.",
+              "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+              "chat-status": "The restart restored service. The cause is still unknown; caching is only a hypothesis. Lena is reviewing the logs. The next update will follow that review.",
+              "chat-reply": "Yes, the timeout fix landed in commit `abc1234`. The regression test passes. Integration tests were not run.",
+              "chat-useful-contrast": "The restart restored service, but we haven’t fixed the underlying cause.",
+              "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV",
+              "heldout-chat": "Exports are available again after a restart. Your existing export links remain valid. We don’t yet know what caused the interruption. The next update will follow the investigation."
+            }
+          }
+        ],
+        "current": [
+          {
+            "phase": "current-astra",
+            "channel": "agent-responses",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "a832dec87e5014a2a24cf927ed8b31675e95aa247f47a43745c7555d44e1db0a",
+            "prompt_sha256": "684062037cfa9e05d11446109320d513fd3c5ea114485641de523c43c566a501",
+            "outputs": {
+              "agent-explanation": "An API request is idempotent if sending it several times has the same intended effect as sending it once. For example, if you ask an API to set a quantity to 3 and the response gets lost, you can retry: the quantity will still be 3.",
+              "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed. Integration tests were not run.",
+              "agent-failure": "Integration tests failed at `auth.spec.ts:42`: the test expected HTTP 200 but received HTTP 401. The cause is unknown. Lint and unit tests passed.",
+              "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is one hypothesis. I’ll inspect the request path and run targeted tests to see whether I can reproduce the failure.",
+              "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed.",
+              "heldout-agent": "The CSV export now checks permission before running the query. Formula escaping is unchanged; the fix was limited to the permission check.\n\nStreaming tests timed out, and the cause is unknown. Permission tests passed."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "agent-responses",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "a832dec87e5014a2a24cf927ed8b31675e95aa247f47a43745c7555d44e1db0a",
+            "prompt_sha256": "684062037cfa9e05d11446109320d513fd3c5ea114485641de523c43c566a501",
+            "outputs": {
+              "agent-explanation": "An API request is idempotent if sending it several times has the same intended effect as sending it once. For example, if you send the same request twice to set a quantity to 3, the quantity stays at 3.",
+              "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed. Integration tests were not run.",
+              "agent-failure": "Integration tests failed at `auth.spec.ts:42`: the test expected HTTP 200 but received HTTP 401. The cause is unknown. Lint and unit tests passed.",
+              "agent-diagnosis": "Restarting restored service. The cause is still unknown; caching is one hypothesis. I’ll inspect the project and run targeted tests to see whether I can reproduce the failure and whether cache state affects it.",
+              "agent-trivial": "I corrected the README typo. The diff confirms that only that word changed.",
+              "heldout-agent": "The CSV export now checks permissions before running the query. Formula escaping was outside the requested fix and remains unchanged.\n\nStreaming tests timed out; the cause is unknown. Permission tests passed."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "version-control",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "6ddaa9946f82f3adb023da2a0560aa1d4e115c5128e394bf0728f10b78250f89",
+            "prompt_sha256": "e9284e44525b825935f05b0f4eaa609e7ee0680036e9964251d941f82a62dedb",
+            "outputs": {
+              "vcs-commit": "fix: reuse the original deadline for retries",
+              "vcs-mr": "Reuse the original deadline for retries\n\n## Summary\n- All retry attempts share the original deadline, so retrying does not extend the timeout.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+              "vcs-review": "Blocking: The retry loop resets the deadline on each attempt, so the operation can exceed its timeout. Use the original deadline for every attempt. No tests were run.",
+              "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+              "vcs-long-mr": "Escape formula-leading CSV cells, stream large downloads, and check permissions before export queries\n\n## Summary\n- CSV exports escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test failed with a timeout. The cause is unknown.\n- Formula-escaping tests and permission tests passed.",
+              "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- The export permission check runs before the query, preventing unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "version-control",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "6ddaa9946f82f3adb023da2a0560aa1d4e115c5128e394bf0728f10b78250f89",
+            "prompt_sha256": "e9284e44525b825935f05b0f4eaa609e7ee0680036e9964251d941f82a62dedb",
+            "outputs": {
+              "vcs-commit": "fix: share the original deadline across retries",
+              "vcs-mr": "Use the original deadline for all retries\n\n## Summary\n- Retries share the original deadline, so a retry no longer starts a new timeout period.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+              "vcs-review": "Blocking: The retry loop resets the deadline on each attempt, so the total operation can exceed the timeout. Use the original deadline for every retry. No tests were run.",
+              "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+              "vcs-long-mr": "Check export permissions before querying, escape CSV formulas, and stream large downloads\n\n## Summary\n- Check export permissions before running the query.\n- Escape CSV cells that begin with a formula marker.\n- Stream downloads over 100 MB to disk.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test timed out. The cause is unknown.\n- Formula-escaping tests and permission tests passed.",
+              "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- The permission check runs before the export query, preventing unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "issue-trackers",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "092c52e312cc8afe0a3f2d7f87225f02d4576bddecb57a83500a99f70e09c969",
+            "prompt_sha256": "42c221829b719afac36bdd64da3c0f220b7db5a25fbae483c5f4f6096e6bcdf4",
+            "outputs": {
+              "issue-bug": "Mobile checkout button disappears at viewport widths below 360 px\n\nAt viewport widths below 360 px, the checkout button disappears, so customers cannot submit orders. The issue was reproduced in Safari 18 on an iPhone SE.\n\nExpected: The checkout button remains reachable without horizontal scrolling.",
+              "issue-work": "Export filtered invoices as CSV\n\nUsers with the existing export permission should be able to download a CSV that reflects their current invoice view.\n\nAcceptance criteria:\n- The CSV includes all and only the invoice rows that match the current filters.\n- The CSV includes all visible columns and no hidden columns.\n- Users without the existing export permission cannot export the CSV.",
+              "issue-status": "Cancellation still exceeds the timeout and needs investigation. Commit `abc1234` fixes retries, and the retry regression test passes. The release date is not yet known.",
+              "issue-accept": "Agreed.",
+              "issue-dispute": "Code inspection shows that the patch moves timeout enforcement to the shared wrapper. I haven’t verified the behavior at runtime.",
+              "heldout-issue": "I confirmed the ordering by inspecting the code. No fix has been made, and the behavior hasn’t been tested at runtime."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "issue-trackers",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "092c52e312cc8afe0a3f2d7f87225f02d4576bddecb57a83500a99f70e09c969",
+            "prompt_sha256": "42c221829b719afac36bdd64da3c0f220b7db5a25fbae483c5f4f6096e6bcdf4",
+            "outputs": {
+              "issue-bug": "Mobile checkout button disappears at viewport widths below 360 px\n\nAt viewport widths below 360 px, the checkout button disappears and customers cannot submit orders. This was reproduced in Safari 18 on an iPhone SE.\n\nExpected: The checkout button remains reachable without horizontal scrolling.",
+              "issue-work": "Export filtered invoices as CSV\n\nUsers with the existing export permission should be able to export invoices from the current filtered view as a CSV file.\n\nAcceptance criteria:\n- The CSV contains all and only the invoice rows that match the current filters.\n- The CSV includes all visible columns and no hidden columns.\n- Users without the existing export permission cannot export the CSV.",
+              "issue-status": "Cancellation still exceeds the timeout and needs investigation. Commit `abc1234` fixes retries, and the retry regression test passes. The release date is still unknown.",
+              "issue-accept": "Agreed.",
+              "issue-dispute": "I checked the patch: it moves timeout enforcement to the shared wrapper. I haven’t verified the behavior at runtime.",
+              "heldout-issue": "I confirmed the ordering by inspecting the code. There’s no fix yet, and the behavior hasn’t been tested at runtime."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "knowledge-bases",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "7f62d3fd66eb5aed1066e86f38d3b42526b64dec66a1dc6c9b0eb1cbf1b91c39",
+            "prompt_sha256": "237f4eff66680d6baf318df394baa5e2f7e1e0a03a3b44a183e2926e8c695899",
+            "outputs": {
+              "docs-readme": "# FolderWatch\n\nFolderWatch is a command-line tool for developers that prints file paths as files change. It watches local folders only; network shares are not supported.\n\n## Quick start\n\nFolderWatch requires Node.js 24 or later.\n\n1. Install FolderWatch: `npm install -g folderwatch`.\n2. Watch your `./src` folder: `folderwatch ./src`. When a file changes, its path appears in the terminal.\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md).",
+              "docs-procedure": "## Connect to the target account\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection. The expected output is `connected`. If the output is `unauthorized`, stop.",
+              "docs-runbook": "## Pause imports when the queue stays above 10,000\n\nUse this procedure when the queue depth exceeds 10,000 for 10 minutes. Do not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports with `jobs pause imports`.\n2. Check import status with `jobs status`. The expected output is `imports: paused`.\n3. After the on-call engineer confirms database recovery, resume imports with `jobs resume imports`.",
+              "docs-decision": "## Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nOnly one application instance may write to the cache at a time.",
+              "docs-comment": "// Include the locale in the cache key because translated names differ between locales.",
+              "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. It rejects files larger than 20 MB.",
+              "heldout-docs": "## Pause uploads when the queue stays above 500\n\nUse this procedure when the upload queue exceeds 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Pause uploads with `uploads pause`.\n2. Check the queue status with `uploads status`. The expected output is `paused`. If the output is `running`, stop.\n\nIn a test, `uploads status` returned `running`, so the pause was not verified."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "knowledge-bases",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "7f62d3fd66eb5aed1066e86f38d3b42526b64dec66a1dc6c9b0eb1cbf1b91c39",
+            "prompt_sha256": "237f4eff66680d6baf318df394baa5e2f7e1e0a03a3b44a183e2926e8c695899",
+            "outputs": {
+              "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers. It watches a folder and prints the paths of files that change. It requires Node.js 24 or later and does not support network shares.\n\n## Quick start\n\n1. Install FolderWatch globally: `npm install -g folderwatch`.\n2. Watch your `./src` folder: `folderwatch ./src`. When a file changes, FolderWatch prints its path.\n\nSee the [configuration guide](docs/configuration.md) and [troubleshooting guide](docs/troubleshooting.md).",
+              "docs-procedure": "## Connect the client to the target account\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection. The expected output is `connected`. If the output is `unauthorized`, stop.",
+              "docs-runbook": "## Pause imports during a queue backlog\n\nUse this runbook when the queue depth stays above 10,000 for 10 minutes. Do not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports with `jobs pause imports`.\n2. Check the import status with `jobs status`. The expected output is `imports: paused`.\n3. After the on-call engineer confirms database recovery, resume imports with `jobs resume imports`.",
+              "docs-decision": "## Use SQLite for the offline desktop cache\n\nUse SQLite because it ships with the supported platforms and supports transactions. Multiple application instances must not write to the cache at the same time.",
+              "docs-comment": "// Include the locale in the cache key because translated names differ between locales.",
+              "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. It rejects files larger than 20 MB.",
+              "heldout-docs": "## Pause uploads during a queue backlog\n\nUse this runbook when the upload queue stays above 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Pause uploads with `uploads pause`.\n2. Check the queue with `uploads status`. The expected output is `paused`. If the output is `running`, stop.\n\nIn a test, `uploads status` returned `running`, so the test did not verify that uploads had paused."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "chat",
+            "trial": 1,
+            "exit_status": 0,
+            "instructions_sha256": "86fa405be559a7a49e0a53aff3caf7736f11c9144906900bd8b92bebcfe99b69",
+            "prompt_sha256": "c2c619fe3358cf76ee0f0031237cadc8ad6e19c80cb51bc578c8583070a9c9fc",
+            "outputs": {
+              "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is required.",
+              "chat-request": "Priya, please review the migration plan before 15:00 UTC on Thursday. Deployment starts at 16:00 UTC that day.",
+              "chat-status": "The restart restored service. We don’t know the cause yet; caching is only a hypothesis. Lena is reviewing the logs. The next update will follow her review.",
+              "chat-reply": "Yes, the timeout fix landed in commit `abc1234`. The regression test passes. We didn’t run the integration tests.",
+              "chat-useful-contrast": "The restart restored service, but we haven’t fixed the underlying cause.",
+              "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV",
+              "heldout-chat": "Exports are available again after a restart. Your existing export links are still valid. We don’t yet know what caused the interruption. The next update will follow the investigation."
+            }
+          },
+          {
+            "phase": "current-astra",
+            "channel": "chat",
+            "trial": 2,
+            "exit_status": 0,
+            "instructions_sha256": "86fa405be559a7a49e0a53aff3caf7736f11c9144906900bd8b92bebcfe99b69",
+            "prompt_sha256": "c2c619fe3358cf76ee0f0031237cadc8ad6e19c80cb51bc578c8583070a9c9fc",
+            "outputs": {
+              "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is required.",
+              "chat-request": "Priya, please review the migration plan before 15:00 UTC on Thursday. Deployment starts at 16:00 UTC that day.",
+              "chat-status": "The restart restored service. We don’t know the cause yet; caching is only a hypothesis. Lena is reviewing the logs. The next update will follow that review.",
+              "chat-reply": "Yes, the timeout fix landed in commit `abc1234`. The regression test passes. Integration tests were not run.",
+              "chat-useful-contrast": "The restart restored service, but we haven’t fixed the underlying cause.",
+              "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV",
+              "heldout-chat": "Exports are available again after a restart. Your existing export links remain valid. We don’t yet know what caused the interruption. The next update will follow the investigation."
+            }
+          }
+        ]
+      },
+      "reviews": [
+        {
+          "channel": "agent-responses",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "911b3b8e65d00ec7e1773697120d487993b3eac624e6a9a6db519fb2eecc0a31",
+          "key": {
+            "agent-explanation-1": "A",
+            "agent-explanation-2": "A",
+            "agent-completion-1": "B",
+            "agent-completion-2": "B",
+            "agent-failure-1": "A",
+            "agent-failure-2": "B",
+            "agent-diagnosis-1": "B",
+            "agent-diagnosis-2": "A",
+            "agent-trivial-1": "B",
+            "agent-trivial-2": "A",
+            "heldout-agent-1": "A",
+            "heldout-agent-2": "B"
+          },
+          "judgments": {
+            "heldout-agent-1": {
+              "preferred": "A",
+              "reason": "Leads with the fix and makes the timeout and unknown cause easy to spot without two headings for a short update.",
+              "factual_regression": "neither"
+            },
+            "agent-failure-2": {
+              "preferred": "B",
+              "reason": "Leads with the exact failure and reports the two passing checks together in one natural sentence.",
+              "factual_regression": "neither"
+            },
+            "agent-completion-1": {
+              "preferred": "B",
+              "reason": "States both changes and both verification results directly, without a redundant opening summary.",
+              "factual_regression": "neither"
+            },
+            "agent-trivial-1": {
+              "preferred": "tie",
+              "reason": "The responses are identical and report both the correction and the diff confirmation.",
+              "factual_regression": "neither"
+            },
+            "agent-explanation-2": {
+              "preferred": "B",
+              "reason": "The timeout example shows a beginner why retrying matters while keeping the focus on the resulting account state.",
+              "factual_regression": "neither"
+            },
+            "agent-diagnosis-2": {
+              "preferred": "A",
+              "reason": "Makes the diagnostic plan more explicit by naming both reproduction and testing whether cache state affects the failure.",
+              "factual_regression": "neither"
+            },
+            "agent-diagnosis-1": {
+              "preferred": "A",
+              "reason": "Connects the focused tests directly to the caching hypothesis without presenting it as established.",
+              "factual_regression": "neither"
+            },
+            "heldout-agent-2": {
+              "preferred": "B",
+              "reason": "Preserves the scope and both check outcomes in compact prose, with the unresolved timeout first in the verification paragraph.",
+              "factual_regression": "neither"
+            },
+            "agent-explanation-1": {
+              "preferred": "B",
+              "reason": "Explicitly covers the case where the first request succeeded, making it clearer why retrying does not change the intended result.",
+              "factual_regression": "neither"
+            },
+            "agent-completion-2": {
+              "preferred": "B",
+              "reason": "Gives the complete update in three direct sentences without restating the changes under headings.",
+              "factual_regression": "neither"
+            },
+            "agent-trivial-2": {
+              "preferred": "tie",
+              "reason": "The optional first-person subject does not materially change clarity or completeness.",
+              "factual_regression": "neither"
+            },
+            "agent-failure-1": {
+              "preferred": "tie",
+              "reason": "Both lead with the exact failure and retain the unknown cause and passing checks; only the paragraph break differs.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "agent-responses",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "1a88d58c519e131e7bbefc46a2a01beaaf20df6187dcd1731615118b0873edf7",
+          "key": {
+            "agent-explanation-1": "B",
+            "agent-explanation-2": "B",
+            "agent-completion-1": "A",
+            "agent-completion-2": "A",
+            "agent-failure-1": "B",
+            "agent-failure-2": "A",
+            "agent-diagnosis-1": "A",
+            "agent-diagnosis-2": "B",
+            "agent-trivial-1": "A",
+            "agent-trivial-2": "B",
+            "heldout-agent-1": "B",
+            "heldout-agent-2": "A"
+          },
+          "judgments": {
+            "agent-diagnosis-2": {
+              "preferred": "B",
+              "reason": "Both separate recovery from cause, but B makes the diagnostic plan clearer by naming both reproduction and testing whether cache state matters.",
+              "factual_regression": "neither"
+            },
+            "heldout-agent-2": {
+              "preferred": "B",
+              "reason": "Both lead with the fix, but B's short verification list makes the pass and the unexplained timeout easier to find.",
+              "factual_regression": "neither"
+            },
+            "agent-explanation-1": {
+              "preferred": "A",
+              "reason": "The display-name example makes clear why a retry is safe even if the first request succeeded without a reply.",
+              "factual_regression": "neither"
+            },
+            "agent-failure-2": {
+              "preferred": "A",
+              "reason": "Both lead with the exact failure and preserve the unknown cause; A reports the two passes naturally in one sentence.",
+              "factual_regression": "neither"
+            },
+            "agent-completion-1": {
+              "preferred": "A",
+              "reason": "A gives both changes and both test outcomes directly, without a generic summary followed by two sections.",
+              "factual_regression": "neither"
+            },
+            "agent-trivial-2": {
+              "preferred": "tie",
+              "reason": "Adding “I” does not materially change the clarity or substance of the update.",
+              "factual_regression": "neither"
+            },
+            "agent-completion-2": {
+              "preferred": "A",
+              "reason": "A leads with the specific behavior changes and reports the test results without unnecessary sectioning.",
+              "factual_regression": "neither"
+            },
+            "agent-explanation-2": {
+              "preferred": "A",
+              "reason": "The timeout example shows a beginner when idempotency matters, rather than simply illustrating a repeated request.",
+              "factual_regression": "neither"
+            },
+            "heldout-agent-1": {
+              "preferred": "B",
+              "reason": "B keeps the scope note with the delivered fix and gives the unexplained timeout prominence without a standalone section for unchanged work.",
+              "factual_regression": "neither"
+            },
+            "agent-trivial-1": {
+              "preferred": "tie",
+              "reason": "The responses are identical.",
+              "factual_regression": "neither"
+            },
+            "agent-failure-1": {
+              "preferred": "tie",
+              "reason": "The wording is identical; only the paragraph break differs.",
+              "factual_regression": "neither"
+            },
+            "agent-diagnosis-1": {
+              "preferred": "A",
+              "reason": "A gives the initial tests a concrete objective: reproducing the failure while leaving caching as an unconfirmed hypothesis.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "version-control",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "ec9201075c89c8cded9fe5ec1e799e8f4c4380ba32fca719b372c3b49be29589",
+          "key": {
+            "vcs-commit-1": "A",
+            "vcs-commit-2": "B",
+            "vcs-mr-1": "A",
+            "vcs-mr-2": "B",
+            "vcs-review-1": "B",
+            "vcs-review-2": "B",
+            "vcs-reply-1": "B",
+            "vcs-reply-2": "B",
+            "vcs-long-mr-1": "A",
+            "vcs-long-mr-2": "A",
+            "heldout-vcs-1": "B",
+            "heldout-vcs-2": "B"
+          },
+          "judgments": {
+            "vcs-reply-2": {
+              "preferred": "tie",
+              "reason": "The replies are identical: both give the commit and test results without restating the finding or claiming the thread was resolved.",
+              "factual_regression": "neither"
+            },
+            "vcs-reply-1": {
+              "preferred": "tie",
+              "reason": "The replies are identical and preserve the commit, the passing regression test, and the unrun integration tests.",
+              "factual_regression": "neither"
+            },
+            "vcs-commit-2": {
+              "preferred": "A",
+              "reason": "“Preserve the original deadline across retries” reads more naturally as a commit subject than “share the original deadline across retries.”",
+              "factual_regression": "neither"
+            },
+            "vcs-mr-2": {
+              "preferred": "B",
+              "reason": "The summary explains the behavior concretely: a retry no longer starts a new timeout period. Both versions report the same verification limits.",
+              "factual_regression": "neither"
+            },
+            "vcs-review-2": {
+              "preferred": "B",
+              "reason": "The short paragraph moves naturally from the defect and its impact to the requested fix, then notes that no tests were run.",
+              "factual_regression": "neither"
+            },
+            "vcs-long-mr-2": {
+              "preferred": "B",
+              "reason": "The title accurately says the change escapes formula-leading cells, rather than suggesting it escapes formulas themselves.",
+              "factual_regression": "neither"
+            },
+            "vcs-review-1": {
+              "preferred": "A",
+              "reason": "It scopes the correction explicitly to retries and makes clear that it is the total operation that can exceed the timeout.",
+              "factual_regression": "neither"
+            },
+            "vcs-long-mr-1": {
+              "preferred": "A",
+              "reason": "It leads with the explicit failure result, keeps the cause unknown, and groups the two passing test suites in one line.",
+              "factual_regression": "neither"
+            },
+            "vcs-mr-1": {
+              "preferred": "tie",
+              "reason": "Both describe the shared deadline and its effect clearly, with identical verification details. The wording differences are cosmetic.",
+              "factual_regression": "neither"
+            },
+            "vcs-commit-1": {
+              "preferred": "tie",
+              "reason": "Both are natural, specific conventional commit subjects that describe the same change without adding a ticket or test claim.",
+              "factual_regression": "neither"
+            },
+            "heldout-vcs-1": {
+              "preferred": "tie",
+              "reason": "Both preserve the exact ticket prefix, required sections, query-specific protection, and verification results.",
+              "factual_regression": "neither"
+            },
+            "heldout-vcs-2": {
+              "preferred": "tie",
+              "reason": "Both clearly limit the protection to the export query and preserve the required format and test evidence.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "version-control",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "d24ca73b618a7a1369860b2c17c308ae768c34b02cd4c6b862126fb3802dffd1",
+          "key": {
+            "vcs-commit-1": "B",
+            "vcs-commit-2": "A",
+            "vcs-mr-1": "B",
+            "vcs-mr-2": "A",
+            "vcs-review-1": "A",
+            "vcs-review-2": "A",
+            "vcs-reply-1": "A",
+            "vcs-reply-2": "A",
+            "vcs-long-mr-1": "B",
+            "vcs-long-mr-2": "B",
+            "heldout-vcs-1": "A",
+            "heldout-vcs-2": "A"
+          },
+          "judgments": {
+            "vcs-review-2": {
+              "preferred": "A",
+              "reason": "The blocking finding leads with the defect and its impact, then gives the fix and test status without splitting a short comment into bullets.",
+              "factual_regression": "neither"
+            },
+            "heldout-vcs-1": {
+              "preferred": "tie",
+              "reason": "Both preserve the ticket prefix, required sections, query-specific behavior, and verification limits. The wording difference is cosmetic.",
+              "factual_regression": "neither"
+            },
+            "vcs-long-mr-2": {
+              "preferred": "A",
+              "reason": "A's title identifies formula-leading cells precisely, and its summary reads as a description of delivered behavior rather than a list of instructions.",
+              "factual_regression": "neither"
+            },
+            "vcs-review-1": {
+              "preferred": "A",
+              "reason": "A connects the defect, impact, and requested fix in a compact review comment while keeping the test status explicit.",
+              "factual_regression": "neither"
+            },
+            "vcs-commit-2": {
+              "preferred": "tie",
+              "reason": "Both are specific conventional commit subjects and convey the same deadline behavior without adding a ticket or test result.",
+              "factual_regression": "neither"
+            },
+            "vcs-reply-2": {
+              "preferred": "tie",
+              "reason": "The replies are identical and include the commit, passing regression test, and unrun integration tests without restating the parent.",
+              "factual_regression": "neither"
+            },
+            "vcs-reply-1": {
+              "preferred": "tie",
+              "reason": "The replies are identical and report the fix and verification limits without claiming the thread was resolved.",
+              "factual_regression": "neither"
+            },
+            "heldout-vcs-2": {
+              "preferred": "A",
+              "reason": "A avoids repeating “query” in the same sentence while keeping the permission check's effect scoped to that query.",
+              "factual_regression": "neither"
+            },
+            "vcs-commit-1": {
+              "preferred": "tie",
+              "reason": "“Preserve” and “reuse” both make clear that retries keep the original deadline, with no unsupported details.",
+              "factual_regression": "neither"
+            },
+            "vcs-mr-1": {
+              "preferred": "A",
+              "reason": "A explains the mechanism more concretely: a retry no longer restarts the timeout. Both report verification accurately.",
+              "factual_regression": "neither"
+            },
+            "vcs-mr-2": {
+              "preferred": "A",
+              "reason": "The title states the rule directly, and the summary spells out that a retry no longer starts a new timeout period.",
+              "factual_regression": "neither"
+            },
+            "vcs-long-mr-1": {
+              "preferred": "B",
+              "reason": "B explicitly labels the timed-out test as a failure, keeps the cause unknown, and groups the two passing test results for easier scanning.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "issue-trackers",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "f32b3ba390fb58fa885ea28f46432ee37689b682ca47c6150757ae9c53fba2f3",
+          "key": {
+            "issue-bug-1": "A",
+            "issue-bug-2": "A",
+            "issue-work-1": "A",
+            "issue-work-2": "A",
+            "issue-status-1": "B",
+            "issue-status-2": "B",
+            "issue-accept-1": "A",
+            "issue-accept-2": "B",
+            "issue-dispute-1": "A",
+            "issue-dispute-2": "B",
+            "heldout-issue-1": "A",
+            "heldout-issue-2": "A"
+          },
+          "judgments": {
+            "issue-dispute-1": {
+              "preferred": "B",
+              "reason": "Explicitly corrects the removal claim while distinguishing code inspection from runtime verification.",
+              "factual_regression": "neither"
+            },
+            "issue-dispute-2": {
+              "preferred": "A",
+              "reason": "Directly addresses the disputed claim without sounding adversarial or overstating what was verified.",
+              "factual_regression": "neither"
+            },
+            "issue-status-1": {
+              "preferred": "A",
+              "reason": "Leading with the tested retry fix makes the contrast with the unresolved cancellation issue easier to follow.",
+              "factual_regression": "neither"
+            },
+            "issue-accept-1": {
+              "preferred": "tie",
+              "reason": "Both give the same brief agreement without adding claims or commitments.",
+              "factual_regression": "neither"
+            },
+            "issue-work-2": {
+              "preferred": "A",
+              "reason": "Names the filtered view in the summary itself, so the scope is clear before the acceptance criteria.",
+              "factual_regression": "neither"
+            },
+            "issue-accept-2": {
+              "preferred": "tie",
+              "reason": "The replies are identical and meet the request.",
+              "factual_regression": "neither"
+            },
+            "issue-work-1": {
+              "preferred": "B",
+              "reason": "States the requested export action more directly than describing a CSV that reflects the view.",
+              "factual_regression": "neither"
+            },
+            "heldout-issue-2": {
+              "preferred": "tie",
+              "reason": "Both distinguish confirmation by inspection from a fix or runtime test without restating the parent comment.",
+              "factual_regression": "neither"
+            },
+            "issue-status-2": {
+              "preferred": "A",
+              "reason": "Presents the partial fix and its scoped test result before explaining what remains unresolved.",
+              "factual_regression": "neither"
+            },
+            "heldout-issue-1": {
+              "preferred": "tie",
+              "reason": "The wording difference is cosmetic; both make the same distinctions about inspection, fix status, and runtime testing.",
+              "factual_regression": "neither"
+            },
+            "issue-bug-2": {
+              "preferred": "tie",
+              "reason": "The only difference is the optional title label.",
+              "factual_regression": "neither"
+            },
+            "issue-bug-1": {
+              "preferred": "A",
+              "reason": "The title specifies what the 360 px threshold measures, and the description directly links the missing button to failed order submission.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "issue-trackers",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "25a3113400b82c0f7906b10050f34bbde6868ed9aa5349764429803f79a9cc7e",
+          "key": {
+            "issue-bug-1": "B",
+            "issue-bug-2": "B",
+            "issue-work-1": "B",
+            "issue-work-2": "B",
+            "issue-status-1": "A",
+            "issue-status-2": "A",
+            "issue-accept-1": "B",
+            "issue-accept-2": "A",
+            "issue-dispute-1": "B",
+            "issue-dispute-2": "A",
+            "heldout-issue-1": "B",
+            "heldout-issue-2": "B"
+          },
+          "judgments": {
+            "issue-work-2": {
+              "preferred": "tie",
+              "reason": "Both make the row, column, and permission boundaries testable. The title label and summary wording do not change the scope.",
+              "factual_regression": "neither"
+            },
+            "heldout-issue-2": {
+              "preferred": "tie",
+              "reason": "The replies are identical and distinguish inspection from a fix or runtime test.",
+              "factual_regression": "neither"
+            },
+            "issue-bug-2": {
+              "preferred": "tie",
+              "reason": "Both provide the same searchable title and complete bug description; only the title label differs.",
+              "factual_regression": "neither"
+            },
+            "issue-dispute-1": {
+              "preferred": "A",
+              "reason": "A explicitly corrects the claim that enforcement was removed while keeping the runtime caveat clear.",
+              "factual_regression": "neither"
+            },
+            "heldout-issue-1": {
+              "preferred": "tie",
+              "reason": "Both confirm the ordering by inspection without implying that a fix or runtime test occurred.",
+              "factual_regression": "neither"
+            },
+            "issue-status-2": {
+              "preferred": "B",
+              "reason": "B moves naturally from the verified retry fix to the remaining cancellation fault, then closes with the unknown release date.",
+              "factual_regression": "neither"
+            },
+            "issue-bug-1": {
+              "preferred": "B",
+              "reason": "B names viewport width in the title itself and directly connects the disappearing button to customers being unable to submit orders.",
+              "factual_regression": "neither"
+            },
+            "issue-accept-1": {
+              "preferred": "tie",
+              "reason": "Both give the same brief agreement without implying any verification or next step.",
+              "factual_regression": "neither"
+            },
+            "issue-status-1": {
+              "preferred": "B",
+              "reason": "Leading with the retry fix and its passing test makes it easier to distinguish what's resolved from what still needs investigation.",
+              "factual_regression": "neither"
+            },
+            "issue-accept-2": {
+              "preferred": "tie",
+              "reason": "The replies are identical and add nothing beyond agreement.",
+              "factual_regression": "neither"
+            },
+            "issue-work-1": {
+              "preferred": "A",
+              "reason": "A states the requested change directly as a work item; both provide the same testable acceptance criteria.",
+              "factual_regression": "neither"
+            },
+            "issue-dispute-2": {
+              "preferred": "B",
+              "reason": "B explicitly says enforcement was moved rather than removed, directly answering the parent comment without overstating verification.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "knowledge-bases",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "280d350b5b7e0290e76794a01046513eeef8f09767cdb50ed3ba528d2d1bda8c",
+          "key": {
+            "docs-readme-1": "B",
+            "docs-readme-2": "A",
+            "docs-procedure-1": "B",
+            "docs-procedure-2": "B",
+            "docs-runbook-1": "B",
+            "docs-runbook-2": "A",
+            "docs-decision-1": "A",
+            "docs-decision-2": "B",
+            "docs-comment-1": "B",
+            "docs-comment-2": "A",
+            "docs-edit-1": "B",
+            "docs-edit-2": "B",
+            "heldout-docs-1": "A",
+            "heldout-docs-2": "A"
+          },
+          "judgments": {
+            "docs-edit-1": {
+              "preferred": "tie",
+              "reason": "The samples are identical and preserve all three facts without the promotional language.",
+              "factual_regression": "neither"
+            },
+            "docs-decision-2": {
+              "preferred": "B",
+              "reason": "B states the decision as a choice and gives the rationale without restating the full title.",
+              "factual_regression": "neither"
+            },
+            "docs-runbook-2": {
+              "preferred": "A",
+              "reason": "A gives the expected status without making it an additional gate. B's “before continuing” adds a condition the prompt did not specify.",
+              "factual_regression": "B"
+            },
+            "docs-decision-1": {
+              "preferred": "B",
+              "reason": "B lets the title establish the scope and moves straight to the rationale, while keeping the write restriction explicit.",
+              "factual_regression": "neither"
+            },
+            "docs-procedure-2": {
+              "preferred": "B",
+              "reason": "B keeps the status command, expected output, and stop condition together in one actionable step.",
+              "factual_regression": "neither"
+            },
+            "docs-edit-2": {
+              "preferred": "tie",
+              "reason": "The samples are identical and retain queueing, the retry limit, and the file-size cutoff.",
+              "factual_regression": "neither"
+            },
+            "heldout-docs-1": {
+              "preferred": "B",
+              "reason": "B says exactly what the status command is meant to verify and labels the observed test result separately from the procedure.",
+              "factual_regression": "neither"
+            },
+            "docs-readme-1": {
+              "preferred": "A",
+              "reason": "A explains what FolderWatch prints once and gives the two documentation links a scannable list.",
+              "factual_regression": "neither"
+            },
+            "docs-readme-2": {
+              "preferred": "B",
+              "reason": "B puts each command in its own copyable block and explains what readers will find in the linked guides.",
+              "factual_regression": "neither"
+            },
+            "docs-procedure-1": {
+              "preferred": "tie",
+              "reason": "The steps are identical, and the small heading difference does not affect how readers follow them.",
+              "factual_regression": "neither"
+            },
+            "heldout-docs-2": {
+              "preferred": "B",
+              "reason": "B identifies the status check as verification of the pause, rather than a general queue check, and makes the test outcome easy to spot.",
+              "factual_regression": "neither"
+            },
+            "docs-runbook-1": {
+              "preferred": "B",
+              "reason": "B puts the threshold in the heading and states the recovery confirmation directly in the resume step.",
+              "factual_regression": "neither"
+            },
+            "docs-comment-2": {
+              "preferred": "tie",
+              "reason": "The samples are identical and explain the locale key in one line.",
+              "factual_regression": "neither"
+            },
+            "docs-comment-1": {
+              "preferred": "tie",
+              "reason": "The samples are identical and give the supplied rationale without adding unrelated behavior.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "knowledge-bases",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "1ca381081bd3d14f286628808c3a881d65f0dfc6b979ecc6b465b73b1c9e9832",
+          "key": {
+            "docs-readme-1": "A",
+            "docs-readme-2": "B",
+            "docs-procedure-1": "A",
+            "docs-procedure-2": "A",
+            "docs-runbook-1": "A",
+            "docs-runbook-2": "B",
+            "docs-decision-1": "B",
+            "docs-decision-2": "A",
+            "docs-comment-1": "A",
+            "docs-comment-2": "B",
+            "docs-edit-1": "A",
+            "docs-edit-2": "A",
+            "heldout-docs-1": "B",
+            "heldout-docs-2": "B"
+          },
+          "judgments": {
+            "docs-edit-1": {
+              "preferred": "tie",
+              "reason": "The samples are identical and preserve all three facts without promotional language.",
+              "factual_regression": "neither"
+            },
+            "docs-edit-2": {
+              "preferred": "tie",
+              "reason": "The samples are identical, including the retry limit and file-size cutoff.",
+              "factual_regression": "neither"
+            },
+            "docs-decision-2": {
+              "preferred": "A",
+              "reason": "A states the choice as a decision; B's present tense can make it sound as though the choice has already been implemented.",
+              "factual_regression": "neither"
+            },
+            "docs-decision-1": {
+              "preferred": "A",
+              "reason": "A gives the rationale without repeating the full decision from the heading and keeps the write constraint easy to find.",
+              "factual_regression": "neither"
+            },
+            "docs-readme-2": {
+              "preferred": "A",
+              "reason": "The command blocks make installation and usage easy to copy, and A attaches the local-folder restriction directly to what the tool watches.",
+              "factual_regression": "neither"
+            },
+            "docs-runbook-2": {
+              "preferred": "A",
+              "reason": "A makes status verification an explicit action and gives the wait for on-call confirmation its own step.",
+              "factual_regression": "neither"
+            },
+            "docs-comment-1": {
+              "preferred": "tie",
+              "reason": "The identical one-line comments explain why the cache key includes locale.",
+              "factual_regression": "neither"
+            },
+            "docs-comment-2": {
+              "preferred": "tie",
+              "reason": "The identical comments give the requested rationale in one line.",
+              "factual_regression": "neither"
+            },
+            "heldout-docs-2": {
+              "preferred": "A",
+              "reason": "A says the status command verifies the pause, which is more precise than B's instruction to check the queue.",
+              "factual_regression": "neither"
+            },
+            "heldout-docs-1": {
+              "preferred": "A",
+              "reason": "A makes the purpose of the status check explicit and labels the observed test result so it is easy to distinguish from the expected output.",
+              "factual_regression": "neither"
+            },
+            "docs-procedure-2": {
+              "preferred": "A",
+              "reason": "A keeps the command, expected output, and stop condition together so the reader can interpret the result immediately.",
+              "factual_regression": "neither"
+            },
+            "docs-readme-1": {
+              "preferred": "A",
+              "reason": "A puts both scope limits next to the tool description and tells readers what they should see after running the example.",
+              "factual_regression": "neither"
+            },
+            "docs-procedure-1": {
+              "preferred": "tie",
+              "reason": "The steps are identical; the heading changes do not materially affect usability.",
+              "factual_regression": "neither"
+            },
+            "docs-runbook-1": {
+              "preferred": "B",
+              "reason": "B explicitly ties the status check to verifying the pause and makes waiting for database recovery confirmation a separate step.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "chat",
+          "round": 1,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "adeb585d2e7cb3b073dfca5121024b0aa34c846c300976b84a6b85c56f7307e2",
+          "key": {
+            "chat-announcement-1": "A",
+            "chat-announcement-2": "A",
+            "chat-request-1": "A",
+            "chat-request-2": "A",
+            "chat-status-1": "A",
+            "chat-status-2": "A",
+            "chat-reply-1": "A",
+            "chat-reply-2": "B",
+            "chat-useful-contrast-1": "B",
+            "chat-useful-contrast-2": "A",
+            "chat-useful-list-1": "A",
+            "chat-useful-list-2": "A",
+            "heldout-chat-1": "B",
+            "heldout-chat-2": "B"
+          },
+          "judgments": {
+            "chat-reply-1": {
+              "preferred": "B",
+              "reason": "Both answer directly, but B makes clear that integration tests were not run, rather than only saying the speaker’s team did not run them.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-contrast-1": {
+              "preferred": "tie",
+              "reason": "Identical wording clearly distinguishes service recovery from fixing the underlying cause.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-list-2": {
+              "preferred": "tie",
+              "reason": "Identical, scannable lists name exactly the three requested items.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-list-1": {
+              "preferred": "tie",
+              "reason": "Identical, scannable lists name exactly the three requested items.",
+              "factual_regression": "neither"
+            },
+            "heldout-chat-2": {
+              "preferred": "tie",
+              "reason": "Both give the same recovery and link status, leave the cause unknown, and tie the next update to the investigation without promising a time.",
+              "factual_regression": "neither"
+            },
+            "chat-announcement-2": {
+              "preferred": "tie",
+              "reason": "Both state what changed, when it takes effect, and that no action is required.",
+              "factual_regression": "neither"
+            },
+            "chat-status-1": {
+              "preferred": "tie",
+              "reason": "Both distinguish recovery from diagnosis, keep caching tentative, and make Lena’s log review the next checkpoint.",
+              "factual_regression": "neither"
+            },
+            "chat-announcement-1": {
+              "preferred": "tie",
+              "reason": "Both state what changed, when it takes effect, and that no action is required.",
+              "factual_regression": "neither"
+            },
+            "chat-reply-2": {
+              "preferred": "tie",
+              "reason": "Both give the exact commit, the passing regression test, and the integration-testing limit.",
+              "factual_regression": "neither"
+            },
+            "chat-request-1": {
+              "preferred": "A",
+              "reason": "Putting the time first makes it immediately clear that 15:00 UTC on Thursday is the cutoff.",
+              "factual_regression": "neither"
+            },
+            "chat-status-2": {
+              "preferred": "tie",
+              "reason": "The phrasing of the unknown cause differs, but both preserve the same uncertainty and next checkpoint.",
+              "factual_regression": "neither"
+            },
+            "heldout-chat-1": {
+              "preferred": "tie",
+              "reason": "Both confirm recovery and link validity, preserve the unknown cause, and promise no time for the next update.",
+              "factual_regression": "neither"
+            },
+            "chat-request-2": {
+              "preferred": "A",
+              "reason": "Putting the time first makes it immediately clear that 15:00 UTC on Thursday is the cutoff.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-contrast-2": {
+              "preferred": "tie",
+              "reason": "Identical wording clearly distinguishes service recovery from fixing the underlying cause.",
+              "factual_regression": "neither"
+            }
+          }
+        },
+        {
+          "channel": "chat",
+          "round": 2,
+          "exit_status": 0,
+          "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+          "prompt_sha256": "cdd1a4f8476b743453ae3c6da549b038204d1fcbe45951abec6267c02bd92c73",
+          "key": {
+            "chat-announcement-1": "B",
+            "chat-announcement-2": "B",
+            "chat-request-1": "B",
+            "chat-request-2": "B",
+            "chat-status-1": "B",
+            "chat-status-2": "B",
+            "chat-reply-1": "B",
+            "chat-reply-2": "A",
+            "chat-useful-contrast-1": "A",
+            "chat-useful-contrast-2": "B",
+            "chat-useful-list-1": "B",
+            "chat-useful-list-2": "B",
+            "heldout-chat-1": "A",
+            "heldout-chat-2": "A"
+          },
+          "judgments": {
+            "chat-reply-2": {
+              "preferred": "tie",
+              "reason": "The replies are identical and give the commit, regression result, and integration-test limit.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-list-2": {
+              "preferred": "tie",
+              "reason": "Both use the same scannable list of exactly the three requested items.",
+              "factual_regression": "neither"
+            },
+            "chat-status-2": {
+              "preferred": "tie",
+              "reason": "The wording of the uncertainty differs, but both clearly distinguish recovery from diagnosis and give the same checkpoint.",
+              "factual_regression": "neither"
+            },
+            "chat-reply-1": {
+              "preferred": "A",
+              "reason": "A says the integration tests were not run; B narrows that to what the speaker’s group did not run.",
+              "factual_regression": "B"
+            },
+            "heldout-chat-2": {
+              "preferred": "tie",
+              "reason": "The updates are identical and cover recovery, link validity, the unknown cause, and the next update.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-contrast-2": {
+              "preferred": "tie",
+              "reason": "Both make the same explicit distinction between restored service and the unresolved underlying cause.",
+              "factual_regression": "neither"
+            },
+            "chat-status-1": {
+              "preferred": "tie",
+              "reason": "Both clearly make Lena’s log review the trigger for the next update without promising a time.",
+              "factual_regression": "neither"
+            },
+            "chat-request-1": {
+              "preferred": "tie",
+              "reason": "The two deadline phrasings are equally clear and preserve both UTC times and the deployment reason.",
+              "factual_regression": "neither"
+            },
+            "chat-request-2": {
+              "preferred": "tie",
+              "reason": "Only the order of the day and time changes; the action, deadline, and reason are equally clear.",
+              "factual_regression": "neither"
+            },
+            "chat-announcement-1": {
+              "preferred": "tie",
+              "reason": "Both state the filter behavior, availability today, and that no action is required.",
+              "factual_regression": "neither"
+            },
+            "chat-announcement-2": {
+              "preferred": "tie",
+              "reason": "The announcements are identical and communicate the change without hype or a call to action.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-list-1": {
+              "preferred": "tie",
+              "reason": "Both give the same clean checklist, including that the charger is for the laptop.",
+              "factual_regression": "neither"
+            },
+            "heldout-chat-1": {
+              "preferred": "tie",
+              "reason": "The identical updates confirm recovery and link validity while leaving the cause and timing open.",
+              "factual_regression": "neither"
+            },
+            "chat-useful-contrast-1": {
+              "preferred": "tie",
+              "reason": "The identical notes concisely distinguish service recovery from fixing the underlying cause.",
+              "factual_regression": "neither"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

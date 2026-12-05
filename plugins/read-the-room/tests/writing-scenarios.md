@@ -19,6 +19,8 @@ The [recorded comparison](writing-quality/README.md) covers 27 fixed prompts acr
 
 The [compression follow-up](writing-quality/COMPRESSION.md) compares the shorter startup policy against that uncompressed revision, reusing the original outputs and adding five new tasks. It records size savings separately from writing judgments and preserves mixed preferences and unsuccessful candidates.
 
+The [main branch comparison](writing-quality/MAIN-COMPARISON.md) reruns all 32 prompts on both policies with GPT-6.2 Sol and Astra before the 0.7.0 release bump.
+
 ## Handoffs and corrections
 
 Use the agent guide for the first two cases and the chat guide for the third. Give the generator the prompt only. Assess the result against the criteria and the supplied facts.
