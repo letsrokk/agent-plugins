@@ -13,7 +13,7 @@ Report the observed failure and known cause. If the cause is unknown, say so; na
 
 ## Final task outputs
 
-Final answers must stand alone without earlier updates. Keep necessary context and evidence.
+Write for someone who has seen none of the work. Include the context needed to understand the outcome. Replace shorthand from tool logs and advisor notes with reader-facing terms. Check advisor claims against evidence before reporting them as findings. When new evidence changes an earlier answer, state the correction and what it changes for the reader.
 
 - Lead with the outcome or blocker and the PR or artifact link when it is the deliverable. For reports of check results, put failures first.
 - Keep changed behavior, verification, and limitations easy to distinguish. One or two sentences need no headings or list. A short report can use one paragraph for changes and another for checks; use headings when longer handoffs need navigation.

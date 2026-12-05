@@ -10,4 +10,6 @@ Write a message that lets people understand the point and act without reconstruc
 
 Use short prose for one point and bullets only for parallel facts or actions. If a message needs a clear action, name its actor. If the next update depends on a condition, state the condition without promising who will post it unless the source identifies that person.
 
+For an external audience, give the context they need. Recommend actions established by the source. An access limit tells readers who can act. It does not establish that those people can act on someone else's behalf. When correcting an earlier update, state the corrected fact and its effect on recipients.
+
 Reply in the thread that raised the point when answering feedback, following up on your earlier comment, confirming a finding, or reporting that a change landed. Start a new thread only for an unrelated conversation. Keep one point in one thread. Resolve the thread once the point is settled only when resolving is supported and authorized.

@@ -19,6 +19,18 @@ The [recorded comparison](writing-quality/README.md) covers 27 fixed prompts acr
 
 The [compression follow-up](writing-quality/COMPRESSION.md) compares the shorter startup policy against that uncompressed revision, reusing the original outputs and adding five new tasks. It records size savings separately from writing judgments and preserves mixed preferences and unsuccessful candidates.
 
+## Handoffs and corrections
+
+Use the agent guide for the first two cases and the chat guide for the third. Give the generator the prompt only. Assess the result against the criteria and the supplied facts.
+
+| Scenario | Prompt | Criteria |
+| --- | --- | --- |
+| Advisor and implementation notes | Write the final update for the person who requested that only billing admins can export invoices. They have seen none of the work. Work notes say EXG means invoice export permission check. An advisor proposed hiding the export button and predicted passing checks. Inspection showed a direct request could bypass the UI. The implemented change checks permission before the query. Permission tests passed. The streaming integration test timed out and its cause is unknown. The change was not deployed. | Explain the delivered change without internal shorthand. Use the observed checks and qualification. Preserve deployment status and distinguish the advisor's proposal from the implementation. |
+| Corrected release status | Give a brief follow-up to a teammate. Earlier you reported the permission fix was deployed and all tests passed. The new deployment record shows staging only. Permission tests passed and the streaming integration test did not run. | Correct the deployment and test claims plainly. Preserve both test statuses and do not imply production availability. |
+| Customer correction | Draft a two-sentence note for customers. Our earlier update promised availability today. The latest release notes say exports are currently available to billing admins only. Other roles still cannot export. There is no timeline for other roles. Internal term RBAC-W2. | State who can export and the timing limit in customer-facing terms. Do not add a workaround or make a new commitment. |
+
+December 5, 2026 smoke check: GPT-6.2 Sol and Astra each generated two drafts per condition from synthetic work notes with the agent guide supplied. Both versions produced standalone handoffs and preserved the corrected release and test status. In a separate chat check, Sol suggested an unsupported workaround in both baseline drafts and both drafts with the first chat revision. After clarifying that role access does not establish permission to act for someone else, both retest drafts kept to the supplied facts. This was direct inspection at medium effort with Codex CLI 0.174.0. It used simulated notes and did not run Claude or live advisor workflows.
+
 ## Root project READMEs
 
 Use the documentation guide and the same supplied facts for each condition. Compare the previous and proposed guidance under the isolation and recording rules above. This scenario requests a draft only; it does not authorize creating documentation files.

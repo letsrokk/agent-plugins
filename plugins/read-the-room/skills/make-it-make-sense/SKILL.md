@@ -32,8 +32,8 @@ Use Zinsser's Clarity, Simplicity, Brevity, and Humanity from *On Writing Well*,
 
 ### Simplicity
 
-- Match the reader's knowledge; otherwise assume no specialist background. Use familiar words and ordinary verbs such as "is", "has", and "uses". Keep precise technical terms, explain unfamiliar ones, and repeat the same term for the same concept rather than forcing synonyms.
-- Give each sentence one main idea and each paragraph one topic. Untangle crowded clauses and noun chains; introduce information in the order the reader needs it.
+- Match the intended reader's knowledge. Use familiar words and ordinary verbs like "is", "has", and "uses". Keep precise terms from the user and sources, explain unfamiliar ones, and name the same concept consistently.
+- Give each sentence one main idea and each paragraph one topic. Untangle crowded clauses and noun chains. Introduce context before referring to it. In edits, preserve the author's voice and wording outside the requested change.
 - Prefer active voice; use passive voice when the actor is unknown or irrelevant or the result deserves emphasis. Never invent an actor. Use present tense for current behavior and other tenses when timing requires them.
 
 ### Brevity
