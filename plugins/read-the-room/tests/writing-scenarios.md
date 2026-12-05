@@ -17,6 +17,8 @@ Across all scenarios, check that brevity preserves necessary information, termin
 
 The [recorded comparison](writing-quality/README.md) covers 27 fixed prompts across all five channels, with two generation trials per prompt. It retains baseline samples, intermediate candidates, final samples, and blinded comparisons. The [prompt corpus](writing-quality/prompts.json) includes short and long reports, failures and uncertainty, commits and reviews, tracker artifacts, documentation, and chat. Useful contrasts and a requested three-item list check for overcorrection. Assess supplied facts and reader effort before preferences about punctuation or formatting; ties and weaker samples belong in the results.
 
+The [compression follow-up](writing-quality/COMPRESSION.md) compares the shorter startup policy against that uncompressed revision, reusing the original outputs and adding five new tasks. It records size savings separately from writing judgments and preserves mixed preferences and unsuccessful candidates.
+
 ## Root project READMEs
 
 Use the documentation guide and the same supplied facts for each condition. Compare the previous and proposed guidance under the isolation and recording rules above. This scenario requests a draft only; it does not authorize creating documentation files.

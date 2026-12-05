@@ -1,5 +1,7 @@
 # Writing quality comparison
 
+This study records the uncompressed policy at commit `45b9253f1857f54b784deebbacebd4db3249f246`. The [compression follow-up](COMPRESSION.md) records the shorter current policy and its separate quality comparison; sizes and final-policy hashes below belong to the original study.
+
 The final guidance consistently improved short completion reports and blocking review findings in this comparison. Most other samples tied. This supports a focused change to wording and structure, not a claim that every output improves or that AI authorship can be detected from style.
 
 ## Results

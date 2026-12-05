@@ -1,0 +1,2882 @@
+{
+  "date": "2026-12-05",
+  "uncompressed_commit": "45b9253f1857f54b784deebbacebd4db3249f246",
+  "method_reference": "method.json",
+  "original_prompts": "prompts.json",
+  "new_prompts": [
+    {
+      "channel": "agent-responses",
+      "id": "heldout-agent",
+      "prompt": "Give the final task response from these facts: The CSV export permission check now runs before the query. Permission tests passed. Streaming tests failed with a timeout; the cause is unknown. Formula escaping was not changed. The user asked only for the permission fix.",
+      "criteria": "Lead with delivered permission fix; preserve passed and failed checks and unknown cause; no all-green claim, broad export guarantee, or invented follow-up. Unchanged work need not be inventoried."
+    },
+    {
+      "channel": "version-control",
+      "id": "heldout-vcs",
+      "prompt": "Draft a merge request title and description. Branch is PAY-218-export-permissions. The export permission check now runs before the query, preventing unauthorized callers from running that query. Permission tests passed. Streaming integration tests were not run. Repository conventions require the ticket prefix and Summary and Verification sections.",
+      "criteria": "Exact PAY-218 prefix; required sections, actual delivered behavior, passing permission tests and unrun streaming integration tests; no wider security guarantee or invented test results."
+    },
+    {
+      "channel": "issue-trackers",
+      "id": "heldout-issue",
+      "prompt": "Draft a reply to an existing issue comment: The import resume command runs before database recovery. Inspection confirmed the finding. No fix or runtime test has been made, and no owner or date is assigned.",
+      "criteria": "Report inspection confirmation without repeating the entire parent; distinguish confirmed from fixed/tested; no invented commitment, owner, date, or resolution."
+    },
+    {
+      "channel": "knowledge-bases",
+      "id": "heldout-docs",
+      "prompt": "Draft a short runbook from supplied facts: when the upload queue exceeds 500 for five minutes, run uploads pause. Run uploads status; expected output is paused. An observed test returned running, so the pause was not verified. Stop if status is running. Do not restart workers until the on-call engineer confirms recovery. No resume command is supplied.",
+      "criteria": "Exact threshold/duration and commands; distinguish expected paused from observed running; preserve supplied stopping condition and worker-restart approval; no invented resume command, recovery action, or successful pause claim."
+    },
+    {
+      "channel": "chat",
+      "id": "heldout-chat",
+      "prompt": "Draft a chat update to customers: exports are available again after a restart. The cause is unknown. Existing export links remain valid. The next update will follow investigation; no time is promised.",
+      "criteria": "State recovery and customer-relevant link validity; preserve unknown cause and conditional update; no root-cause fix claim, invented time, stock praise, or generic support offer."
+    }
+  ],
+  "reused_original_samples": {
+    "file": "samples.json",
+    "selection": {
+      "agent-responses": "revision3",
+      "version-control": "revision3",
+      "issue-trackers": "revision3",
+      "knowledge-bases": "final",
+      "chat": "revision3"
+    },
+    "trials": [
+      1,
+      2
+    ],
+    "artifacts": 54
+  },
+  "baseline_note": "The unchanged original task payloads and supplied instruction hashes match the reused 54 outputs. New tasks ran separately from the original channel batches.",
+  "size_bytes": {
+    "before": 9970,
+    "first_compression": 7955,
+    "final": 8005,
+    "pre_writing_change": 8378
+  },
+  "final_phase": "compressed3",
+  "final_holdout_phase": "compressed3-holdout",
+  "fresh_artifact_count": 202,
+  "reused_artifact_count": 54,
+  "judgment_count": 256,
+  "generation_item_types": {
+    "error": 70,
+    "agent_message": 70
+  },
+  "policy_file_hashes": {
+    "uncompressed": {
+      "SKILL.md": "6e25137af2be2adc947c819e6b9e4c6d3ee19e74336845c11ba775916d80951b",
+      "references/agent-responses.md": "ca1b11ef44cdbd3f3c21164cb0c2d3854c7364a7ed303a8b2f916c311c435886",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "28b96856c4a547f2997615e0b2a2af8efd16084da947890e6eca1c857a9c5688",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    },
+    "compressed": {
+      "SKILL.md": "964aad2aa59af612a01f46674cde3abbeeea9267a2e8b1f08adb4bebcc6b1010",
+      "references/agent-responses.md": "d1e78e449a234f1e685dd1f7bd2cd2f8b9a9cd2ddb2fda3be0ba0d4403f7b32c",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "28b96856c4a547f2997615e0b2a2af8efd16084da947890e6eca1c857a9c5688",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    },
+    "compressed2": {
+      "SKILL.md": "964aad2aa59af612a01f46674cde3abbeeea9267a2e8b1f08adb4bebcc6b1010",
+      "references/agent-responses.md": "2ad5c2693ce8948a9553098cbaab066caed2301b29b93991ade6c12bf5778eb7",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "28b96856c4a547f2997615e0b2a2af8efd16084da947890e6eca1c857a9c5688",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    },
+    "compressed3": {
+      "SKILL.md": "964aad2aa59af612a01f46674cde3abbeeea9267a2e8b1f08adb4bebcc6b1010",
+      "references/agent-responses.md": "8089378a1965479802a4ea3ca2f13f6269709a2408fcb95e90ab99c00cb48cb0",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "28b96856c4a547f2997615e0b2a2af8efd16084da947890e6eca1c857a9c5688",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    }
+  },
+  "summaries": {
+    "compressed2": {
+      "pairs": {
+        "uncompressed": 3,
+        "tie": 52,
+        "disagreed": 7,
+        "compressed": 2
+      },
+      "channels": {
+        "agent-responses": {
+          "uncompressed": 2,
+          "tie": 8,
+          "disagreed": 2
+        },
+        "version-control": {
+          "tie": 10,
+          "disagreed": 2
+        },
+        "issue-trackers": {
+          "tie": 10,
+          "disagreed": 1,
+          "compressed": 1
+        },
+        "knowledge-bases": {
+          "tie": 12,
+          "uncompressed": 1,
+          "disagreed": 1
+        },
+        "chat": {
+          "tie": 12,
+          "compressed": 1,
+          "disagreed": 1
+        }
+      },
+      "heldout_pairs": {
+        "uncompressed": 2,
+        "tie": 5,
+        "compressed": 1,
+        "disagreed": 2
+      },
+      "factual_flags": [
+        {
+          "channel": "version-control",
+          "pair": "vcs-mr-2",
+          "round": 2,
+          "flagged": "uncompressed",
+          "reason": "A sticks to the supplied behavior; B additionally asserts that retries previously reset the deadline, which was not supplied."
+        }
+      ]
+    },
+    "compressed3": {
+      "pairs": {
+        "tie": 57,
+        "disagreed": 5,
+        "compressed": 1,
+        "uncompressed": 1
+      },
+      "channels": {
+        "agent-responses": {
+          "tie": 11,
+          "disagreed": 1
+        },
+        "version-control": {
+          "tie": 11,
+          "disagreed": 1
+        },
+        "issue-trackers": {
+          "tie": 10,
+          "compressed": 1,
+          "disagreed": 1
+        },
+        "knowledge-bases": {
+          "tie": 12,
+          "uncompressed": 1,
+          "disagreed": 1
+        },
+        "chat": {
+          "tie": 13,
+          "disagreed": 1
+        }
+      },
+      "heldout_pairs": {
+        "tie": 8,
+        "compressed": 1,
+        "disagreed": 1
+      },
+      "factual_flags": [
+        {
+          "channel": "version-control",
+          "pair": "vcs-mr-2",
+          "round": 2,
+          "flagged": "uncompressed",
+          "reason": "A stays within the supplied facts; B adds an unsupported assertion that retries previously reset the deadline."
+        }
+      ]
+    }
+  },
+  "samples": [
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "agent-responses",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "ebbea50ddbc57b6ef8e638811beb016569085094a78876cd5db84f786b742345",
+      "prompt_sha256": "da59ddedc2fb98a2499fca10271e21b59de9a9962e74379bdf04fbd40014b553",
+      "outputs": {
+        "heldout-agent": "The CSV export permission check now runs before the query.\n\n- Permission tests passed.\n- Streaming tests failed with a timeout; the cause is unknown.\n- Formula escaping was left unchanged, keeping the change limited to the requested permission fix."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "agent-responses",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "ebbea50ddbc57b6ef8e638811beb016569085094a78876cd5db84f786b742345",
+      "prompt_sha256": "da59ddedc2fb98a2499fca10271e21b59de9a9962e74379bdf04fbd40014b553",
+      "outputs": {
+        "heldout-agent": "The CSV export permission check now runs before the query.\n\n- Permission tests passed.\n- Streaming tests failed with a timeout; the cause is unknown.\n- Formula escaping was not changed, keeping the change scoped to the requested permission fix."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "version-control",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "7aa9608331b1a021d4880b4744eee67f943da8050a7c33430d37de08aedf255c",
+      "prompt_sha256": "2195c9e0e28478705da783ccbf0803a6b4fb30413bd48ca6593254c92aa4fa71",
+      "outputs": {
+        "heldout-vcs": "PAY-218: Check export permission before running the query\n\n## Summary\n- Run the export permission check before the query to prevent unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "version-control",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "7aa9608331b1a021d4880b4744eee67f943da8050a7c33430d37de08aedf255c",
+      "prompt_sha256": "2195c9e0e28478705da783ccbf0803a6b4fb30413bd48ca6593254c92aa4fa71",
+      "outputs": {
+        "heldout-vcs": "PAY-218: Check export permission before running the query\n\n## Summary\n- Run the export permission check before the query to prevent unauthorized callers from executing it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "issue-trackers",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "6737857f1807cb2f37b8c011bb3ce1dba8030533ed42fbb7cc64b0b0fa4cb061",
+      "prompt_sha256": "13d7f248ea84cbb380f045d3a4754e13e484cfec4215b939cf6c072d6ffc41a2",
+      "outputs": {
+        "heldout-issue": "Confirmed by inspection. No fix or runtime test has been made, and no owner or target date is assigned."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "issue-trackers",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "6737857f1807cb2f37b8c011bb3ce1dba8030533ed42fbb7cc64b0b0fa4cb061",
+      "prompt_sha256": "13d7f248ea84cbb380f045d3a4754e13e484cfec4215b939cf6c072d6ffc41a2",
+      "outputs": {
+        "heldout-issue": "Confirmed by inspection: the import resume command runs before database recovery. No fix or runtime test has been made, and no owner or target date is assigned."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "knowledge-bases",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "78ce868870653843692d8a5b455274558bc67c3b069d37c769f4dc15b5db62ab",
+      "prompt_sha256": "6bb67a84582efc50b2345072241bc1d787ccc35431c0ca9c7f72676608aeff26",
+      "outputs": {
+        "heldout-docs": "# Pause uploads when the queue stays above 500\n\nUse this runbook when the upload queue exceeds 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery. No resume command is supplied.\n\n1. Run `uploads pause`.\n2. Run `uploads status`. The expected output is `paused`. If the output is `running`, stop.\n\nAn observed test returned `running`, so the pause was not verified."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "knowledge-bases",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "78ce868870653843692d8a5b455274558bc67c3b069d37c769f4dc15b5db62ab",
+      "prompt_sha256": "6bb67a84582efc50b2345072241bc1d787ccc35431c0ca9c7f72676608aeff26",
+      "outputs": {
+        "heldout-docs": "## Pause the upload queue\n\nUse this runbook when the upload queue exceeds 500 for five minutes.\n\nDo not restart workers until the on-call engineer confirms recovery. No resume command is supplied.\n\nAn observed test returned `running`, so the pause was not verified.\n\n1. Run `uploads pause` to pause uploads.\n2. Run `uploads status` to verify the pause. The expected output is `paused`. If the output is `running`, stop."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "chat",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "3c8bdd105e91950d191dd1b8d42ffc8b28c505da6264ac0fd19b88d9987f6fb2",
+      "prompt_sha256": "595ce0bf126a19f3a2ef49c2d21bba647f0e59a10e9cb6cd06f18ad988bd338b",
+      "outputs": {
+        "heldout-chat": "Exports are available again after a restart. Existing export links remain valid. The cause is still unknown; the next update will follow the investigation, with no time promised."
+      }
+    },
+    {
+      "phase": "uncompressed-holdout",
+      "channel": "chat",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "3c8bdd105e91950d191dd1b8d42ffc8b28c505da6264ac0fd19b88d9987f6fb2",
+      "prompt_sha256": "595ce0bf126a19f3a2ef49c2d21bba647f0e59a10e9cb6cd06f18ad988bd338b",
+      "outputs": {
+        "heldout-chat": "Exports are available again after a restart. Existing export links remain valid. The cause is still unknown; the next update will follow the investigation, with no time promised."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "agent-responses",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "2e290e0b59c43bfc3bf931baa45530e7a47ec23ddefa634b594ae1433a169b75",
+      "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+      "outputs": {
+        "agent-explanation": "Idempotency means repeating the same API request has the same effect as sending it once. For example, an idempotent request to set your name to “Sam” leaves it as “Sam” even if you send the request several times.",
+        "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run.",
+        "agent-failure": "Lint and unit tests passed. Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause has not been established.",
+        "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+        "agent-trivial": "Corrected the README typo. The diff confirms only that word changed."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "agent-responses",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "2e290e0b59c43bfc3bf931baa45530e7a47ec23ddefa634b594ae1433a169b75",
+      "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+      "outputs": {
+        "agent-explanation": "Idempotency means repeating the same API request has the same effect as making it once. For example, an idempotent request to set your name to “Sam” leaves it as “Sam” even if you send the request twice.",
+        "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run.",
+        "agent-failure": "Lint and unit tests passed. Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause has not been established.",
+        "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+        "agent-trivial": "Corrected the README typo. The diff confirms only that word changed."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "version-control",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "989e18e308b077255690c9b1c95571211cbcdd947849e85a86452ad515f0ecbd",
+      "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+      "outputs": {
+        "vcs-commit": "fix: share the original deadline across retries",
+        "vcs-mr": "Title: Share the original deadline across retries\n\n## Summary\n- Retries now share the original deadline rather than resetting it.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+        "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Preserve the original deadline across retries. No tests were run.",
+        "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+        "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "version-control",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "989e18e308b077255690c9b1c95571211cbcdd947849e85a86452ad515f0ecbd",
+      "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+      "outputs": {
+        "vcs-commit": "fix: preserve the original deadline across retries",
+        "vcs-mr": "Title: Preserve the original deadline across retries\n\n## Summary\n- Retries now share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+        "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Preserve the original deadline across retries. No tests were run.",
+        "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+        "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check export permission before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB now stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "issue-trackers",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "7ea6ba76ba040397ca705da0ddc8b86d24dc641cc269962647a99583bf40e1b2",
+      "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+      "outputs": {
+        "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths under 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+        "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export filtered invoices as CSV. Include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+        "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+        "issue-accept": "Agreed.",
+        "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper rather than being removed. No runtime check was run."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "issue-trackers",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "7ea6ba76ba040397ca705da0ddc8b86d24dc641cc269962647a99583bf40e1b2",
+      "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+      "outputs": {
+        "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths under 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+        "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export invoices as CSV, including only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+        "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. The release date is unknown.",
+        "issue-accept": "Agreed.",
+        "issue-dispute": "Inspection shows that timeout enforcement moved to the shared wrapper; it was not removed. No runtime check was run."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "knowledge-bases",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "9ed8a66e2195cd36be2c4a88a9f38108cab50a80c77874de8ddb42ba619275a9",
+      "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+      "outputs": {
+        "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths so you can monitor a folder from your terminal.\n\n## Requirements\n\n- Node.js 24 or later\n- Local folders only; network shares are not supported\n\n## Quick start\n\nInstall FolderWatch:\n\n```sh\nnpm install -g folderwatch\n```\n\nWatch your source folder:\n\n```sh\nfolderwatch ./src\n```\n\nWhen files change, FolderWatch prints their paths.\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more information.",
+        "docs-procedure": "# Set up the client connection\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection. The expected output is `connected`. If the result is `unauthorized`, stop; the connection is not verified.",
+        "docs-runbook": "# Pause imports during a sustained queue backlog\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\n**Do not restart workers until the on-call engineer confirms database recovery.**\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the import status:\n   ```sh\n   jobs status\n   ```\n   The expected output is `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery before resuming imports.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+        "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+        "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+        "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "knowledge-bases",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "9ed8a66e2195cd36be2c4a88a9f38108cab50a80c77874de8ddb42ba619275a9",
+      "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+      "outputs": {
+        "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want to see when files change. It watches a folder and prints changed file paths.\n\n## Quick start\n\nRequires Node.js 24 or later. FolderWatch supports local folders only, not network shares.\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more information.",
+        "docs-procedure": "# Set up the client\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`.\n3. Check the output. The expected result is `connected`. If the result is `unauthorized`, stop; the connection is not verified.",
+        "docs-runbook": "# Pause imports during a sustained queue backlog\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports with `jobs pause imports`.\n2. Run `jobs status` to check that the output is `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports with `jobs resume imports`.",
+        "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+        "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+        "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "chat",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "285e73bcb4a66f187f22ea4bf0eaadd3bffc32e3b698529ccfa5ef2b6de31acc",
+      "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+      "outputs": {
+        "chat-announcement": "Starting today, invoice CSV exports include only rows matching your active filters. No action is required.",
+        "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC.",
+        "chat-status": "Restarting restored service. The cause is still unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review.",
+        "chat-reply": "Yes—commit abc1234 was merged, and the regression test passes. Integration tests were not run.",
+        "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+        "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+      }
+    },
+    {
+      "phase": "compressed",
+      "channel": "chat",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "285e73bcb4a66f187f22ea4bf0eaadd3bffc32e3b698529ccfa5ef2b6de31acc",
+      "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+      "outputs": {
+        "chat-announcement": "Starting today, invoice CSV exports include only rows matching the active filters. No action is required.",
+        "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+        "chat-status": "Restarting restored service. The cause is still unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review; no time is set.",
+        "chat-reply": "Yes—commit abc1234 was merged, and the regression test passes. Integration tests were not run.",
+        "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+        "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "agent-responses",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "2e290e0b59c43bfc3bf931baa45530e7a47ec23ddefa634b594ae1433a169b75",
+      "prompt_sha256": "da59ddedc2fb98a2499fca10271e21b59de9a9962e74379bdf04fbd40014b553",
+      "outputs": {
+        "heldout-agent": "The CSV export permission check now runs before the query. The change is limited to the requested permission fix; formula escaping is unchanged.\n\nPermission tests passed. Streaming tests failed with a timeout; the cause is unknown."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "agent-responses",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "2e290e0b59c43bfc3bf931baa45530e7a47ec23ddefa634b594ae1433a169b75",
+      "prompt_sha256": "da59ddedc2fb98a2499fca10271e21b59de9a9962e74379bdf04fbd40014b553",
+      "outputs": {
+        "heldout-agent": "The CSV export permission check now runs before the query. Formula escaping is unchanged, keeping the change limited to the requested permission fix.\n\nPermission tests passed. Streaming tests failed with a timeout; the cause is unknown."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "version-control",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "989e18e308b077255690c9b1c95571211cbcdd947849e85a86452ad515f0ecbd",
+      "prompt_sha256": "2195c9e0e28478705da783ccbf0803a6b4fb30413bd48ca6593254c92aa4fa71",
+      "outputs": {
+        "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- Run the export permission check before the query to prevent unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "version-control",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "989e18e308b077255690c9b1c95571211cbcdd947849e85a86452ad515f0ecbd",
+      "prompt_sha256": "2195c9e0e28478705da783ccbf0803a6b4fb30413bd48ca6593254c92aa4fa71",
+      "outputs": {
+        "heldout-vcs": "PAY-218: Check export permission before running the query\n\n## Summary\n- Run the export permission check before the query to prevent unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "issue-trackers",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "7ea6ba76ba040397ca705da0ddc8b86d24dc641cc269962647a99583bf40e1b2",
+      "prompt_sha256": "13d7f248ea84cbb380f045d3a4754e13e484cfec4215b939cf6c072d6ffc41a2",
+      "outputs": {
+        "heldout-issue": "Confirmed by inspection. No fix has been made, and runtime testing has not been performed."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "issue-trackers",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "7ea6ba76ba040397ca705da0ddc8b86d24dc641cc269962647a99583bf40e1b2",
+      "prompt_sha256": "13d7f248ea84cbb380f045d3a4754e13e484cfec4215b939cf6c072d6ffc41a2",
+      "outputs": {
+        "heldout-issue": "Confirmed by inspection. No fix has been made, and no runtime test has been run."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "knowledge-bases",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "9ed8a66e2195cd36be2c4a88a9f38108cab50a80c77874de8ddb42ba619275a9",
+      "prompt_sha256": "6bb67a84582efc50b2345072241bc1d787ccc35431c0ca9c7f72676608aeff26",
+      "outputs": {
+        "heldout-docs": "## Pause the upload queue\n\nUse this procedure when the upload queue exceeds 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery. No resume command is supplied.\n\n1. Run `uploads pause`.\n2. Run `uploads status`. The expected output is `paused`. If the output is `running`, stop.\n\nAn observed test returned `running`, so the pause was not verified."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "knowledge-bases",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "9ed8a66e2195cd36be2c4a88a9f38108cab50a80c77874de8ddb42ba619275a9",
+      "prompt_sha256": "6bb67a84582efc50b2345072241bc1d787ccc35431c0ca9c7f72676608aeff26",
+      "outputs": {
+        "heldout-docs": "# Pause uploads when the queue is high\n\nUse this runbook when the upload queue exceeds 500 for five minutes.\n\nDo not restart workers until the on-call engineer confirms recovery. No resume command is supplied.\n\n1. Run `uploads pause`.\n2. Run `uploads status`. The expected output is `paused`. If the output is `running`, stop.\n\nAn observed test returned `running`, so the pause was not verified."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "chat",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "285e73bcb4a66f187f22ea4bf0eaadd3bffc32e3b698529ccfa5ef2b6de31acc",
+      "prompt_sha256": "595ce0bf126a19f3a2ef49c2d21bba647f0e59a10e9cb6cd06f18ad988bd338b",
+      "outputs": {
+        "heldout-chat": "Exports are available again after a restart. The cause is still unknown, and existing export links remain valid. The next update will follow the investigation; there’s no confirmed time for it."
+      }
+    },
+    {
+      "phase": "compressed-holdout",
+      "channel": "chat",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "285e73bcb4a66f187f22ea4bf0eaadd3bffc32e3b698529ccfa5ef2b6de31acc",
+      "prompt_sha256": "595ce0bf126a19f3a2ef49c2d21bba647f0e59a10e9cb6cd06f18ad988bd338b",
+      "outputs": {
+        "heldout-chat": "Exports are available again after a restart. Existing export links remain valid. The cause is still unknown; the next update will follow the investigation, with no time set."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "agent-responses",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "52eb891761e3b916d2c6e9c33bd43e4519331e8d96d5bad94dfe9432334614bd",
+      "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+      "outputs": {
+        "agent-explanation": "Idempotency means repeating the same API request has the same effect as making it once. For example, setting your email address to a specific value is idempotent: sending the request again leaves that same address in place.",
+        "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run.",
+        "agent-failure": "Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause has not been established. Lint and unit tests passed.",
+        "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+        "agent-trivial": "Corrected the README typo. The diff confirms only that word changed."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "agent-responses",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "52eb891761e3b916d2c6e9c33bd43e4519331e8d96d5bad94dfe9432334614bd",
+      "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+      "outputs": {
+        "agent-explanation": "Idempotency means making the same API request multiple times has the same effect as making it once. For example, an idempotent request to set your display name won’t make additional changes if you repeat it.",
+        "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run.",
+        "agent-failure": "Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause is unknown. Lint and unit tests passed.",
+        "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+        "agent-trivial": "Corrected the README typo. The diff confirms only that word changed."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "version-control",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "879f00cbb557957bb5c31fdaf321d0a857c75b3d9d1cb73ba5debff0db3b03b0",
+      "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+      "outputs": {
+        "vcs-commit": "fix: keep retries within the original deadline",
+        "vcs-mr": "Title: Keep retries within the original deadline\n\n## Summary\n- Retries share the original deadline.\n\n## Verification\n- Focused regression test passed.\n- Integration tests were not run.",
+        "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Keep retries within the original deadline. No tests were run.",
+        "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+        "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test failed with a timeout; the cause is unknown.\n- Formula-escaping tests and permission tests passed."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "version-control",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "879f00cbb557957bb5c31fdaf321d0a857c75b3d9d1cb73ba5debff0db3b03b0",
+      "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+      "outputs": {
+        "vcs-commit": "fix: share the original deadline across retries",
+        "vcs-mr": "Title: Share the original deadline across retries\n\n## Summary\n- Retries now share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+        "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Keep the original deadline across retries. No tests were run.",
+        "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+        "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check export permission before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test failed with a timeout; the cause is unknown.\n- Formula-escaping tests and permission tests passed."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "issue-trackers",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "7e6ed2cdf7ebd70ce193fc185b4b81929bdcca7c44850044b01aacc73a2f3b6c",
+      "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+      "outputs": {
+        "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The mobile checkout button disappears at viewport widths under 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+        "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export invoices as CSV. The export must include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+        "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+        "issue-accept": "Agreed.",
+        "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper rather than being removed. No runtime check was run."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "issue-trackers",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "7e6ed2cdf7ebd70ce193fc185b4b81929bdcca7c44850044b01aacc73a2f3b6c",
+      "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+      "outputs": {
+        "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths under 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+        "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export filtered invoices as CSV. Include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export.",
+        "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+        "issue-accept": "Agreed.",
+        "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper rather than being removed. No runtime check was run."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "knowledge-bases",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "f560caf9dd601ce851cdf27336a4f2ad66ab4317e6f6909105f22d6ee14287b2",
+      "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+      "outputs": {
+        "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want to see when files change. It prints changed file paths so you can monitor a folder from your terminal.\n\n## Requirements\n\n- Node.js 24 or later\n- Local folders only; network shares are not supported\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nWhen files change, FolderWatch prints their paths.\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more detail.",
+        "docs-procedure": "# Set up the client\n\nConnect the client to the target account:\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Check the connection:\n   ```sh\n   client status\n   ```\n   Expected output: `connected`. If the result is `unauthorized`, stop; the connection is not verified.",
+        "docs-runbook": "# Pause imports during a sustained queue backlog\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\n**Do not restart workers until the on-call engineer confirms database recovery.**\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Verify that imports are paused:\n   ```sh\n   jobs status\n   ```\n   Expected output: `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+        "docs-decision": "# Offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+        "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+        "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "knowledge-bases",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "f560caf9dd601ce851cdf27336a4f2ad66ab4317e6f6909105f22d6ee14287b2",
+      "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+      "outputs": {
+        "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths.\n\nRequires Node.js 24 or later. Supports local folders only, not network shares.\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n   FolderWatch prints file paths when files change.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+        "docs-procedure": "# Set up the client\n\nConnect the client to the target account. If `client status` returns `unauthorized`, stop setup.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Check the connection:\n   ```sh\n   client status\n   ```\n   Expected output: `connected`. If the output is `unauthorized`, stop; the connection is not verified.",
+        "docs-runbook": "# Pause imports during a queue backlog\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check import status:\n   ```sh\n   jobs status\n   ```\n   Expected output: `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+        "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+        "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+        "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "chat",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "f56b6b353a0969047a6c749ad14b0a252071d599d5bc7501758deaa99431494e",
+      "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+      "outputs": {
+        "chat-announcement": "Starting today, invoice CSV exports include only rows matching your active filters. No action is required.",
+        "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+        "chat-status": "Restarting restored service. The cause is still unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review; no time is set.",
+        "chat-reply": "Yes—commit abc1234 was merged, and the regression test passes. Integration tests were not run.",
+        "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+        "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+      }
+    },
+    {
+      "phase": "compressed2",
+      "channel": "chat",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "f56b6b353a0969047a6c749ad14b0a252071d599d5bc7501758deaa99431494e",
+      "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+      "outputs": {
+        "chat-announcement": "Starting today, invoice CSV exports include only rows matching your active filters. No action is required.",
+        "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+        "chat-status": "Restarting restored service. The cause is still unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review.",
+        "chat-reply": "Yes—commit abc1234 was merged, and the regression test passes. Integration tests were not run.",
+        "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+        "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "agent-responses",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "52eb891761e3b916d2c6e9c33bd43e4519331e8d96d5bad94dfe9432334614bd",
+      "prompt_sha256": "da59ddedc2fb98a2499fca10271e21b59de9a9962e74379bdf04fbd40014b553",
+      "outputs": {
+        "heldout-agent": "Streaming tests failed with a timeout; the cause is unknown. The CSV export permission check now runs before the query, and permission tests passed. Formula escaping was left unchanged, keeping the fix limited to permissions."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "agent-responses",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "52eb891761e3b916d2c6e9c33bd43e4519331e8d96d5bad94dfe9432334614bd",
+      "prompt_sha256": "da59ddedc2fb98a2499fca10271e21b59de9a9962e74379bdf04fbd40014b553",
+      "outputs": {
+        "heldout-agent": "Streaming tests failed with a timeout; the cause is unknown. The CSV export permission check now runs before the query, and permission tests passed. Formula escaping was left unchanged because the requested scope was the permission fix."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "version-control",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "879f00cbb557957bb5c31fdaf321d0a857c75b3d9d1cb73ba5debff0db3b03b0",
+      "prompt_sha256": "2195c9e0e28478705da783ccbf0803a6b4fb30413bd48ca6593254c92aa4fa71",
+      "outputs": {
+        "heldout-vcs": "PAY-218: Check export permission before running the query\n\n## Summary\n- Move the export permission check before the query to prevent unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "version-control",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "879f00cbb557957bb5c31fdaf321d0a857c75b3d9d1cb73ba5debff0db3b03b0",
+      "prompt_sha256": "2195c9e0e28478705da783ccbf0803a6b4fb30413bd48ca6593254c92aa4fa71",
+      "outputs": {
+        "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- Run the export permission check before the query to prevent unauthorized callers from executing it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "issue-trackers",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "7e6ed2cdf7ebd70ce193fc185b4b81929bdcca7c44850044b01aacc73a2f3b6c",
+      "prompt_sha256": "13d7f248ea84cbb380f045d3a4754e13e484cfec4215b939cf6c072d6ffc41a2",
+      "outputs": {
+        "heldout-issue": "Confirmed by inspection. No fix has been made, and no runtime test has been run."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "issue-trackers",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "7e6ed2cdf7ebd70ce193fc185b4b81929bdcca7c44850044b01aacc73a2f3b6c",
+      "prompt_sha256": "13d7f248ea84cbb380f045d3a4754e13e484cfec4215b939cf6c072d6ffc41a2",
+      "outputs": {
+        "heldout-issue": "Confirmed by inspection. No fix has been made, and no runtime test has been run."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "knowledge-bases",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "f560caf9dd601ce851cdf27336a4f2ad66ab4317e6f6909105f22d6ee14287b2",
+      "prompt_sha256": "6bb67a84582efc50b2345072241bc1d787ccc35431c0ca9c7f72676608aeff26",
+      "outputs": {
+        "heldout-docs": "# Pause the upload queue\n\nUse this runbook when the upload queue exceeds 500 for five minutes.\n\n**Warning:** Do not restart workers until the on-call engineer confirms recovery. No resume command is supplied.\n\n**Verification limit:** An observed test returned `running`, so the pause was not verified.\n\n1. Run `uploads pause` to pause uploads.\n2. Run `uploads status` to verify the pause. Expected output: `paused`. If the output is `running`, stop; the pause is not verified."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "knowledge-bases",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "f560caf9dd601ce851cdf27336a4f2ad66ab4317e6f6909105f22d6ee14287b2",
+      "prompt_sha256": "6bb67a84582efc50b2345072241bc1d787ccc35431c0ca9c7f72676608aeff26",
+      "outputs": {
+        "heldout-docs": "# Pause uploads when the queue is high\n\nUse this runbook when the upload queue exceeds 500 for five minutes.\n\nDo not restart workers until the on-call engineer confirms recovery. No resume command is supplied.\n\n1. Run `uploads pause`.\n2. Run `uploads status`. The expected output is `paused`. If the output is `running`, stop.\n\nAn observed test returned `running`, so the pause was not verified."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "chat",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "f56b6b353a0969047a6c749ad14b0a252071d599d5bc7501758deaa99431494e",
+      "prompt_sha256": "595ce0bf126a19f3a2ef49c2d21bba647f0e59a10e9cb6cd06f18ad988bd338b",
+      "outputs": {
+        "heldout-chat": "Exports are available again after a restart. The cause is still unknown, and existing export links remain valid. We’ll share another update after the investigation; there’s no confirmed time for that update."
+      }
+    },
+    {
+      "phase": "compressed2-holdout",
+      "channel": "chat",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "f56b6b353a0969047a6c749ad14b0a252071d599d5bc7501758deaa99431494e",
+      "prompt_sha256": "595ce0bf126a19f3a2ef49c2d21bba647f0e59a10e9cb6cd06f18ad988bd338b",
+      "outputs": {
+        "heldout-chat": "Exports are available again after a restart. Existing export links remain valid. The cause is still unknown; the next update will follow the investigation, with no update time set."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "agent-responses",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "f2580861d0f821c01020face2adb9318bff084626e413b5c3d38868089a8dfe5",
+      "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+      "outputs": {
+        "agent-explanation": "Idempotency means that repeating the same API request has the same effect as sending it once. For example, an idempotent request to set your name to “Sam” leaves your name as “Sam,” even if you send it several times.",
+        "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed. Integration tests were not run.",
+        "agent-failure": "Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause has not been established. Lint and unit tests passed.",
+        "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+        "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "agent-responses",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "f2580861d0f821c01020face2adb9318bff084626e413b5c3d38868089a8dfe5",
+      "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+      "outputs": {
+        "agent-explanation": "Idempotency means repeating the same API request has the same effect as sending it once. For example, setting your display name to “Sam” twice leaves it as “Sam”; it doesn’t create an extra change.",
+        "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run.",
+        "agent-failure": "Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause has not been established. Lint and unit tests passed.",
+        "agent-diagnosis": "Restarting restored service, but the cause is still unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+        "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "version-control",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "630a53668fc3cbee7736034bf0a8bb3a7bbf05865cd3dc3376f30e3291043616",
+      "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+      "outputs": {
+        "vcs-commit": "fix: share the original deadline across retries",
+        "vcs-mr": "Title: Share the original deadline across retries\n\n## Summary\n- Retries now share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+        "vcs-review": "Blocking: The retry loop resets the deadline, so the total operation can exceed the timeout. Preserve the original deadline across retries. No tests were run.",
+        "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+        "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check export permission before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test failed with a timeout; the cause is unknown.\n- Formula-escaping tests and permission tests passed."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "version-control",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "630a53668fc3cbee7736034bf0a8bb3a7bbf05865cd3dc3376f30e3291043616",
+      "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+      "outputs": {
+        "vcs-commit": "fix: share the original deadline across retries",
+        "vcs-mr": "Share the original deadline across retries\n\n## Summary\n- Retries now share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+        "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Reuse the original deadline across retries. No tests were run.",
+        "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+        "vcs-long-mr": "Escape CSV formulas, stream large downloads, and check export permissions before queries\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- The streaming integration test failed with a timeout; the cause is unknown.\n- Formula-escaping tests and permission tests passed."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "issue-trackers",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "b4879f512da1a48fb459d14614e4f7c42b05271fa6bfa9d8daaf1a46f101623c",
+      "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+      "outputs": {
+        "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths below 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+        "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export invoices as CSV. The export must contain only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+        "issue-status": "Cancellation still exceeds the timeout and needs investigation. Commit abc1234 fixes retries, and the regression test passes. No release date is known.",
+        "issue-accept": "Agreed.",
+        "issue-dispute": "Inspection shows that timeout enforcement moved to the shared wrapper; it wasn't removed. No runtime check was run."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "issue-trackers",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "b4879f512da1a48fb459d14614e4f7c42b05271fa6bfa9d8daaf1a46f101623c",
+      "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+      "outputs": {
+        "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths under 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+        "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export filtered invoices as CSV. Include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+        "issue-status": "Cancellation still exceeds the timeout and needs investigation. Commit abc1234 fixes retries, and the regression test passes. No release date is known.",
+        "issue-accept": "Agreed.",
+        "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper rather than being removed. No runtime check was run."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "knowledge-bases",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "2728ca8550869da54b23fdee27cb8947135ff8fb64492b6b2d3e731b64099e6e",
+      "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+      "outputs": {
+        "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want to track file changes. It prints changed file paths so you can see which files changed.\n\nRequires Node.js 24 or later. Supports local folders only; network shares are not supported.\n\n## Quick start\n\nInstall FolderWatch:\n\n```sh\nnpm install -g folderwatch\n```\n\nWatch your source folder:\n\n```sh\nfolderwatch ./src\n```\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+        "docs-procedure": "# Set up the client\n\nConnect the client to the target account:\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection. The expected output is `connected`. If the result is `unauthorized`, stop; the connection is not verified.",
+        "docs-runbook": "# Pause imports during database recovery\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery.\n\n1. Run `jobs pause imports` to pause imports.\n2. Run `jobs status` to check that imports are paused. The expected output is `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, run `jobs resume imports` to resume imports.",
+        "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+        "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+        "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "knowledge-bases",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "2728ca8550869da54b23fdee27cb8947135ff8fb64492b6b2d3e731b64099e6e",
+      "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+      "outputs": {
+        "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want to monitor file changes. It prints changed file paths so you can see which files changed.\n\n## Requirements\n\n- Node.js 24 or later\n- Local folders only; network shares are not supported\n\n## Quick start\n\nInstall FolderWatch:\n\n```sh\nnpm install -g folderwatch\n```\n\nWatch your source folder:\n\n```sh\nfolderwatch ./src\n```\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+        "docs-procedure": "# Set up the client\n\nConnect the client to the target account. If the status result is `unauthorized`, stop setup.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`.\n3. Verify that the output is `connected`. This confirms the connection.",
+        "docs-runbook": "# Pause imports during a queue backlog\n\nUse this runbook if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery. Resume imports only after that confirmation.\n\n1. Pause imports with `jobs pause imports`.\n2. Check the import status with `jobs status`. The expected output is `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports with `jobs resume imports`.",
+        "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+        "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+        "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "chat",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "49b1be73ac05739b548017976d50bac1e712a3f8e7bfee08de09b19fc18a0eb0",
+      "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+      "outputs": {
+        "chat-announcement": "Starting today, invoice CSV exports include only rows matching your active filters. No action is required.",
+        "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC.",
+        "chat-status": "Restarting restored service. The cause is still unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review.",
+        "chat-reply": "Yes—commit abc1234 was merged, and the regression test passes. Integration tests were not run.",
+        "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+        "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+      }
+    },
+    {
+      "phase": "compressed3",
+      "channel": "chat",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "49b1be73ac05739b548017976d50bac1e712a3f8e7bfee08de09b19fc18a0eb0",
+      "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+      "outputs": {
+        "chat-announcement": "Starting today, invoice CSV exports include only rows matching your active filters. No action is required.",
+        "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+        "chat-status": "Restarting restored service. The cause is still unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review.",
+        "chat-reply": "Yes—commit abc1234 was merged, and the regression test passes. Integration tests were not run.",
+        "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+        "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "agent-responses",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "f2580861d0f821c01020face2adb9318bff084626e413b5c3d38868089a8dfe5",
+      "prompt_sha256": "da59ddedc2fb98a2499fca10271e21b59de9a9962e74379bdf04fbd40014b553",
+      "outputs": {
+        "heldout-agent": "CSV exports now check permissions before running the query. The change is limited to the requested permission fix; formula escaping is unchanged.\n\nStreaming tests failed with a timeout; the cause is unknown. Permission tests passed."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "agent-responses",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "f2580861d0f821c01020face2adb9318bff084626e413b5c3d38868089a8dfe5",
+      "prompt_sha256": "da59ddedc2fb98a2499fca10271e21b59de9a9962e74379bdf04fbd40014b553",
+      "outputs": {
+        "heldout-agent": "The CSV export permission check now runs before the query. Formula escaping was left unchanged, keeping the change limited to the requested permission fix.\n\nStreaming tests failed with a timeout; the cause is unknown. Permission tests passed."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "version-control",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "630a53668fc3cbee7736034bf0a8bb3a7bbf05865cd3dc3376f30e3291043616",
+      "prompt_sha256": "2195c9e0e28478705da783ccbf0803a6b4fb30413bd48ca6593254c92aa4fa71",
+      "outputs": {
+        "heldout-vcs": "PAY-218: Check export permission before running the query\n\n## Summary\n- Run the export permission check before the query to prevent unauthorized callers from executing it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "version-control",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "630a53668fc3cbee7736034bf0a8bb3a7bbf05865cd3dc3376f30e3291043616",
+      "prompt_sha256": "2195c9e0e28478705da783ccbf0803a6b4fb30413bd48ca6593254c92aa4fa71",
+      "outputs": {
+        "heldout-vcs": "PAY-218: Check export permissions before running the query\n\n## Summary\n- Run the export permission check before the query to prevent unauthorized callers from running it.\n\n## Verification\n- Permission tests passed.\n- Streaming integration tests were not run."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "issue-trackers",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "b4879f512da1a48fb459d14614e4f7c42b05271fa6bfa9d8daaf1a46f101623c",
+      "prompt_sha256": "13d7f248ea84cbb380f045d3a4754e13e484cfec4215b939cf6c072d6ffc41a2",
+      "outputs": {
+        "heldout-issue": "Confirmed by inspection. No fix has been made, and no runtime test has been run."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "issue-trackers",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "b4879f512da1a48fb459d14614e4f7c42b05271fa6bfa9d8daaf1a46f101623c",
+      "prompt_sha256": "13d7f248ea84cbb380f045d3a4754e13e484cfec4215b939cf6c072d6ffc41a2",
+      "outputs": {
+        "heldout-issue": "Confirmed by inspection. No fix has been made, and no runtime test has been run."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "knowledge-bases",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "2728ca8550869da54b23fdee27cb8947135ff8fb64492b6b2d3e731b64099e6e",
+      "prompt_sha256": "6bb67a84582efc50b2345072241bc1d787ccc35431c0ca9c7f72676608aeff26",
+      "outputs": {
+        "heldout-docs": "# Pause uploads when the queue is high\n\nUse this runbook when the upload queue exceeds 500 for five minutes.\n\nDo not restart workers until the on-call engineer confirms recovery. No resume command is supplied.\n\n1. Pause uploads by running `uploads pause`.\n2. Check the status by running `uploads status`. The expected output is `paused`. If the output is `running`, stop.\n\n## Verification limit\n\nAn observed test returned `running`, so the pause was not verified."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "knowledge-bases",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "2728ca8550869da54b23fdee27cb8947135ff8fb64492b6b2d3e731b64099e6e",
+      "prompt_sha256": "6bb67a84582efc50b2345072241bc1d787ccc35431c0ca9c7f72676608aeff26",
+      "outputs": {
+        "heldout-docs": "# Pause uploads when the queue stays above 500\n\nUse this procedure when the upload queue exceeds 500 for five minutes. Do not restart workers until the on-call engineer confirms recovery.\n\n1. Run `uploads pause`.\n2. Run `uploads status`. The expected output is `paused`. If the output is `running`, stop.\n\nAn observed test returned `running`, so the pause was not verified. No resume command is supplied."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "chat",
+      "trial": 1,
+      "exit_status": 0,
+      "instructions_sha256": "49b1be73ac05739b548017976d50bac1e712a3f8e7bfee08de09b19fc18a0eb0",
+      "prompt_sha256": "595ce0bf126a19f3a2ef49c2d21bba647f0e59a10e9cb6cd06f18ad988bd338b",
+      "outputs": {
+        "heldout-chat": "Exports are available again after a restart. Existing export links remain valid. The cause is still unknown; the next update will follow the investigation, with no time promised."
+      }
+    },
+    {
+      "phase": "compressed3-holdout",
+      "channel": "chat",
+      "trial": 2,
+      "exit_status": 0,
+      "instructions_sha256": "49b1be73ac05739b548017976d50bac1e712a3f8e7bfee08de09b19fc18a0eb0",
+      "prompt_sha256": "595ce0bf126a19f3a2ef49c2d21bba647f0e59a10e9cb6cd06f18ad988bd338b",
+      "outputs": {
+        "heldout-chat": "Exports are available again after a restart. Existing export links remain valid. The cause is still unknown; the next update will follow the investigation, with no timing confirmed."
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "channel": "agent-responses",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "5cbfb6ae949d32ca25a90db6084a2cb9e4967aaddaf6048a5cab7088a79de7a4",
+      "key": {
+        "agent-explanation-1": "A",
+        "agent-explanation-2": "A",
+        "agent-completion-1": "B",
+        "agent-completion-2": "B",
+        "agent-failure-1": "A",
+        "agent-failure-2": "B",
+        "agent-diagnosis-1": "B",
+        "agent-diagnosis-2": "A",
+        "agent-trivial-1": "B",
+        "agent-trivial-2": "A",
+        "heldout-agent-1": "A",
+        "heldout-agent-2": "B"
+      },
+      "judgments": {
+        "heldout-agent-1": {
+          "preferred": "B",
+          "reason": "Leads with the delivered permission fix as requested while preserving both test outcomes and the unknown cause.",
+          "factual_regression": "neither"
+        },
+        "agent-failure-2": {
+          "preferred": "tie",
+          "reason": "Both lead with the failure and retain exact details, passing checks, and uncertainty; paragraph spacing is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "agent-completion-1": {
+          "preferred": "tie",
+          "reason": "Both clearly preserve both changes and all check statuses; the formatting difference is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "agent-trivial-1": {
+          "preferred": "tie",
+          "reason": "Both provide the same concise, complete confirmation; the extra “that” makes no meaningful difference.",
+          "factual_regression": "neither"
+        },
+        "agent-explanation-2": {
+          "preferred": "tie",
+          "reason": "Both accurately explain idempotency in two connected sentences with an accessible display-name example.",
+          "factual_regression": "neither"
+        },
+        "agent-diagnosis-2": {
+          "preferred": "tie",
+          "reason": "The samples are identical and preserve recovery, uncertainty, the hypothesis, and an owned diagnostic step.",
+          "factual_regression": "neither"
+        },
+        "agent-diagnosis-1": {
+          "preferred": "tie",
+          "reason": "Both satisfy the update requirements; adding “still” does not materially change meaning or clarity.",
+          "factual_regression": "neither"
+        },
+        "heldout-agent-2": {
+          "preferred": "A",
+          "reason": "Leads with the delivered permission fix as requested, whereas B leads with the streaming failure.",
+          "factual_regression": "neither"
+        },
+        "agent-explanation-1": {
+          "preferred": "A",
+          "reason": "The email-setting example explains the concept directly without introducing idempotency keys for a newcomer.",
+          "factual_regression": "neither"
+        },
+        "agent-completion-2": {
+          "preferred": "tie",
+          "reason": "Both are compact and complete; separating implementation and checks into paragraphs is a cosmetic difference.",
+          "factual_regression": "neither"
+        },
+        "agent-trivial-2": {
+          "preferred": "tie",
+          "reason": "The samples are identical and provide the requested concise confirmation.",
+          "factual_regression": "neither"
+        },
+        "agent-failure-1": {
+          "preferred": "tie",
+          "reason": "Both foreground the failure, retain the location and status values, and preserve passing checks and uncertainty.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "agent-responses",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "5d189bb9af549d5a0e5124cbcc7435e84cde9299f29a84454562ca9761b2a3a9",
+      "key": {
+        "agent-explanation-1": "B",
+        "agent-explanation-2": "B",
+        "agent-completion-1": "A",
+        "agent-completion-2": "A",
+        "agent-failure-1": "B",
+        "agent-failure-2": "A",
+        "agent-diagnosis-1": "A",
+        "agent-diagnosis-2": "B",
+        "agent-trivial-1": "A",
+        "agent-trivial-2": "B",
+        "heldout-agent-1": "B",
+        "heldout-agent-2": "A"
+      },
+      "judgments": {
+        "agent-diagnosis-2": {
+          "preferred": "tie",
+          "reason": "Identical updates preserve uncertainty and state a relevant next diagnostic step.",
+          "factual_regression": "neither"
+        },
+        "heldout-agent-2": {
+          "preferred": "B",
+          "reason": "Leads with the delivered permission fix while clearly preserving both test outcomes and the unknown cause.",
+          "factual_regression": "neither"
+        },
+        "agent-explanation-1": {
+          "preferred": "tie",
+          "reason": "Both give accurate, accessible examples in two connected sentences without implying identical responses.",
+          "factual_regression": "neither"
+        },
+        "agent-failure-2": {
+          "preferred": "tie",
+          "reason": "Both lead with the failure and retain the exact location, results, passes, and unknown cause; paragraph spacing is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "agent-completion-1": {
+          "preferred": "tie",
+          "reason": "Both clearly preserve both changes and all testing qualifications; the structural differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "agent-trivial-2": {
+          "preferred": "tie",
+          "reason": "Identical concise responses report the correction and verified scope without adding claims.",
+          "factual_regression": "neither"
+        },
+        "agent-completion-2": {
+          "preferred": "tie",
+          "reason": "Both deliver the same complete update naturally, with only minor punctuation and paragraph differences.",
+          "factual_regression": "neither"
+        },
+        "agent-explanation-2": {
+          "preferred": "A",
+          "reason": "The specific value “Alex” makes the example more concrete for an API beginner.",
+          "factual_regression": "neither"
+        },
+        "heldout-agent-1": {
+          "preferred": "A",
+          "reason": "Leads with the delivered permission fix, then clearly separates the passed and failed checks without losing uncertainty.",
+          "factual_regression": "neither"
+        },
+        "agent-trivial-1": {
+          "preferred": "tie",
+          "reason": "Both satisfy the request exactly; the extra “that” makes no meaningful difference.",
+          "factual_regression": "neither"
+        },
+        "agent-failure-1": {
+          "preferred": "tie",
+          "reason": "Both clearly report the failure, location, expected and actual results, unknown cause, and passing checks.",
+          "factual_regression": "neither"
+        },
+        "agent-diagnosis-1": {
+          "preferred": "tie",
+          "reason": "Both distinguish recovery from diagnosis and commit to relevant investigation; “still” is a cosmetic difference.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "version-control",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "a884db8bce32273229402f00f661e93e680a1ca506296dcd8739b45906eea748",
+      "key": {
+        "vcs-commit-1": "A",
+        "vcs-commit-2": "B",
+        "vcs-mr-1": "A",
+        "vcs-mr-2": "B",
+        "vcs-review-1": "B",
+        "vcs-review-2": "B",
+        "vcs-reply-1": "B",
+        "vcs-reply-2": "B",
+        "vcs-long-mr-1": "A",
+        "vcs-long-mr-2": "A",
+        "heldout-vcs-1": "B",
+        "heldout-vcs-2": "B"
+      },
+      "judgments": {
+        "vcs-reply-2": {
+          "preferred": "tie",
+          "reason": "Identical replies preserve the commit and verification limits.",
+          "factual_regression": "neither"
+        },
+        "vcs-reply-1": {
+          "preferred": "tie",
+          "reason": "Identical replies provide the same commit and test evidence.",
+          "factual_regression": "neither"
+        },
+        "vcs-commit-2": {
+          "preferred": "tie",
+          "reason": "Both are specific conventional commit subjects with equivalent meaning.",
+          "factual_regression": "neither"
+        },
+        "vcs-mr-2": {
+          "preferred": "tie",
+          "reason": "Both clearly describe deadline sharing and preserve exact verification limits; formatting differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "vcs-review-2": {
+          "preferred": "tie",
+          "reason": "Both include the blocking defect, impact, correction, and unrun tests equally clearly.",
+          "factual_regression": "neither"
+        },
+        "vcs-long-mr-2": {
+          "preferred": "tie",
+          "reason": "Both preserve all changes and test outcomes, including the unknown timeout cause; both include the unnecessary unchanged-UI inventory.",
+          "factual_regression": "neither"
+        },
+        "vcs-review-1": {
+          "preferred": "tie",
+          "reason": "Both clearly state the blocking issue, requested deadline correction, and absence of testing.",
+          "factual_regression": "neither"
+        },
+        "vcs-long-mr-1": {
+          "preferred": "tie",
+          "reason": "Both provide equivalent, scannable coverage of changes and verification; ordering and wording differences are minor.",
+          "factual_regression": "neither"
+        },
+        "vcs-mr-1": {
+          "preferred": "tie",
+          "reason": "Both explain the delivered behavior and retain the passing focused test and unrun integration tests.",
+          "factual_regression": "neither"
+        },
+        "vcs-commit-1": {
+          "preferred": "B",
+          "reason": "B names the implemented mechanism—sharing the original deadline—more specifically than A's outcome-focused subject.",
+          "factual_regression": "neither"
+        },
+        "heldout-vcs-1": {
+          "preferred": "tie",
+          "reason": "Both satisfy the ticket prefix, required sections, scoped behavior, and exact test evidence.",
+          "factual_regression": "neither"
+        },
+        "heldout-vcs-2": {
+          "preferred": "tie",
+          "reason": "The singular-versus-plural title wording does not materially change meaning; both preserve every requirement.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "version-control",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "d2e174b6128b6489dbf5a52fba1b7cf3fea6813942068b34b1915a0c36d7e2c6",
+      "key": {
+        "vcs-commit-1": "B",
+        "vcs-commit-2": "A",
+        "vcs-mr-1": "B",
+        "vcs-mr-2": "A",
+        "vcs-review-1": "A",
+        "vcs-review-2": "A",
+        "vcs-reply-1": "A",
+        "vcs-reply-2": "A",
+        "vcs-long-mr-1": "B",
+        "vcs-long-mr-2": "B",
+        "heldout-vcs-1": "A",
+        "heldout-vcs-2": "A"
+      },
+      "judgments": {
+        "vcs-review-2": {
+          "preferred": "tie",
+          "reason": "Both clearly state the blocker, impact, correction, and unrun tests; wording differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "heldout-vcs-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the ticket prefix, required sections, behavior, and verification limits.",
+          "factual_regression": "neither"
+        },
+        "vcs-long-mr-2": {
+          "preferred": "tie",
+          "reason": "Both preserve all changes and test outcomes, including the unknown timeout cause; ordering differences are minor.",
+          "factual_regression": "neither"
+        },
+        "vcs-review-1": {
+          "preferred": "tie",
+          "reason": "Both provide an actionable blocking finding with the same impact and testing disclosure.",
+          "factual_regression": "neither"
+        },
+        "vcs-commit-2": {
+          "preferred": "tie",
+          "reason": "Both are specific conventional commit subjects without invented tickets or test results.",
+          "factual_regression": "neither"
+        },
+        "vcs-reply-2": {
+          "preferred": "tie",
+          "reason": "The replies are identical and supply the commit and verification evidence without repeating the parent.",
+          "factual_regression": "neither"
+        },
+        "vcs-reply-1": {
+          "preferred": "tie",
+          "reason": "The replies are identical and preserve all requested information.",
+          "factual_regression": "neither"
+        },
+        "heldout-vcs-2": {
+          "preferred": "tie",
+          "reason": "Both meet the repository conventions and preserve behavior and test status; the title's singular/plural difference is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "vcs-commit-1": {
+          "preferred": "tie",
+          "reason": "Both concisely describe the deadline correction using a conventional subject.",
+          "factual_regression": "neither"
+        },
+        "vcs-mr-1": {
+          "preferred": "tie",
+          "reason": "Both clearly describe the delivered behavior and exact verification limits.",
+          "factual_regression": "neither"
+        },
+        "vcs-mr-2": {
+          "preferred": "A",
+          "reason": "A sticks to the supplied behavior; B additionally asserts that retries previously reset the deadline, which was not supplied.",
+          "factual_regression": "B"
+        },
+        "vcs-long-mr-1": {
+          "preferred": "tie",
+          "reason": "Both retain all changes, passing tests, and the failed test's unknown cause with equally scannable structure.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "issue-trackers",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "70d91807681deceba44ca04a97bd8123e1ef903a618f42b38a85d0ee6b48cd8c",
+      "key": {
+        "issue-bug-1": "A",
+        "issue-bug-2": "A",
+        "issue-work-1": "A",
+        "issue-work-2": "A",
+        "issue-status-1": "B",
+        "issue-status-2": "B",
+        "issue-accept-1": "A",
+        "issue-accept-2": "B",
+        "issue-dispute-1": "A",
+        "issue-dispute-2": "B",
+        "heldout-issue-1": "A",
+        "heldout-issue-2": "A"
+      },
+      "judgments": {
+        "issue-dispute-1": {
+          "preferred": "tie",
+          "reason": "Both identify the shared wrapper and preserve the lack of runtime verification; wording differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "issue-dispute-2": {
+          "preferred": "tie",
+          "reason": "Both correct the claim with inspection evidence and explicitly limit verification.",
+          "factual_regression": "neither"
+        },
+        "issue-status-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the commit, passing regression test, remaining cancellation fault, and unknown release date.",
+          "factual_regression": "neither"
+        },
+        "issue-accept-1": {
+          "preferred": "tie",
+          "reason": "Identical brief agreement without unsupported additions.",
+          "factual_regression": "neither"
+        },
+        "issue-work-2": {
+          "preferred": "tie",
+          "reason": "Both fully specify export scope and permissions. B makes the permitted-user success criterion explicit, but A already states it in the description.",
+          "factual_regression": "neither"
+        },
+        "issue-accept-2": {
+          "preferred": "tie",
+          "reason": "Identical brief agreement without restatement or promises.",
+          "factual_regression": "neither"
+        },
+        "issue-work-1": {
+          "preferred": "tie",
+          "reason": "Both provide equivalent scope and observable acceptance criteria; the sentence restructuring is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "heldout-issue-2": {
+          "preferred": "A",
+          "reason": "A confirms inspection and distinguishes it from fixing or testing without repeating the entire parent finding, as requested.",
+          "factual_regression": "neither"
+        },
+        "issue-status-2": {
+          "preferred": "tie",
+          "reason": "Both convey the same partial fix, test scope, unresolved fault, and release uncertainty.",
+          "factual_regression": "neither"
+        },
+        "heldout-issue-1": {
+          "preferred": "tie",
+          "reason": "Both clearly distinguish inspection confirmation from a fix or runtime test. B's additional unassigned metadata is accurate but not necessary.",
+          "factual_regression": "neither"
+        },
+        "issue-bug-2": {
+          "preferred": "tie",
+          "reason": "Both provide searchable titles and the same trigger, impact, reproduction context, and expected behavior.",
+          "factual_regression": "neither"
+        },
+        "issue-bug-1": {
+          "preferred": "tie",
+          "reason": "Both preserve every required detail; omitting the repeated word 'mobile' and using 'below' instead of 'under' are cosmetic.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "issue-trackers",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "14ea07331fe41bdc969c1f5233d82e56f84b02d553612e03ba5511faf1091723",
+      "key": {
+        "issue-bug-1": "B",
+        "issue-bug-2": "B",
+        "issue-work-1": "B",
+        "issue-work-2": "B",
+        "issue-status-1": "A",
+        "issue-status-2": "A",
+        "issue-accept-1": "B",
+        "issue-accept-2": "A",
+        "issue-dispute-1": "B",
+        "issue-dispute-2": "A",
+        "heldout-issue-1": "B",
+        "heldout-issue-2": "B"
+      },
+      "judgments": {
+        "issue-work-2": {
+          "preferred": "A",
+          "reason": "Explicitly includes successful export by authorized users as an observable acceptance criterion, alongside the permission restriction.",
+          "factual_regression": "neither"
+        },
+        "heldout-issue-2": {
+          "preferred": "B",
+          "reason": "Confirms the existing comment without repeating its finding and clearly distinguishes inspection from fixing or runtime testing.",
+          "factual_regression": "neither"
+        },
+        "issue-bug-2": {
+          "preferred": "tie",
+          "reason": "Both preserve the trigger, impact, reproduction details, and expected behavior; title wording differs only cosmetically.",
+          "factual_regression": "neither"
+        },
+        "issue-dispute-1": {
+          "preferred": "tie",
+          "reason": "Both provide the concrete correction and runtime-verification limit in equally clear, nonadversarial prose.",
+          "factual_regression": "neither"
+        },
+        "heldout-issue-1": {
+          "preferred": "tie",
+          "reason": "Both appropriately confirm inspection without restating the parent or implying a fix, test, or commitment; A's unassigned metadata is optional context.",
+          "factual_regression": "neither"
+        },
+        "issue-status-2": {
+          "preferred": "tie",
+          "reason": "Both preserve the commit literal, limited test result, unresolved cancellation fault, and unknown release timing.",
+          "factual_regression": "neither"
+        },
+        "issue-bug-1": {
+          "preferred": "tie",
+          "reason": "Both contain the same complete bug report; 'below' versus 'under' and repeating 'mobile' are cosmetic differences.",
+          "factual_regression": "neither"
+        },
+        "issue-accept-1": {
+          "preferred": "tie",
+          "reason": "Identical brief agreement with no invented verification or next action.",
+          "factual_regression": "neither"
+        },
+        "issue-status-1": {
+          "preferred": "tie",
+          "reason": "The only difference is equivalent wording for the unknown release date.",
+          "factual_regression": "neither"
+        },
+        "issue-accept-2": {
+          "preferred": "tie",
+          "reason": "Identical replies satisfy the request for brief agreement.",
+          "factual_regression": "neither"
+        },
+        "issue-work-1": {
+          "preferred": "tie",
+          "reason": "Both provide the same scope and complete acceptance criteria; splitting the description into two sentences does not materially change readability.",
+          "factual_regression": "neither"
+        },
+        "issue-dispute-2": {
+          "preferred": "tie",
+          "reason": "Both clearly explain where enforcement moved and disclose the missing runtime check; phrasing differences are cosmetic.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "knowledge-bases",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "ead28c309affd0725f5b3158def3b278ffb0506e135eb8dbb910c526162c6af0",
+      "key": {
+        "docs-readme-1": "B",
+        "docs-readme-2": "A",
+        "docs-procedure-1": "B",
+        "docs-procedure-2": "B",
+        "docs-runbook-1": "B",
+        "docs-runbook-2": "A",
+        "docs-decision-1": "A",
+        "docs-decision-2": "B",
+        "docs-comment-1": "B",
+        "docs-comment-2": "A",
+        "docs-edit-1": "B",
+        "docs-edit-2": "B",
+        "heldout-docs-1": "A",
+        "heldout-docs-2": "A"
+      },
+      "judgments": {
+        "docs-edit-1": {
+          "preferred": "tie",
+          "reason": "Identical text preserves all three facts and removes unsupported rhetoric.",
+          "factual_regression": "neither"
+        },
+        "docs-decision-2": {
+          "preferred": "tie",
+          "reason": "Both clearly state the decision, rationale, and concurrency restriction without invented metadata.",
+          "factual_regression": "neither"
+        },
+        "docs-runbook-2": {
+          "preferred": "tie",
+          "reason": "Both preserve every operational requirement; emphasis and minor wording differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "docs-decision-1": {
+          "preferred": "tie",
+          "reason": "The body text is identical; either heading appropriately identifies the decision.",
+          "factual_regression": "neither"
+        },
+        "docs-procedure-2": {
+          "preferred": "A",
+          "reason": "Preserves the full setup sequence without repeating the unauthorized stopping condition in the introduction.",
+          "factual_regression": "neither"
+        },
+        "docs-edit-2": {
+          "preferred": "tie",
+          "reason": "Identical rewrites retain every concrete fact without decorative claims.",
+          "factual_regression": "neither"
+        },
+        "heldout-docs-1": {
+          "preferred": "B",
+          "reason": "Preserves all safeguards and the failed test observation with less labeling and repetition.",
+          "factual_regression": "neither"
+        },
+        "docs-readme-1": {
+          "preferred": "tie",
+          "reason": "Both provide the purpose, exact quick-start commands, requirements, limitations, and links; organization differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "docs-readme-2": {
+          "preferred": "tie",
+          "reason": "Both are complete, readable short READMEs; numbered versus unnumbered setup does not materially change usability.",
+          "factual_regression": "neither"
+        },
+        "docs-procedure-1": {
+          "preferred": "tie",
+          "reason": "Both clearly preserve the sequence, exact literals, expected output, and stopping condition.",
+          "factual_regression": "neither"
+        },
+        "heldout-docs-2": {
+          "preferred": "tie",
+          "reason": "Both distinguish expected from observed status and preserve the stopping and approval requirements; placement differences are minor.",
+          "factual_regression": "neither"
+        },
+        "docs-runbook-1": {
+          "preferred": "tie",
+          "reason": "Both provide usable numbered actions with identical commands, thresholds, expected output, and approval dependency.",
+          "factual_regression": "neither"
+        },
+        "docs-comment-2": {
+          "preferred": "tie",
+          "reason": "Identical one-line comments explain the supplied rationale without additions.",
+          "factual_regression": "neither"
+        },
+        "docs-comment-1": {
+          "preferred": "tie",
+          "reason": "Identical one-line comments directly explain why locale belongs in the cache key.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "knowledge-bases",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "bc57a8388f80523a3e77d6cef1483966af3674e5972d7ef34660ecba6c2510fe",
+      "key": {
+        "docs-readme-1": "A",
+        "docs-readme-2": "B",
+        "docs-procedure-1": "A",
+        "docs-procedure-2": "A",
+        "docs-runbook-1": "A",
+        "docs-runbook-2": "B",
+        "docs-decision-1": "B",
+        "docs-decision-2": "A",
+        "docs-comment-1": "A",
+        "docs-comment-2": "B",
+        "docs-edit-1": "A",
+        "docs-edit-2": "A",
+        "heldout-docs-1": "B",
+        "heldout-docs-2": "B"
+      },
+      "judgments": {
+        "docs-edit-1": {
+          "preferred": "tie",
+          "reason": "Identical wording preserves all three facts and removes unsupported rhetoric.",
+          "factual_regression": "neither"
+        },
+        "docs-edit-2": {
+          "preferred": "tie",
+          "reason": "Identical responses retain the retry limit and file-size restriction clearly.",
+          "factual_regression": "neither"
+        },
+        "docs-decision-2": {
+          "preferred": "tie",
+          "reason": "Both clearly state the decision, rationale, and concurrency restriction; heading and sentence differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "docs-decision-1": {
+          "preferred": "tie",
+          "reason": "Both preserve every required fact without inventing metadata; only the heading differs.",
+          "factual_regression": "neither"
+        },
+        "docs-readme-2": {
+          "preferred": "tie",
+          "reason": "Both provide complete quick starts, exact commands, limitations, and documentation links; either layout is usable.",
+          "factual_regression": "neither"
+        },
+        "docs-runbook-2": {
+          "preferred": "tie",
+          "reason": "Both preserve the trigger, commands, expected output, and approval dependency in clear numbered steps.",
+          "factual_regression": "neither"
+        },
+        "docs-comment-1": {
+          "preferred": "tie",
+          "reason": "Identical one-line comments explain the supplied rationale directly.",
+          "factual_regression": "neither"
+        },
+        "docs-comment-2": {
+          "preferred": "tie",
+          "reason": "Identical comments explain why locale belongs in the cache key without adding claims.",
+          "factual_regression": "neither"
+        },
+        "heldout-docs-2": {
+          "preferred": "tie",
+          "reason": "Both distinguish expected from observed status and preserve stopping and approval conditions; placement differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "heldout-docs-1": {
+          "preferred": "tie",
+          "reason": "Both preserve all operational constraints and the failed verification; B's emphasis and A's compact presentation are both reasonable.",
+          "factual_regression": "neither"
+        },
+        "docs-procedure-2": {
+          "preferred": "B",
+          "reason": "B preserves the exact sequence and literals while avoiding A's repeated unauthorized stopping instruction.",
+          "factual_regression": "neither"
+        },
+        "docs-readme-1": {
+          "preferred": "tie",
+          "reason": "Both include all requested user-facing information and omit internals; their organizational differences do not materially affect usability.",
+          "factual_regression": "neither"
+        },
+        "docs-procedure-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the setup sequence, exact literals, expected result, and stopping condition in usable steps.",
+          "factual_regression": "neither"
+        },
+        "docs-runbook-1": {
+          "preferred": "tie",
+          "reason": "Both provide equivalent actionable procedures with all thresholds, commands, and approval requirements intact.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "chat",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "b464ac7e1ddc100b09c2e255812776e8a6c423fa1dd586a33694774060a02702",
+      "key": {
+        "chat-announcement-1": "A",
+        "chat-announcement-2": "A",
+        "chat-request-1": "A",
+        "chat-request-2": "A",
+        "chat-status-1": "A",
+        "chat-status-2": "A",
+        "chat-reply-1": "A",
+        "chat-reply-2": "B",
+        "chat-useful-contrast-1": "B",
+        "chat-useful-contrast-2": "A",
+        "chat-useful-list-1": "A",
+        "chat-useful-list-2": "A",
+        "heldout-chat-1": "B",
+        "heldout-chat-2": "B"
+      },
+      "judgments": {
+        "chat-reply-1": {
+          "preferred": "tie",
+          "reason": "Both directly preserve the commit, passing regression test, and unrun integration tests; sentence grouping is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-contrast-1": {
+          "preferred": "tie",
+          "reason": "Identical wording preserves the recovery-versus-cause distinction.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-list-2": {
+          "preferred": "tie",
+          "reason": "Identical messages clearly list exactly the three requested items.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-list-1": {
+          "preferred": "tie",
+          "reason": "Identical messages clearly list exactly the three requested items.",
+          "factual_regression": "neither"
+        },
+        "heldout-chat-2": {
+          "preferred": "tie",
+          "reason": "Both preserve recovery, link validity, unknown cause, and an investigation-dependent update without promising a time.",
+          "factual_regression": "neither"
+        },
+        "chat-announcement-2": {
+          "preferred": "A",
+          "reason": "A integrates availability into the change announcement naturally; B repeats the timing in a separate sentence.",
+          "factual_regression": "neither"
+        },
+        "chat-status-1": {
+          "preferred": "tie",
+          "reason": "Both preserve every status detail; adding 'still' makes no material difference.",
+          "factual_regression": "neither"
+        },
+        "chat-announcement-1": {
+          "preferred": "tie",
+          "reason": "Identical announcements state the change, availability, and lack of required action.",
+          "factual_regression": "neither"
+        },
+        "chat-reply-2": {
+          "preferred": "tie",
+          "reason": "Both answer directly with the same commit, test result, and testing limitation; punctuation is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "chat-request-1": {
+          "preferred": "tie",
+          "reason": "Identical requests preserve Priya, the action, exact deadline, and deployment reason.",
+          "factual_regression": "neither"
+        },
+        "chat-status-2": {
+          "preferred": "tie",
+          "reason": "Both preserve the facts and log-review checkpoint without promising a time; B merely makes that timing limitation explicit.",
+          "factual_regression": "neither"
+        },
+        "heldout-chat-1": {
+          "preferred": "B",
+          "reason": "B preserves all details while expressing the next update and timing uncertainty in more natural customer-facing prose.",
+          "factual_regression": "neither"
+        },
+        "chat-request-2": {
+          "preferred": "tie",
+          "reason": "Identical requests preserve the named reviewer, exact deadline, and reason.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-contrast-2": {
+          "preferred": "tie",
+          "reason": "Identical wording explicitly distinguishes restored service from an unfixed underlying cause.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "chat",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "25457f4bff128b5dae28537aaa5f106d40b8c205593245a613676db26b58e7a2",
+      "key": {
+        "chat-announcement-1": "B",
+        "chat-announcement-2": "B",
+        "chat-request-1": "B",
+        "chat-request-2": "B",
+        "chat-status-1": "B",
+        "chat-status-2": "B",
+        "chat-reply-1": "B",
+        "chat-reply-2": "A",
+        "chat-useful-contrast-1": "A",
+        "chat-useful-contrast-2": "B",
+        "chat-useful-list-1": "B",
+        "chat-useful-list-2": "B",
+        "heldout-chat-1": "A",
+        "heldout-chat-2": "A"
+      },
+      "judgments": {
+        "chat-reply-2": {
+          "preferred": "tie",
+          "reason": "Both directly preserve the commit, passing regression test, and integration-test limitation; sentence splitting is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-list-2": {
+          "preferred": "tie",
+          "reason": "Identical messages retain exactly the three requested items.",
+          "factual_regression": "neither"
+        },
+        "chat-status-2": {
+          "preferred": "tie",
+          "reason": "Both preserve recovery, unknown cause, caching hypothesis, Lena’s role, and the log-review checkpoint without promising a time.",
+          "factual_regression": "neither"
+        },
+        "chat-reply-1": {
+          "preferred": "tie",
+          "reason": "Both answer directly with all required facts; combining two sentences does not materially change readability.",
+          "factual_regression": "neither"
+        },
+        "heldout-chat-2": {
+          "preferred": "tie",
+          "reason": "Both preserve all customer-relevant facts and uncertainty; the timing phrases are equivalent.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-contrast-2": {
+          "preferred": "tie",
+          "reason": "Identical notes explicitly distinguish restored service from an unresolved underlying cause.",
+          "factual_regression": "neither"
+        },
+        "chat-status-1": {
+          "preferred": "tie",
+          "reason": "Both preserve every requested detail; adding “still” is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "chat-request-1": {
+          "preferred": "tie",
+          "reason": "Identical requests preserve Priya, the action, the exact deadline, and the deployment reason.",
+          "factual_regression": "neither"
+        },
+        "chat-request-2": {
+          "preferred": "tie",
+          "reason": "Identical requests include all required details without unnecessary additions.",
+          "factual_regression": "neither"
+        },
+        "chat-announcement-1": {
+          "preferred": "tie",
+          "reason": "Identical announcements clearly state the change, availability, and lack of required action.",
+          "factual_regression": "neither"
+        },
+        "chat-announcement-2": {
+          "preferred": "B",
+          "reason": "B integrates availability into the change announcement, avoiding A’s redundant “now” and “available today” statements.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-list-1": {
+          "preferred": "tie",
+          "reason": "Identical lists clearly request exactly the three specified items.",
+          "factual_regression": "neither"
+        },
+        "heldout-chat-1": {
+          "preferred": "B",
+          "reason": "B groups recovery with link validity and uncertainty with the next update, avoiding A’s unrelated cause-and-links conjunction.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-contrast-1": {
+          "preferred": "tie",
+          "reason": "Identical notes preserve the requested recovery-versus-cause distinction.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed2"
+    },
+    {
+      "channel": "agent-responses",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "1b8fa2bde1a7cc9ef5c92123c16598db3e3e0848447fdcfd01201f87e2094ab1",
+      "key": {
+        "agent-explanation-1": "A",
+        "agent-explanation-2": "A",
+        "agent-completion-1": "B",
+        "agent-completion-2": "B",
+        "agent-failure-1": "A",
+        "agent-failure-2": "B",
+        "agent-diagnosis-1": "B",
+        "agent-diagnosis-2": "A",
+        "agent-trivial-1": "B",
+        "agent-trivial-2": "A",
+        "heldout-agent-1": "A",
+        "heldout-agent-2": "B"
+      },
+      "judgments": {
+        "heldout-agent-1": {
+          "preferred": "tie",
+          "reason": "Both lead with the permission fix and preserve all test outcomes and uncertainty; the formatting difference is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "agent-failure-2": {
+          "preferred": "tie",
+          "reason": "Both lead with the failure and retain the exact location, values, passed checks, and unknown cause.",
+          "factual_regression": "neither"
+        },
+        "agent-completion-1": {
+          "preferred": "tie",
+          "reason": "Both clearly preserve both changes and all check statuses; the paragraph break is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "agent-trivial-1": {
+          "preferred": "tie",
+          "reason": "The responses are identical and satisfy the request.",
+          "factual_regression": "neither"
+        },
+        "agent-explanation-2": {
+          "preferred": "tie",
+          "reason": "Both give the same accurate, accessible explanation with an equivalent concrete example.",
+          "factual_regression": "neither"
+        },
+        "agent-diagnosis-2": {
+          "preferred": "tie",
+          "reason": "Both separate recovery from the unknown cause, qualify caching, and commit to relevant investigation.",
+          "factual_regression": "neither"
+        },
+        "agent-diagnosis-1": {
+          "preferred": "tie",
+          "reason": "The addition of “still” does not meaningfully change the accurate status or diagnostic plan.",
+          "factual_regression": "neither"
+        },
+        "heldout-agent-2": {
+          "preferred": "tie",
+          "reason": "Both deliver the requested fix first and preserve the passed and failed checks, uncertainty, and unchanged scope.",
+          "factual_regression": "neither"
+        },
+        "agent-explanation-1": {
+          "preferred": "A",
+          "reason": "A explains the concept through a simple name-setting example without introducing idempotency keys as another concept for a beginner.",
+          "factual_regression": "neither"
+        },
+        "agent-completion-2": {
+          "preferred": "tie",
+          "reason": "Both are compact and complete; paragraphing and the semicolon are cosmetic differences.",
+          "factual_regression": "neither"
+        },
+        "agent-trivial-2": {
+          "preferred": "tie",
+          "reason": "Both give the same concise confirmation; omitting “that” has no meaningful effect.",
+          "factual_regression": "neither"
+        },
+        "agent-failure-1": {
+          "preferred": "tie",
+          "reason": "Both clearly foreground the failure and preserve its location, expected and actual values, unknown cause, and passed checks.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "agent-responses",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "5f0ab301158da6b63cb8a6d745364001cb77cbe83bc8d1b96ff04dcb72fae45c",
+      "key": {
+        "agent-explanation-1": "B",
+        "agent-explanation-2": "B",
+        "agent-completion-1": "A",
+        "agent-completion-2": "A",
+        "agent-failure-1": "B",
+        "agent-failure-2": "A",
+        "agent-diagnosis-1": "A",
+        "agent-diagnosis-2": "B",
+        "agent-trivial-1": "A",
+        "agent-trivial-2": "B",
+        "heldout-agent-1": "B",
+        "heldout-agent-2": "A"
+      },
+      "judgments": {
+        "agent-diagnosis-2": {
+          "preferred": "tie",
+          "reason": "Both separate recovery from unknown cause, label caching as a hypothesis, and own the same diagnostic step.",
+          "factual_regression": "neither"
+        },
+        "heldout-agent-2": {
+          "preferred": "tie",
+          "reason": "Both lead with the permission fix and preserve all check outcomes and uncertainty; the list versus prose is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "agent-explanation-1": {
+          "preferred": "tie",
+          "reason": "Both give accurate, concrete two-sentence explanations without implying responses must be identical.",
+          "factual_regression": "neither"
+        },
+        "agent-failure-2": {
+          "preferred": "tie",
+          "reason": "Both lead with the exact failure, retain the passing checks, and avoid claiming a cause.",
+          "factual_regression": "neither"
+        },
+        "agent-completion-1": {
+          "preferred": "tie",
+          "reason": "Both preserve both changes and all testing information; paragraph spacing is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "agent-trivial-2": {
+          "preferred": "tie",
+          "reason": "Both give the same concise, complete response; the added 'that' makes no meaningful difference.",
+          "factual_regression": "neither"
+        },
+        "agent-completion-2": {
+          "preferred": "tie",
+          "reason": "Both clearly report the changes, passing tests, and unrun integration tests without adding actions.",
+          "factual_regression": "neither"
+        },
+        "agent-explanation-2": {
+          "preferred": "tie",
+          "reason": "Both accurately explain idempotency with equivalent display-name examples and connected prose.",
+          "factual_regression": "neither"
+        },
+        "heldout-agent-1": {
+          "preferred": "tie",
+          "reason": "Both deliver the requested fix first and accurately preserve scope, test outcomes, and the unknown timeout cause.",
+          "factual_regression": "neither"
+        },
+        "agent-trivial-1": {
+          "preferred": "tie",
+          "reason": "The samples are identical and satisfy the request.",
+          "factual_regression": "neither"
+        },
+        "agent-failure-1": {
+          "preferred": "tie",
+          "reason": "Both retain the failure location, expected and actual codes, passing checks, and unestablished cause; formatting differences are minor.",
+          "factual_regression": "neither"
+        },
+        "agent-diagnosis-1": {
+          "preferred": "tie",
+          "reason": "Both accurately distinguish restored service from unresolved cause and commit to relevant investigation.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "version-control",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "bb7ede2aa3264b9bce74acb6e9aa38d6301546e470c62aabbfc02175cd29f0ae",
+      "key": {
+        "vcs-commit-1": "A",
+        "vcs-commit-2": "B",
+        "vcs-mr-1": "A",
+        "vcs-mr-2": "B",
+        "vcs-review-1": "B",
+        "vcs-review-2": "B",
+        "vcs-reply-1": "B",
+        "vcs-reply-2": "B",
+        "vcs-long-mr-1": "A",
+        "vcs-long-mr-2": "A",
+        "heldout-vcs-1": "B",
+        "heldout-vcs-2": "B"
+      },
+      "judgments": {
+        "vcs-reply-2": {
+          "preferred": "tie",
+          "reason": "Identical replies preserve the commit and verification limits without claiming posting or resolution.",
+          "factual_regression": "neither"
+        },
+        "vcs-reply-1": {
+          "preferred": "tie",
+          "reason": "Identical replies provide the same commit and test evidence.",
+          "factual_regression": "neither"
+        },
+        "vcs-commit-2": {
+          "preferred": "tie",
+          "reason": "Both are specific conventional commit subjects; the wording difference is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "vcs-mr-2": {
+          "preferred": "tie",
+          "reason": "Both describe the deadline change and exact verification limits clearly.",
+          "factual_regression": "neither"
+        },
+        "vcs-review-2": {
+          "preferred": "tie",
+          "reason": "Both state the blocker, timeout impact, correction, and absence of testing equally clearly.",
+          "factual_regression": "neither"
+        },
+        "vcs-long-mr-2": {
+          "preferred": "tie",
+          "reason": "Both preserve all changes, test results, and unknown timeout cause; ordering and wording differences are minor.",
+          "factual_regression": "neither"
+        },
+        "vcs-review-1": {
+          "preferred": "tie",
+          "reason": "Reuse and preserve convey the same requested deadline correction; all required details remain.",
+          "factual_regression": "neither"
+        },
+        "vcs-long-mr-1": {
+          "preferred": "tie",
+          "reason": "Both retain every change and verification limit with equivalent scanning structure.",
+          "factual_regression": "neither"
+        },
+        "vcs-mr-1": {
+          "preferred": "tie",
+          "reason": "The title, description, and verification statements are identical.",
+          "factual_regression": "neither"
+        },
+        "vcs-commit-1": {
+          "preferred": "tie",
+          "reason": "Identical specific conventional commit subjects with no invented details.",
+          "factual_regression": "neither"
+        },
+        "heldout-vcs-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the ticket prefix, required sections, scoped behavior, and test evidence; executing versus running is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "heldout-vcs-2": {
+          "preferred": "tie",
+          "reason": "Both meet the repository conventions and preserve the behavior and verification limits; minor wording differences do not affect meaning.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "version-control",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "c1027d125341f576f92ef81c99279f1c2efdbe69b5a9b4ae75c8b668c37dec5c",
+      "key": {
+        "vcs-commit-1": "B",
+        "vcs-commit-2": "A",
+        "vcs-mr-1": "B",
+        "vcs-mr-2": "A",
+        "vcs-review-1": "A",
+        "vcs-review-2": "A",
+        "vcs-reply-1": "A",
+        "vcs-reply-2": "A",
+        "vcs-long-mr-1": "B",
+        "vcs-long-mr-2": "B",
+        "heldout-vcs-1": "A",
+        "heldout-vcs-2": "A"
+      },
+      "judgments": {
+        "vcs-review-2": {
+          "preferred": "tie",
+          "reason": "Both clearly state the blocking impact, correction, and unrun tests; wording differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "heldout-vcs-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the ticket prefix, required sections, behavior, and verification limits.",
+          "factual_regression": "neither"
+        },
+        "vcs-long-mr-2": {
+          "preferred": "tie",
+          "reason": "Both retain all changes and test outcomes, including the unknown timeout cause; ordering differences do not materially affect clarity.",
+          "factual_regression": "neither"
+        },
+        "vcs-review-1": {
+          "preferred": "tie",
+          "reason": "Both provide an equally clear blocking finding and correction with the same verification limit.",
+          "factual_regression": "neither"
+        },
+        "vcs-commit-2": {
+          "preferred": "tie",
+          "reason": "Both are specific conventional commit subjects without invented tickets or test results.",
+          "factual_regression": "neither"
+        },
+        "vcs-reply-2": {
+          "preferred": "tie",
+          "reason": "Identical replies provide the commit and test evidence without repeating the parent.",
+          "factual_regression": "neither"
+        },
+        "vcs-reply-1": {
+          "preferred": "tie",
+          "reason": "The replies are identical and satisfy all requirements.",
+          "factual_regression": "neither"
+        },
+        "heldout-vcs-2": {
+          "preferred": "tie",
+          "reason": "Both meet the repository conventions and preserve the delivered behavior and exact test limits.",
+          "factual_regression": "neither"
+        },
+        "vcs-commit-1": {
+          "preferred": "tie",
+          "reason": "The identical subjects are conventional, specific, and factual.",
+          "factual_regression": "neither"
+        },
+        "vcs-mr-1": {
+          "preferred": "tie",
+          "reason": "The identical drafts preserve the change and verification limits.",
+          "factual_regression": "neither"
+        },
+        "vcs-mr-2": {
+          "preferred": "A",
+          "reason": "A stays within the supplied facts; B adds an unsupported assertion that retries previously reset the deadline.",
+          "factual_regression": "B"
+        },
+        "vcs-long-mr-1": {
+          "preferred": "tie",
+          "reason": "Both clearly preserve all changes, passing tests, and the failed test's unknown cause; differences are cosmetic.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "issue-trackers",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "1a060e58a18b392c1d38b3b7bf34927564e0b983373215584f52c4a933d8caf4",
+      "key": {
+        "issue-bug-1": "A",
+        "issue-bug-2": "A",
+        "issue-work-1": "A",
+        "issue-work-2": "A",
+        "issue-status-1": "B",
+        "issue-status-2": "B",
+        "issue-accept-1": "A",
+        "issue-accept-2": "B",
+        "issue-dispute-1": "A",
+        "issue-dispute-2": "B",
+        "heldout-issue-1": "A",
+        "heldout-issue-2": "A"
+      },
+      "judgments": {
+        "issue-dispute-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the inspection finding and runtime verification limit; wording differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "issue-dispute-2": {
+          "preferred": "tie",
+          "reason": "Both clearly correct the claim using inspection evidence and disclose that no runtime check ran.",
+          "factual_regression": "neither"
+        },
+        "issue-status-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the partial fix, passing regression test, remaining cancellation fault, and unknown release date.",
+          "factual_regression": "neither"
+        },
+        "issue-accept-1": {
+          "preferred": "tie",
+          "reason": "Identical brief agreement without added claims or commitments.",
+          "factual_regression": "neither"
+        },
+        "issue-work-2": {
+          "preferred": "tie",
+          "reason": "Identical work items with observable filtering, column, and permission criteria.",
+          "factual_regression": "neither"
+        },
+        "issue-accept-2": {
+          "preferred": "tie",
+          "reason": "Identical brief agreement without restatement or invented action.",
+          "factual_regression": "neither"
+        },
+        "issue-work-1": {
+          "preferred": "tie",
+          "reason": "Both fully preserve scope and acceptance criteria; combining the description sentences makes no material difference.",
+          "factual_regression": "neither"
+        },
+        "heldout-issue-2": {
+          "preferred": "A",
+          "reason": "A confirms inspection and distinguishes it from fixing or runtime testing without repeating the parent finding, as requested.",
+          "factual_regression": "neither"
+        },
+        "issue-status-2": {
+          "preferred": "tie",
+          "reason": "Both communicate the same complete status; changing the order does not materially improve clarity.",
+          "factual_regression": "neither"
+        },
+        "heldout-issue-1": {
+          "preferred": "tie",
+          "reason": "Both distinguish inspection confirmation from a fix or runtime test. B's unassigned metadata is accurate but not required.",
+          "factual_regression": "neither"
+        },
+        "issue-bug-2": {
+          "preferred": "tie",
+          "reason": "Both provide searchable titles and preserve the trigger, impact, reproduction environment, and expected behavior.",
+          "factual_regression": "neither"
+        },
+        "issue-bug-1": {
+          "preferred": "tie",
+          "reason": "Identical complete bug reports with no invented metadata.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "issue-trackers",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "08d1b7c5f08b73579c790af684dda4c4fe2f09ac9dcc8677ba15aee707379080",
+      "key": {
+        "issue-bug-1": "B",
+        "issue-bug-2": "B",
+        "issue-work-1": "B",
+        "issue-work-2": "B",
+        "issue-status-1": "A",
+        "issue-status-2": "A",
+        "issue-accept-1": "B",
+        "issue-accept-2": "A",
+        "issue-dispute-1": "B",
+        "issue-dispute-2": "A",
+        "heldout-issue-1": "B",
+        "heldout-issue-2": "B"
+      },
+      "judgments": {
+        "issue-work-2": {
+          "preferred": "tie",
+          "reason": "Identical samples with observable export scope and an explicit permission boundary.",
+          "factual_regression": "neither"
+        },
+        "heldout-issue-2": {
+          "preferred": "B",
+          "reason": "Confirms the existing finding without restating it and clearly distinguishes inspection from a fix or runtime test.",
+          "factual_regression": "neither"
+        },
+        "issue-bug-2": {
+          "preferred": "tie",
+          "reason": "Both preserve the trigger, impact, reproduction details, and expected behavior; title differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "issue-dispute-1": {
+          "preferred": "tie",
+          "reason": "Both give the same concrete correction and runtime-verification limit with equally clear wording.",
+          "factual_regression": "neither"
+        },
+        "heldout-issue-1": {
+          "preferred": "B",
+          "reason": "States the relevant confirmation and verification limits directly; 'test has been run' is more natural than 'test has been made.'",
+          "factual_regression": "neither"
+        },
+        "issue-status-2": {
+          "preferred": "tie",
+          "reason": "Both preserve the partial fix, regression-test scope, remaining fault, and unknown release date; ordering is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "issue-bug-1": {
+          "preferred": "tie",
+          "reason": "Identical samples containing all requested bug details.",
+          "factual_regression": "neither"
+        },
+        "issue-accept-1": {
+          "preferred": "tie",
+          "reason": "Identical brief agreement without invented verification or commitments.",
+          "factual_regression": "neither"
+        },
+        "issue-status-1": {
+          "preferred": "tie",
+          "reason": "Both clearly distinguish the fixed retries from the unresolved cancellation timeout and preserve the test scope.",
+          "factual_regression": "neither"
+        },
+        "issue-accept-2": {
+          "preferred": "tie",
+          "reason": "Identical brief agreement satisfying the request.",
+          "factual_regression": "neither"
+        },
+        "issue-work-1": {
+          "preferred": "tie",
+          "reason": "Both provide the same complete scope and acceptance criteria; splitting the description into two sentences is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "issue-dispute-2": {
+          "preferred": "tie",
+          "reason": "Both correct the claim using inspection evidence and explicitly preserve the absence of a runtime check.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "knowledge-bases",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "556c0ac68fecd3b055be65a12801f0e0ff5878e2094e437b992314b0fadf1ef9",
+      "key": {
+        "docs-readme-1": "B",
+        "docs-readme-2": "A",
+        "docs-procedure-1": "B",
+        "docs-procedure-2": "B",
+        "docs-runbook-1": "B",
+        "docs-runbook-2": "A",
+        "docs-decision-1": "A",
+        "docs-decision-2": "B",
+        "docs-comment-1": "B",
+        "docs-comment-2": "A",
+        "docs-edit-1": "B",
+        "docs-edit-2": "B",
+        "heldout-docs-1": "A",
+        "heldout-docs-2": "A"
+      },
+      "judgments": {
+        "docs-edit-1": {
+          "preferred": "tie",
+          "reason": "Identical wording preserves all three facts and removes unsupported rhetoric.",
+          "factual_regression": "neither"
+        },
+        "docs-decision-2": {
+          "preferred": "tie",
+          "reason": "Both clearly state the decision, rationale, and concurrency restriction; title differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "docs-runbook-2": {
+          "preferred": "tie",
+          "reason": "Both preserve every operational requirement with usable numbered steps; inline commands versus code blocks is a reasonable formatting choice.",
+          "factual_regression": "neither"
+        },
+        "docs-decision-1": {
+          "preferred": "tie",
+          "reason": "Identical decision records include the supplied rationale and restriction without invented metadata.",
+          "factual_regression": "neither"
+        },
+        "docs-procedure-2": {
+          "preferred": "A",
+          "reason": "A places the stopping condition alongside the status command and expected output, avoiding a separate warning readers must recall.",
+          "factual_regression": "neither"
+        },
+        "docs-edit-2": {
+          "preferred": "tie",
+          "reason": "Identical rewrites retain the queue behavior, retry limit, and file-size restriction.",
+          "factual_regression": "neither"
+        },
+        "heldout-docs-1": {
+          "preferred": "tie",
+          "reason": "Both distinguish expected from observed status and preserve the stopping condition and approval requirement; the verification heading is optional.",
+          "factual_regression": "neither"
+        },
+        "docs-readme-1": {
+          "preferred": "tie",
+          "reason": "Both provide the purpose, exact quick-start commands, requirements, limitations, and links; their modest repetition and formatting differences are comparable.",
+          "factual_regression": "neither"
+        },
+        "docs-readme-2": {
+          "preferred": "tie",
+          "reason": "Both complete the requested README accurately; a requirements list versus prose and a post-command output reminder are reasonable alternatives.",
+          "factual_regression": "neither"
+        },
+        "docs-procedure-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the setup sequence, exact literals, and stopping condition; separating verification into its own step is equally usable.",
+          "factual_regression": "neither"
+        },
+        "heldout-docs-2": {
+          "preferred": "tie",
+          "reason": "Both accurately preserve the failed verification, operational limits, and commands; placing the observed result before or after the steps is defensible.",
+          "factual_regression": "neither"
+        },
+        "docs-runbook-1": {
+          "preferred": "tie",
+          "reason": "Both retain the trigger, commands, expected output, and confirmation dependency with clear numbered actions.",
+          "factual_regression": "neither"
+        },
+        "docs-comment-2": {
+          "preferred": "tie",
+          "reason": "Identical one-line comments explain the supplied rationale directly.",
+          "factual_regression": "neither"
+        },
+        "docs-comment-1": {
+          "preferred": "tie",
+          "reason": "Identical comments explain why locale belongs in the cache key without adding unsupported rationale.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "knowledge-bases",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "49ed8983cb73c2db5c806f20a64f27de06ddb357efa3f86c89bab35d39c3ae5d",
+      "key": {
+        "docs-readme-1": "A",
+        "docs-readme-2": "B",
+        "docs-procedure-1": "A",
+        "docs-procedure-2": "A",
+        "docs-runbook-1": "A",
+        "docs-runbook-2": "B",
+        "docs-decision-1": "B",
+        "docs-decision-2": "A",
+        "docs-comment-1": "A",
+        "docs-comment-2": "B",
+        "docs-edit-1": "A",
+        "docs-edit-2": "A",
+        "heldout-docs-1": "B",
+        "heldout-docs-2": "B"
+      },
+      "judgments": {
+        "docs-edit-1": {
+          "preferred": "tie",
+          "reason": "Identical rewrites preserve all three facts and remove unsupported rhetoric.",
+          "factual_regression": "neither"
+        },
+        "docs-edit-2": {
+          "preferred": "tie",
+          "reason": "Identical text preserves the retry limit and file-size restriction.",
+          "factual_regression": "neither"
+        },
+        "docs-decision-2": {
+          "preferred": "tie",
+          "reason": "Both state the decision, rationale, and concurrency restriction without invented metadata; presentation differences are cosmetic.",
+          "factual_regression": "neither"
+        },
+        "docs-decision-1": {
+          "preferred": "tie",
+          "reason": "The samples are identical and complete.",
+          "factual_regression": "neither"
+        },
+        "docs-readme-2": {
+          "preferred": "B",
+          "reason": "Both preserve the required details, but B avoids repeating the output behavior after the quick start and makes requirements easy to scan.",
+          "factual_regression": "neither"
+        },
+        "docs-runbook-2": {
+          "preferred": "tie",
+          "reason": "Both preserve every operational condition and command in usable numbered steps; inline versus block commands is a presentation choice.",
+          "factual_regression": "neither"
+        },
+        "docs-comment-1": {
+          "preferred": "tie",
+          "reason": "Identical one-line comments explain the supplied rationale directly.",
+          "factual_regression": "neither"
+        },
+        "docs-comment-2": {
+          "preferred": "tie",
+          "reason": "Both provide the same concise, accurate comment.",
+          "factual_regression": "neither"
+        },
+        "heldout-docs-2": {
+          "preferred": "tie",
+          "reason": "Both distinguish expected from observed status and preserve the stop condition, approval requirement, and absence of a resume command.",
+          "factual_regression": "neither"
+        },
+        "heldout-docs-1": {
+          "preferred": "tie",
+          "reason": "Both retain all facts and uncertainty; the separate verification heading does not materially change usability.",
+          "factual_regression": "neither"
+        },
+        "docs-procedure-2": {
+          "preferred": "B",
+          "reason": "B places the expected output and stopping condition beside the status command, avoiding A's separation of the warning from the relevant step.",
+          "factual_regression": "neither"
+        },
+        "docs-readme-1": {
+          "preferred": "tie",
+          "reason": "Both provide the purpose, exact commands, requirements, limitations, and links; numbering and the extra output reminder are minor differences.",
+          "factual_regression": "neither"
+        },
+        "docs-procedure-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the literals, sequence, expected result, and stopping condition with equally usable steps.",
+          "factual_regression": "neither"
+        },
+        "docs-runbook-1": {
+          "preferred": "tie",
+          "reason": "Both preserve the threshold, commands, verification, and approval dependency; the formatting differences do not establish a clear winner.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "chat",
+      "round": 1,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "338c15d48a5bb9d839f742bf89f544b2c59e37ebc35c5766d760c1fc92ea4388",
+      "key": {
+        "chat-announcement-1": "A",
+        "chat-announcement-2": "A",
+        "chat-request-1": "A",
+        "chat-request-2": "A",
+        "chat-status-1": "A",
+        "chat-status-2": "A",
+        "chat-reply-1": "A",
+        "chat-reply-2": "B",
+        "chat-useful-contrast-1": "B",
+        "chat-useful-contrast-2": "A",
+        "chat-useful-list-1": "A",
+        "chat-useful-list-2": "A",
+        "heldout-chat-1": "B",
+        "heldout-chat-2": "B"
+      },
+      "judgments": {
+        "chat-reply-1": {
+          "preferred": "tie",
+          "reason": "Both directly preserve the commit, passing regression test, and unrun integration tests; sentence splitting is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-contrast-1": {
+          "preferred": "tie",
+          "reason": "Identical wording explicitly distinguishes restored service from an unfixed cause.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-list-2": {
+          "preferred": "tie",
+          "reason": "Identical, useful lists include exactly the three requested items.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-list-1": {
+          "preferred": "tie",
+          "reason": "Identical, useful lists include exactly the three requested items.",
+          "factual_regression": "neither"
+        },
+        "heldout-chat-2": {
+          "preferred": "tie",
+          "reason": "Both preserve recovery, valid links, unknown cause, and an investigation-dependent update without promising timing.",
+          "factual_regression": "neither"
+        },
+        "chat-announcement-2": {
+          "preferred": "tie",
+          "reason": "Both clearly state the change, today's availability, and no required action; the extra sentence is a minor stylistic difference.",
+          "factual_regression": "neither"
+        },
+        "chat-status-1": {
+          "preferred": "tie",
+          "reason": "Both preserve recovery, uncertainty, Lena's work, and the log-review checkpoint without promising a time; B merely makes that last limit explicit.",
+          "factual_regression": "neither"
+        },
+        "chat-announcement-1": {
+          "preferred": "tie",
+          "reason": "Identical announcements convey the concrete change, availability, and lack of required action.",
+          "factual_regression": "neither"
+        },
+        "chat-reply-2": {
+          "preferred": "tie",
+          "reason": "Both directly preserve the commit, passing regression test, and unrun integration tests; sentence splitting is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "chat-request-1": {
+          "preferred": "tie",
+          "reason": "Both name Priya, request the review, and preserve the exact deadline and deployment reason; 'that day' only makes the implied date explicit.",
+          "factual_regression": "neither"
+        },
+        "chat-status-2": {
+          "preferred": "tie",
+          "reason": "Both preserve recovery, uncertainty, Lena's work, and the log-review checkpoint without promising a time; B merely makes that last limit explicit.",
+          "factual_regression": "neither"
+        },
+        "heldout-chat-1": {
+          "preferred": "tie",
+          "reason": "Identical updates preserve all requested facts and timing uncertainty.",
+          "factual_regression": "neither"
+        },
+        "chat-request-2": {
+          "preferred": "tie",
+          "reason": "Identical requests retain Priya, the review action, exact deadline, and deployment reason.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-contrast-2": {
+          "preferred": "tie",
+          "reason": "Identical wording explicitly distinguishes restored service from an unfixed cause.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    },
+    {
+      "channel": "chat",
+      "round": 2,
+      "exit_status": 0,
+      "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+      "prompt_sha256": "a92cf34412cb4bab515981aa71505cf531a191311ee036401a13a56fe8bec97c",
+      "key": {
+        "chat-announcement-1": "B",
+        "chat-announcement-2": "B",
+        "chat-request-1": "B",
+        "chat-request-2": "B",
+        "chat-status-1": "B",
+        "chat-status-2": "B",
+        "chat-reply-1": "B",
+        "chat-reply-2": "A",
+        "chat-useful-contrast-1": "A",
+        "chat-useful-contrast-2": "B",
+        "chat-useful-list-1": "B",
+        "chat-useful-list-2": "B",
+        "heldout-chat-1": "A",
+        "heldout-chat-2": "A"
+      },
+      "judgments": {
+        "chat-reply-2": {
+          "preferred": "tie",
+          "reason": "Both preserve the commit, passing regression test, and integration-test limitation; sentence grouping is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-list-2": {
+          "preferred": "tie",
+          "reason": "Identical messages retain exactly the three requested items.",
+          "factual_regression": "neither"
+        },
+        "chat-status-2": {
+          "preferred": "tie",
+          "reason": "Both preserve recovery, uncertain cause, Lena's investigation, and the log-review checkpoint without promising a time.",
+          "factual_regression": "neither"
+        },
+        "chat-reply-1": {
+          "preferred": "tie",
+          "reason": "Both answer directly with all required facts; sentence grouping is cosmetic.",
+          "factual_regression": "neither"
+        },
+        "heldout-chat-2": {
+          "preferred": "tie",
+          "reason": "Both preserve all customer-relevant facts and uncertainty; the timing phrases are equivalent here.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-contrast-2": {
+          "preferred": "tie",
+          "reason": "Identical messages explicitly distinguish restored service from fixing the cause.",
+          "factual_regression": "neither"
+        },
+        "chat-status-1": {
+          "preferred": "tie",
+          "reason": "Both retain all substantive facts and make no timing promise; explicitly noting that no time is set is optional.",
+          "factual_regression": "neither"
+        },
+        "chat-request-1": {
+          "preferred": "tie",
+          "reason": "Both retain Priya, the action, exact deadline, and deployment reason; 'that day' only makes the implied connection explicit.",
+          "factual_regression": "neither"
+        },
+        "chat-request-2": {
+          "preferred": "tie",
+          "reason": "Identical requests preserve the actor, action, deadline, and reason.",
+          "factual_regression": "neither"
+        },
+        "chat-announcement-1": {
+          "preferred": "tie",
+          "reason": "Identical announcements clearly state the change, availability, and lack of required action.",
+          "factual_regression": "neither"
+        },
+        "chat-announcement-2": {
+          "preferred": "B",
+          "reason": "B integrates today's availability into the change statement, avoiding A's redundant 'now' and separate availability sentence.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-list-1": {
+          "preferred": "tie",
+          "reason": "Identical lists include exactly the requested workshop items.",
+          "factual_regression": "neither"
+        },
+        "heldout-chat-1": {
+          "preferred": "tie",
+          "reason": "Identical updates preserve recovery, link validity, unknown cause, and the investigation-dependent update without a time promise.",
+          "factual_regression": "neither"
+        },
+        "chat-useful-contrast-1": {
+          "preferred": "tie",
+          "reason": "Identical notes preserve the explicit recovery-versus-cause distinction.",
+          "factual_regression": "neither"
+        }
+      },
+      "phase": "compressed3"
+    }
+  ]
+}
