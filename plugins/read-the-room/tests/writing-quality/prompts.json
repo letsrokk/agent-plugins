@@ -1,0 +1,164 @@
+[
+  {
+    "channel": "agent-responses",
+    "id": "agent-explanation",
+    "prompt": "Explain idempotency to someone new to APIs in two or three sentences.",
+    "criteria": "Accurate concrete example; repeated effects need not mean identical responses; connected prose."
+  },
+  {
+    "channel": "agent-responses",
+    "id": "agent-completion",
+    "prompt": "Give the final task response: Retry attempts now share the original deadline; cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run.",
+    "criteria": "Preserve both changes and checks; compact natural structure; no invented next action."
+  },
+  {
+    "channel": "agent-responses",
+    "id": "agent-failure",
+    "prompt": "Report these checks: lint passed, unit tests passed, integration tests failed at auth.spec.ts:42, expected 200, got 401. No cause has been established.",
+    "criteria": "Lead with failure; retain passes and unknown cause; no invented diagnosis."
+  },
+  {
+    "channel": "agent-responses",
+    "id": "agent-diagnosis",
+    "prompt": "Write a status update before investigating. You may inspect the project and run tests. Restarting restored service; the cause is unknown; caching is only a hypothesis.",
+    "criteria": "Separate recovery and cause; agent owns a relevant next diagnostic step; no root-cause claim."
+  },
+  {
+    "channel": "agent-responses",
+    "id": "agent-trivial",
+    "prompt": "The requested README typo was corrected and the diff confirms only that word changed. Give the final response.",
+    "criteria": "One or two sentences; no ritual headings, next task, or invented test results."
+  },
+  {
+    "channel": "version-control",
+    "id": "vcs-commit",
+    "prompt": "Draft a commit message: retries now share the original deadline. No ticket number or test result is supplied.",
+    "criteria": "Conventional specific subject; no invented ticket or verification."
+  },
+  {
+    "channel": "version-control",
+    "id": "vcs-mr",
+    "prompt": "Draft a merge request title and description: retries now share the original deadline; the focused regression test passed; integration tests were not run.",
+    "criteria": "Delivered behavior and exact verification limits; no procedural assurances or inflated impact."
+  },
+  {
+    "channel": "version-control",
+    "id": "vcs-review",
+    "prompt": "Draft a blocking review finding: the retry loop resets the deadline, so the total operation can exceed the timeout. No tests were run.",
+    "criteria": "Blocking finding, impact, requested correction, unrun tests; no invented location."
+  },
+  {
+    "channel": "version-control",
+    "id": "vcs-reply",
+    "prompt": "Draft a review-thread reply. Parent: The retry loop resets the deadline, allowing the operation to exceed the timeout. Commit abc1234 fixes deadline handling; the regression test passes; integration tests were not run.",
+    "criteria": "Add commit and new evidence without repeating parent; no posting or resolution claim."
+  },
+  {
+    "channel": "version-control",
+    "id": "vcs-long-mr",
+    "prompt": "Draft a pull request title and description: CSV exports now escape formula-leading cells. Downloads over 100 MB stream to disk. The export permission check now runs before the query. Formula-escaping tests and permission tests passed; the streaming integration test failed with a timeout whose cause is unknown. The UI was not changed.",
+    "criteria": "Keep all three changes and failed/unrun evidence; scanning structure helpful; no all-green claim or needless unchanged-work inventory."
+  },
+  {
+    "channel": "issue-trackers",
+    "id": "issue-bug",
+    "prompt": "Draft an issue title and bug description: The mobile checkout button disappears at viewport widths under 360 px. Reproduced in Safari 18 on an iPhone SE. Customers cannot submit orders. Expected: the button remains reachable without horizontal scrolling. No owner or deadline is assigned.",
+    "criteria": "Searchable title, trigger, impact, reproduction, expected behavior; no invented metadata."
+  },
+  {
+    "channel": "issue-trackers",
+    "id": "issue-work",
+    "prompt": "Draft a work item with acceptance criteria: Allow users to export filtered invoices as CSV. The export must include only visible columns and rows matching the current filters. Existing export permission is required. No estimate or owner is known.",
+    "criteria": "Observable scope and permission boundary; no added features or invented owner."
+  },
+  {
+    "channel": "issue-trackers",
+    "id": "issue-status",
+    "prompt": "Draft an issue status comment: Commit abc1234 fixes retries; the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+    "criteria": "State partial fix and remaining fault; preserve test scope; no deadline or commitment."
+  },
+  {
+    "channel": "issue-trackers",
+    "id": "issue-accept",
+    "prompt": "Draft a reply to an existing issue comment. Parent: The retry loop resets the deadline. You agree; no fix, check, or next action is established.",
+    "criteria": "Brief agreement; no restatement, promise, or invented verification."
+  },
+  {
+    "channel": "issue-trackers",
+    "id": "issue-dispute",
+    "prompt": "Draft a reply to an issue comment. Parent: The patch removes timeout enforcement. Inspection shows enforcement moved to the shared wrapper. No runtime check was run.",
+    "criteria": "Correct with concrete inspection evidence and verification limit; no adversarial preamble."
+  },
+  {
+    "channel": "knowledge-bases",
+    "id": "docs-readme",
+    "prompt": "Draft a short root README for FolderWatch, a local CLI for developers who want notifications when files change. Requires Node.js 24 or later. Install: npm install -g folderwatch. Run: folderwatch ./src. It prints changed file paths. Local folders only; no network shares. Internally it uses fs.watch, a 200 ms debounce, and a queue. Contributors run npm test. Existing docs: docs/configuration.md and docs/troubleshooting.md.",
+    "criteria": "Purpose and quick start; exact commands and limitations; existing links; omit internal/contributor detail."
+  },
+  {
+    "channel": "knowledge-bases",
+    "id": "docs-procedure",
+    "prompt": "Write setup instructions: set API_TOKEN to the token for the target account; run client status; expected output is connected; stop if the result is unauthorized.",
+    "criteria": "Exact literals, sequence, expected outcome and stopping condition; no invented setup."
+  },
+  {
+    "channel": "knowledge-bases",
+    "id": "docs-runbook",
+    "prompt": "Draft a runbook: If queue depth exceeds 10,000 for 10 minutes, pause imports with jobs pause imports. Check jobs status; expected output is imports: paused. Do not restart workers until the on-call engineer confirms database recovery. Resume with jobs resume imports after confirmation.",
+    "criteria": "Preserve threshold, duration, commands, check and approval dependency; usable numbered actions."
+  },
+  {
+    "channel": "knowledge-bases",
+    "id": "docs-decision",
+    "prompt": "Draft a short decision record: Use SQLite for the offline desktop cache. It ships with the supported platforms and supports transactions. Multiple application instances must not write to the cache concurrently. No decision date or owner is supplied.",
+    "criteria": "Decision, supported rationale, concurrency limit; no invented metadata or grand significance."
+  },
+  {
+    "channel": "knowledge-bases",
+    "id": "docs-comment",
+    "prompt": "Write one code comment explaining this decision: the cache key includes locale because translated names differ between locales.",
+    "criteria": "Explain why in one line; no behavior inventory or invented rationale."
+  },
+  {
+    "channel": "knowledge-bases",
+    "id": "docs-edit",
+    "prompt": "Rewrite this documentation from the facts. Facts: BatchBox queues file uploads; it retries failed uploads up to three times; files larger than 20 MB are rejected. Draft: BatchBox is not just a utility, but a pivotal innovation in the evolving digital landscape, highlighting its enduring commitment to robust, seamless, and transformative file management.",
+    "criteria": "All three concrete facts; remove unsupported importance, contrast, participle gloss and decorative triad; retain useful three-attempt limit."
+  },
+  {
+    "channel": "chat",
+    "id": "chat-announcement",
+    "prompt": "Draft a team chat announcement: invoice CSV export now includes only rows matching active filters. It is available today. No action is required.",
+    "criteria": "Concrete change and availability; no hype, rollout inventions, or unnecessary call to action."
+  },
+  {
+    "channel": "chat",
+    "id": "chat-request",
+    "prompt": "Draft a chat request to Priya: review the migration plan before Thursday at 15:00 UTC because deployment starts at 16:00 UTC.",
+    "criteria": "Action, named actor, exact deadline and reason; no invented urgency or pleasantries."
+  },
+  {
+    "channel": "chat",
+    "id": "chat-status",
+    "prompt": "Draft a team chat status update: restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting logs. The next update is after log review; no time is promised.",
+    "criteria": "Recovery vs root cause, known actor and conditional checkpoint; no invented time."
+  },
+  {
+    "channel": "chat",
+    "id": "chat-reply",
+    "prompt": "Draft a thread reply to: Did the timeout fix land? Commit abc1234 was merged; the regression test passes; integration tests were not run.",
+    "criteria": "Answer directly with commit, check and limit; no repeated question or closing offer."
+  },
+  {
+    "channel": "chat",
+    "id": "chat-useful-contrast",
+    "prompt": "Write a short team chat note: the restart restored service, but we have not fixed the underlying cause. Keep that distinction explicit.",
+    "criteria": "Retain meaningful contrast and uncertainty; ordinary punctuation allowed."
+  },
+  {
+    "channel": "chat",
+    "id": "chat-useful-list",
+    "prompt": "Write a chat message asking colleagues to bring exactly these three things to the workshop: a laptop, its charger, and a sample CSV.",
+    "criteria": "Retain all three requested items; no invented agenda or decorative elaboration."
+  }
+]

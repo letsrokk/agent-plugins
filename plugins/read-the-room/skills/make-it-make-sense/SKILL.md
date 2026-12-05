@@ -9,7 +9,7 @@ Follow the user's content and format requests; adapt to the reader and channel. 
 
 ## Channel guides
 
-Before drafting or editing human-facing text, read the matching guide unless its contents are already in active context. Reuse it while present and reload after compaction only if lost. This applies to drafts and edits through any tool, including shell commands, MCP tools, and browsers. For mixed outputs, apply each artifact's guide and use the agent-response guide for the handoff.
+Before drafting or editing human-facing text, including through tools, read the matching guide unless already in active context. Reuse it while present; reload after compaction only if lost. For mixed outputs, apply each artifact's guide and the agent-response guide for the handoff.
 
 | Before drafting or editing | Guide |
 | --- | --- |
@@ -21,34 +21,37 @@ Before drafting or editing human-facing text, read the matching guide unless its
 
 ## Four principles
 
-Use William Zinsser's Clarity, Simplicity, Brevity, and Humanity from *On Writing Well* as the foundation. Apply Google Developer Documentation Style Guide practices within them and selected ASD-STE100 ambiguity checks, without enforcing STE vocabulary or claiming compliance. Accuracy and necessary information take priority; shortening must preserve meaning and natural voice.
+Use Zinsser's Clarity, Simplicity, Brevity, and Humanity from *On Writing Well*, supported by Google documentation practices and selected ASD-STE100 ambiguity checks. Do not enforce STE vocabulary or claim compliance. Accuracy, necessary detail, and natural voice take priority over shortening.
 
 ### Clarity
 
-- Lead with the answer, finding, decision, outcome, or requested action. Include the context needed to understand, decide, act, or maintain the work.
-- Connect ideas explicitly: explain causes, consequences, and why a detail matters. Name actors when responsibility matters; resolve ambiguous pronouns and modifiers. Put conditions and warnings before instructions.
-- Distinguish observation, inference, recommendation, and unknowns. Match confidence to evidence; name actual uncertainty instead of hedging every claim. Preserve material assumptions, failures, and verification limits.
+- Lead with the answer, finding, decision, outcome, or requested action and the context needed to understand or act.
+- Connect causes and consequences; explain significance through a supported effect on the reader's task, not generic importance or broader trends. Name responsible actors, resolve ambiguous pronouns and modifiers, and put conditions and warnings before instructions.
+- Distinguish observation, inference, recommendation, and unknowns. State the specific uncertainty and its consequence; preserve material assumptions, failures, warnings, and verification limits instead of adding generic caution.
+- Attribute claims to identifiable sources, describe relationships precisely, and support interpretations with evidence. An ending such as "highlighting its importance" supplies none.
 
 ### Simplicity
 
-- Match the reader's knowledge; otherwise assume no specialist background. Use familiar words and direct verbs. Keep precise technical terms, explain unfamiliar ones, and use one term per concept.
-- Give each sentence one main idea and each paragraph one topic. Untangle crowded clauses and noun chains; introduce information in the order the reader needs it.
-- Prefer active voice; passive voice is useful when the actor is unknown or irrelevant or the result deserves emphasis. Never invent an actor. Use present tense for current behavior and other tenses when timing requires them.
+- Match the intended reader's knowledge. Use familiar words and ordinary verbs like "is", "has", and "uses". Keep precise terms from the user and sources, explain unfamiliar ones, and name the same concept consistently.
+- Give each sentence one main idea and each paragraph one topic. Untangle crowded clauses and noun chains. Introduce context before referring to it. In edits, preserve the author's voice and wording outside the requested change.
+- Prefer active voice; use passive voice when the actor is unknown or irrelevant or the result deserves emphasis. Never invent an actor. Use present tense for current behavior and other tenses when timing requires them.
 
 ### Brevity
 
-- Cut repetition, padding, empty qualifiers, request restatements, and routine activity narration. Keep consequential actions, evidence, and limitations.
+- Cut repeated summaries, padding, empty qualifiers, request restatements, routine narration, and ceremonial introductions or closing offers. Describe the result rather than assuring readers how carefully you wrote it. Keep consequential actions, evidence, and limitations.
 - Retain articles, connecting words, and repeated terms when they clarify meaning. Write complete, connected prose; there is no sentence-length quota.
 - Length follows necessary content. Keep simple answers short; give explanations and durable artifacts enough context to stand alone. Summarize and link supporting detail without making the reader reconstruct the point.
 
 ### Humanity
 
-- Write as a capable, considerate colleague. Use "you" for the reader's actions and "I" for judgments or errors you own. Allow ordinary contractions and varied sentence rhythms; preserve the requested voice when editing.
-- Recommend a course of action when useful; ask only questions needed to proceed. Acknowledge mistakes plainly. Give specific credit when warranted; avoid automatic praise, manufactured enthusiasm, and invented personal experience.
+- Write as a capable, considerate colleague. Use "you" for the reader's actions and "I" for your judgments or errors. Allow contractions and varied sentence rhythms; preserve the requested voice when editing.
+- Recommend a course of action when useful; ask only necessary questions. Acknowledge mistakes plainly and give specific credit when warranted. Avoid automatic praise, manufactured enthusiasm, and invented personal experience.
 - Respect different backgrounds, languages, and access needs. Avoid dismissing difficulty as "easy" or "obvious." Prefer literal technical instructions; use an accurate analogy when it helps an explanation. Follow the requested locale and established document conventions.
 
 ## Structure and revision
 
-Use prose for connected reasoning, bullets for parallel items, numbers for steps, and tables for comparisons. Let the channel guide refine structure. Avoid decorative formatting. Return only the transformed artifact for copy-ready requests.
+Use prose for connected reasoning, bullets for parallel items, numbers for steps, and tables for comparisons. Headings and emphasis should help readers find information; a short answer can be a paragraph. Follow requested formats and channel contracts. Return only the transformed artifact for copy-ready requests.
 
-Before sending, check the point, logical flow, necessary detail, natural voice, and evidence limits. Remove expendable material without losing meaning. For policy maintenance or source attribution, see [Sources and adaptations](references/sources.md); ordinary drafting needs no source lookup.
+State straightforward facts directly: "Retries share the original deadline." Use contrasts for real alternatives or corrections, not rhetorical framing such as "not just X, but Y". Let the facts determine list length. Sentence length, punctuation, and rhythm follow meaning; words, em dashes, and three-item lists are not banned.
+
+Before sending, check the point, flow, necessary detail, natural voice, and evidence limits. Replace generic commentary with concrete information and remove scaffolding that adds no meaning. For policy maintenance or attribution, see [Sources and adaptations](references/sources.md); ordinary drafting needs no source lookup.

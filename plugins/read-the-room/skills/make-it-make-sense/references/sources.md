@@ -32,6 +32,20 @@ Adaptations: user locale and document conventions take precedence over Google's 
 
 The plugin does not enforce the controlled dictionary, restricted verb forms, 20-word procedural or 25-word descriptive sentence limits, or six-sentence paragraph limit. These constraints would be too rigid across its channels. Treat crowded noun phrases as a reason to clarify, not to alter an exact technical name. Do not claim STE compliance.
 
+## Natural wording and presentation
+
+[Wikipedia's Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), read on December 5, 2026, informed the concrete-wording and presentation guidance. It is an advisory field guide for Wikipedia, not an authorship test or a universal style standard. The adaptation targets reader effort: supported facts, precise relationships, proportionate structure, and specific uncertainty. Ordinary punctuation, useful contrasts, and lists remain available. Evaluate the resulting writing with the [comparison scenarios](../../../tests/writing-scenarios.md), not detector scores or counts of forbidden words.
+
+## Model prompting guides
+
+Reviewed December 5, 2026, for GPT-6.2 Sol and Claude Opus 5.5 as primary models, with GPT-6.2 Astra and Claude Fable 5.2 as advisors for complex work. These are deployment assumptions for this review. The writing rules apply across models.
+
+- OpenAI describes Astra as more concise by default and recommends reconsidering inherited brevity prompts. Its GPT-6.2 guide calls for audience-specific drafts and final answers that make sense without progress updates or agent shorthand. [GPT-6.2 writing guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra#writing-style)
+- Anthropic describes Opus 5.5 updates as plain reports of actions, findings, and needs. It cautions that telling the model to treat earlier answers as settled can make it less likely to notice mistakes. [Opus 5.5 prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#thinking-instructions-in-chat-system-prompts)
+- Anthropic recommends self-contained Fable 5.2 handoffs for readers who have not seen the work. It warns that hard sentence limits can make its prose choppy and that the Opus follow-up shortcut can suppress corrections. [Fable 5.2 prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#make-reports-easy-to-follow)
+
+Use these guides to refine reader context, preserve corrections, and limit work-session shorthand. A primary model should check advisor claims against available evidence before reporting them as findings. Vendor observations inform the policy. Claude behavior was not tested locally for this update.
+
 ## Preservation during edits
 
 Keep universal decisions in `SKILL.md`, artifact-specific instructions in channel guides, and source detail here. Preserve factual and authorization boundaries, connecting words, natural voice, honest uncertainty, and necessary detail. Reduce duplicated instructions before shortening meaningful distinctions. Use the README-linked writing scenarios to check a proposed reduction; file size alone does not demonstrate equivalent guidance.

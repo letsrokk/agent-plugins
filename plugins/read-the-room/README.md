@@ -6,6 +6,8 @@ Read the Room packages a shared human-facing communication contract as one porta
 
 The policy follows William Zinsser's four principles: Clarity, Simplicity, Brevity, and Humanity. It incorporates Google documentation practices and selected Simplified Technical English techniques without enforcing ASD-STE100 compliance. [Sources and adaptations](skills/make-it-make-sense/references/sources.md) records the rationale for maintainers and is not loaded at startup.
 
+It favors concrete wording and structure that fits the message, with specific uncertainty and fewer stock phrases or repeated summaries. It does not ban words or punctuation or promise to evade AI detection.
+
 Keep startup guidance small by removing duplication and loading channel details on demand. Preserve instructions, meaningful exceptions, and writing quality before reducing size. Use the [writing scenarios](tests/writing-scenarios.md) to assess policy changes alongside the automated hook checks; those checks verify loading, not prose quality.
 
 The `make-it-make-sense` skill covers:

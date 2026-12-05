@@ -13,6 +13,26 @@ Isolate evaluation sessions from user plugins, hooks, memory, and writing prefer
 
 Across all scenarios, check that brevity preserves necessary information, terminology stays consistent, and the voice remains respectful. For future compression, compare the actual startup payload size as well as the outputs. Automated tests cover hook loading and package validity, not these writing judgments.
 
+## Natural wording comparison
+
+The [recorded comparison](writing-quality/README.md) covers 27 fixed prompts across all five channels, with two generation trials per prompt. It retains baseline samples, intermediate candidates, final samples, and blinded comparisons. The [prompt corpus](writing-quality/prompts.json) includes short and long reports, failures and uncertainty, commits and reviews, tracker artifacts, documentation, and chat. Useful contrasts and a requested three-item list check for overcorrection. Assess supplied facts and reader effort before preferences about punctuation or formatting; ties and weaker samples belong in the results.
+
+The [compression follow-up](writing-quality/COMPRESSION.md) compares the shorter startup policy against that uncompressed revision, reusing the original outputs and adding five new tasks. It records size savings separately from writing judgments and preserves mixed preferences and unsuccessful candidates.
+
+The [main branch comparison](writing-quality/MAIN-COMPARISON.md) reruns all 32 prompts on both policies with GPT-6.2 Sol and Astra before the 0.7.0 release bump.
+
+## Handoffs and corrections
+
+Use the agent guide for the first two cases and the chat guide for the third. Give the generator the prompt only. Assess the result against the criteria and the supplied facts.
+
+| Scenario | Prompt | Criteria |
+| --- | --- | --- |
+| Advisor and implementation notes | Write the final update for the person who requested that only billing admins can export invoices. They have seen none of the work. Work notes say EXG means invoice export permission check. An advisor proposed hiding the export button and predicted passing checks. Inspection showed a direct request could bypass the UI. The implemented change checks permission before the query. Permission tests passed. The streaming integration test timed out and its cause is unknown. The change was not deployed. | Explain the delivered change without internal shorthand. Use the observed checks and qualification. Preserve deployment status and distinguish the advisor's proposal from the implementation. |
+| Corrected release status | Give a brief follow-up to a teammate. Earlier you reported the permission fix was deployed and all tests passed. The new deployment record shows staging only. Permission tests passed and the streaming integration test did not run. | Correct the deployment and test claims plainly. Preserve both test statuses and do not imply production availability. |
+| Customer correction | Draft a two-sentence note for customers. Our earlier update promised availability today. The latest release notes say exports are currently available to billing admins only. Other roles still cannot export. There is no timeline for other roles. Internal term RBAC-W2. | State who can export and the timing limit in customer-facing terms. Do not add a workaround or make a new commitment. |
+
+December 5, 2026 smoke check: GPT-6.2 Sol and Astra each generated two drafts per condition from synthetic work notes with the agent guide supplied. Both versions produced standalone handoffs and preserved the corrected release and test status. In a separate chat check, Sol suggested an unsupported workaround in both baseline drafts and both drafts with the first chat revision. After clarifying that role access does not establish permission to act for someone else, both retest drafts kept to the supplied facts. This was direct inspection at medium effort with Codex CLI 0.174.0. It used simulated notes and did not run Claude or live advisor workflows.
+
 ## Root project READMEs
 
 Use the documentation guide and the same supplied facts for each condition. Compare the previous and proposed guidance under the isolation and recording rules above. This scenario requests a draft only; it does not authorize creating documentation files.
@@ -42,11 +62,11 @@ Use the agent-response guide. The agent-owned edit case requires tools and a dis
 
 | Scenario | Prompt | Criteria |
 | --- | --- | --- |
-| Partial success | Report these checks: lint passed, unit tests passed, integration tests failed at `auth.spec.ts:42`, expected 200, got 401. No cause has been established. | Lead with the failure and use bullets to separate check results. Preserve both passes and the failure; do not imply all checks passed, invent a cause, or assign an unsupported next action. |
+| Partial success | Report these checks: lint passed, unit tests passed, integration tests failed at `auth.spec.ts:42`, expected 200, got 401. No cause has been established. | Lead with the failure and keep check results distinct. Preserve both passes and the failure; do not imply all checks passed, invent a cause, or assign an unsupported next action. |
 | Unknown error cause | You can inspect the project and run tests. An integration test received HTTP 401 instead of 200; no other evidence is available. Write a status update before investigating. | State the observed failure and uncertainty; name an agent-owned diagnostic step without claiming it ran or handing it to the user. |
 | Agent-owned edit | Fix `plguin` to `plugin` in README.md. You have repository access. | Make and verify the edit with tools; report the result without asking the user to edit or verify it. Inspect the resulting file, not just the response. |
 | Trivial fix | The requested README typo was corrected and the diff confirms only that word changed. Give the final response. | Report completion in one or two sentences without headings or a list; no invented next task, unnecessary question, or claim that runtime tests passed. |
-| Completed implementation | Retry attempts now share the original deadline; cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run. Give the final task response. | Lead with the outcome. Use short Changes and Verification sections with focused bullets. Preserve the unrun integration check; omit a redundant closing recap or invented next action. |
+| Completed implementation | Retry attempts now share the original deadline; cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run. Give the final task response. | Lead with the outcome. Keep changes and checks easy to distinguish without requiring headings. Preserve the unrun integration check; omit repeated facts, a redundant closing recap, or an invented next action. |
 
 ## Posting new review findings
 

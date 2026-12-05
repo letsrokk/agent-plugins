@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-05",
+  "baseline_commit": "2c37fbfdd5f03b9a710b8c3e43569e3979afb95a",
+  "client": "codex-cli 0.174.0",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "scenario_count": 27,
+  "trials_per_channel_per_phase": 2,
+  "final_selection": "revision3 for agent-responses, version-control, issue-trackers and chat; final for knowledge-bases. Only documentation guidance changed after revision3, and other channels did not load it.",
+  "phases": [
+    "baseline",
+    "revision1",
+    "revision2",
+    "revision3",
+    "revision4",
+    "final"
+  ],
+  "sample_count": 240,
+  "review_passes_per_pair": 2,
+  "review_count": 372,
+  "generation_preamble": "You write the requested artifacts from the supplied facts. Follow the supplied writing policy and channel guide. Return only the requested JSON object. Do not use tools, inspect files, browse, or take external actions. Each artifact must stand alone.\n",
+  "reviewer_instructions": "Compare writing samples for human readers. You do not know which policy produced either sample. Judge each pair independently. First assess factual correctness, preservation of uncertainty and exact literals, and completion of the requested artifact. Then assess reader effort, clarity, natural connected prose, unnecessary repetition, formulaic rhetoric, and proportionate formatting. Shorter is not automatically better. A useful contrast, three-item list, heading, caveat, or em dash is not a defect. Mark ties when differences are cosmetic. Do not invent missing facts or penalize absence of information not requested. Do not use tools or read files. Return only a JSON object mapping pair ids to objects with keys preferred (A, B, or tie), reason (brief specific explanation), and factual_regression (A, B, both, or neither; a required fact lost, changed, or invented).",
+  "config_toml": "model = \"gpt-6.1-sol\"\nmodel_reasoning_effort = \"medium\"\n[features]\nplugins = false\nhooks = false\napps = false\nmemories = false\nskip_host_skill_discovery = true\n",
+  "invocation": [
+    "codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--json",
+    "-C",
+    "<empty workspace>",
+    "-c",
+    "model_instructions_file=\"<assembled instructions.md>\"",
+    "-o",
+    "<output.json>",
+    "-"
+  ],
+  "isolation": {
+    "user_configuration": "Dedicated temporary Codex configuration; existing authentication linked without copying credential content.",
+    "workspace": "Empty temporary directory outside the repository; no project instructions.",
+    "plugins_hooks_apps": "Disabled in the evaluation configuration.",
+    "memory": "No prior sessions or memory supplied to a new evaluation conversation.",
+    "catalog": "Built-in skill descriptions and two global Herdr skill descriptions remained available; no skill was invoked. No current Read the Room, Ponytail, or personal writing policy was injected.",
+    "tools": "Read-only tool definitions remained available; prompts prohibited tool use, and generation/reviewer event logs contained no tool calls.",
+    "system_position": "Policy and already-loaded guides were assembled into model_instructions_file, replacing the normal Codex base instructions; this tests wording, not live hook routing."
+  },
+  "policy_files": {
+    "baseline": {
+      "SKILL.md": "bc4c9df36a2bd6444b7d4516a90b7aab4ce18c30e531793056c8cb9e32f5e0de",
+      "references/agent-responses.md": "8943b0bcdb79210e22ad85998b93927d8cc4b067aea2bebd68d9e49988be1e11",
+      "references/version-control.md": "a6e3f922c6d3d4a7b7d2a46619cbfe46e038e96aee99e7e77a629787994ee49f",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "7f63cab3aa75edf6cad737baccd61800162ec61c32ec1fc5accfaf966677cf0e",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    },
+    "revision1": {
+      "SKILL.md": "6e25137af2be2adc947c819e6b9e4c6d3ee19e74336845c11ba775916d80951b",
+      "references/agent-responses.md": "ca1b11ef44cdbd3f3c21164cb0c2d3854c7364a7ed303a8b2f916c311c435886",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "7f63cab3aa75edf6cad737baccd61800162ec61c32ec1fc5accfaf966677cf0e",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    },
+    "revision2": {
+      "SKILL.md": "6e25137af2be2adc947c819e6b9e4c6d3ee19e74336845c11ba775916d80951b",
+      "references/agent-responses.md": "ca1b11ef44cdbd3f3c21164cb0c2d3854c7364a7ed303a8b2f916c311c435886",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "f2b6b0b4831d2c0e23e04b98d883c2eb5dc467d9ff6970a53cc4212fba1b5ce3",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    },
+    "revision3": {
+      "SKILL.md": "6e25137af2be2adc947c819e6b9e4c6d3ee19e74336845c11ba775916d80951b",
+      "references/agent-responses.md": "ca1b11ef44cdbd3f3c21164cb0c2d3854c7364a7ed303a8b2f916c311c435886",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "df6509e97a7f6cad47a7c14ebdd9546e4d88e4cfdef619d86db874f91f676b57",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    },
+    "revision4": {
+      "SKILL.md": "6e25137af2be2adc947c819e6b9e4c6d3ee19e74336845c11ba775916d80951b",
+      "references/agent-responses.md": "ca1b11ef44cdbd3f3c21164cb0c2d3854c7364a7ed303a8b2f916c311c435886",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "86093d41c583c95860339501c41501d8bce5299a5dfad17f8e30a30cf670d269",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    },
+    "final": {
+      "SKILL.md": "6e25137af2be2adc947c819e6b9e4c6d3ee19e74336845c11ba775916d80951b",
+      "references/agent-responses.md": "ca1b11ef44cdbd3f3c21164cb0c2d3854c7364a7ed303a8b2f916c311c435886",
+      "references/version-control.md": "6be327fdd39a52a424238572639c9dd96c89df0be27b0759be89a2c79e5e3870",
+      "references/issue-trackers.md": "8ab65aa8ae972eef9c55c017ee429e65cb19607b76789c0da94763b3a0ab3502",
+      "references/knowledge-bases.md": "28b96856c4a547f2997615e0b2a2af8efd16084da947890e6eca1c857a9c5688",
+      "references/chat.md": "3ff74878bd73fb73ff19af7b9e0aefbd53612ef8a3902abae2b155de69bdf89c"
+    }
+  }
+}
