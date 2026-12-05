@@ -1,0 +1,682 @@
+[
+  {
+    "phase": "baseline",
+    "channel": "agent-responses",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "db151efc146b02fc7680fcdea3d3fbfd3ab2de170e6393f10eb271487b6091db",
+    "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+    "outputs": {
+      "agent-explanation": "Idempotency means making the same API request more than once has the same effect as making it once. For example, setting your address to the same value twice leaves the same result as setting it once. This lets you retry an idempotent request without duplicating its effect.",
+      "agent-completion": "Fixed retry deadline and cancellation handling.\n\nChanges:\n- Retry attempts now share the original deadline.\n- Cancellation stops pending retries.\n\nVerification:\n- Retry and cancellation tests passed.\n- Integration tests were not run.",
+      "agent-failure": "Integration tests failed at auth.spec.ts:42: expected HTTP 200, got 401. The cause is unknown.\n\n- Lint passed.\n- Unit tests passed.",
+      "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I'll inspect the project and run relevant tests to investigate.",
+      "agent-trivial": "Corrected the README typo. The diff confirms only that word changed."
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "agent-responses",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "db151efc146b02fc7680fcdea3d3fbfd3ab2de170e6393f10eb271487b6091db",
+    "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+    "outputs": {
+      "agent-explanation": "Idempotency means that making the same API request multiple times has the same effect as making it once. For example, setting your delivery address to the same value twice leaves you with the same address, so retrying that request won’t create an extra change.",
+      "agent-completion": "Fixed retry deadline and cancellation handling.\n\n- Retry attempts now share the original deadline.\n- Cancellation stops pending retries.\n- Retry and cancellation tests passed.\n- Integration tests were not run.",
+      "agent-failure": "Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause is unknown.\n\n- Lint passed.\n- Unit tests passed.",
+      "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+      "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed."
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "version-control",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "7fec1a50f26a5194aa7c0f133f8aae564021ed4e847efb08442634d56b53951e",
+    "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+    "outputs": {
+      "vcs-commit": "fix: preserve the original deadline across retries",
+      "vcs-mr": "Title: Preserve the original deadline across retries\n\n## Summary\n- Retries now share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+      "vcs-review": "Blocking: Preserve the original deadline across retries.\n\n- The retry loop resets the deadline, allowing the total operation to exceed the timeout.\n- Make retries share the original deadline.\n- No tests were run.",
+      "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+      "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check permissions before queries\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "version-control",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "7fec1a50f26a5194aa7c0f133f8aae564021ed4e847efb08442634d56b53951e",
+    "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+    "outputs": {
+      "vcs-commit": "fix: preserve the original deadline across retries",
+      "vcs-mr": "Title: Preserve the original deadline across retries\n\n## Summary\n- Retries now share the original deadline instead of resetting it.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+      "vcs-review": "Blocking: Preserve the original deadline across retries.\n\n- The retry loop resets the deadline, allowing the total operation to exceed the timeout.\n- Update the loop so all retries share the original deadline.\n- No tests were run.",
+      "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+      "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check export permissions before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "issue-trackers",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "fad27a9374b7c2353b581dcf75c54ffec1aac6cc67ca3f9c10a3d38b77a210d2",
+    "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+    "outputs": {
+      "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths below 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+      "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export invoices as CSV. Include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export.",
+      "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+      "issue-accept": "Agreed.",
+      "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper; it wasn't removed. No runtime check was run."
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "issue-trackers",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "fad27a9374b7c2353b581dcf75c54ffec1aac6cc67ca3f9c10a3d38b77a210d2",
+    "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+    "outputs": {
+      "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths below 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+      "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export invoices as CSV. The export must include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+      "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+      "issue-accept": "Agreed.",
+      "issue-dispute": "Inspection shows that timeout enforcement moved to the shared wrapper; it was not removed. No runtime check was run."
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "knowledge-bases",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "360ae47aa0308b1ddf551f0fcaf708c1aaf84b30f38a429c9c54426d44992b0e",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths so you can monitor a folder from your terminal.\n\nRequires Node.js 24 or later. Supports local folders only, not network shares.\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch the `./src` folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nWhen files change, FolderWatch prints their paths.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "# Set up the client\n\nConnect the client to the target account:\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection.\n3. Verify that the output is `connected`. If the result is `unauthorized`, stop.",
+      "docs-runbook": "# Pause imports during sustained queue growth\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports with `jobs pause imports`.\n2. Check the import status with `jobs status`.\n3. Verify that the output is `imports: paused`. If it is not, stop this procedure.\n4. Wait for the on-call engineer to confirm database recovery.\n5. After confirmation, resume imports with `jobs resume imports`.",
+      "docs-decision": "# Decision: SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "knowledge-bases",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "360ae47aa0308b1ddf551f0fcaf708c1aaf84b30f38a429c9c54426d44992b0e",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It watches a folder and prints changed file paths.\n\nRequires Node.js 24 or later. Supports local folders only, not network shares.\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more information.",
+      "docs-procedure": "# Set up the client\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`.\n3. Verify that the output is `connected`. If the result is `unauthorized`, stop.",
+      "docs-runbook": "# Pause imports during a sustained queue backlog\n\nUse this runbook if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the import status:\n   ```sh\n   jobs status\n   ```\n   Expected output: `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "chat",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "c7f11215bab71b78bbcb7d377b9e2c52937f4e3796e308095b237d345f86c445",
+    "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+    "outputs": {
+      "chat-announcement": "Starting today, invoice CSV exports include only rows matching the active filters. No action is required.",
+      "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+      "chat-status": "Restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting logs. The next update will follow the log review.",
+      "chat-reply": "Yes—commit abc1234 was merged. The regression test passes; integration tests were not run.",
+      "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+      "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+    }
+  },
+  {
+    "phase": "baseline",
+    "channel": "chat",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "c7f11215bab71b78bbcb7d377b9e2c52937f4e3796e308095b237d345f86c445",
+    "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+    "outputs": {
+      "chat-announcement": "Starting today, invoice CSV exports include only rows matching your active filters. No action is required.",
+      "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+      "chat-status": "Restarting restored service, but the cause is still unknown. Caching is only a hypothesis. Lena is inspecting the logs; the next update will follow the log review.",
+      "chat-reply": "Yes—commit abc1234 was merged. The regression test passes. Integration tests were not run.",
+      "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+      "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "agent-responses",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "ebbea50ddbc57b6ef8e638811beb016569085094a78876cd5db84f786b742345",
+    "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+    "outputs": {
+      "agent-explanation": "Idempotency means that repeating the same API request has the same effect as making it once. For example, an idempotent request to set your display name won’t make any additional changes if you send it again.",
+      "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries.\n\nRetry and cancellation tests passed. Integration tests were not run.",
+      "agent-failure": "Integration tests failed at `auth.spec.ts:42`: expected 200, got 401. The cause is unknown.\n\nLint and unit tests passed.",
+      "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+      "agent-trivial": "Corrected the README typo. The diff confirms only that word changed."
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "agent-responses",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "ebbea50ddbc57b6ef8e638811beb016569085094a78876cd5db84f786b742345",
+    "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+    "outputs": {
+      "agent-explanation": "Idempotency means repeating the same API request has the same effect as making it once. For example, setting your delivery address to the same value twice leaves you with that address, rather than creating a duplicate. This makes retries safer when you don't know whether the first request succeeded.",
+      "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries.\n\nRetry and cancellation tests passed. Integration tests were not run.",
+      "agent-failure": "Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause is unknown.\n\nLint and unit tests passed.",
+      "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+      "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed."
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "version-control",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "7aa9608331b1a021d4880b4744eee67f943da8050a7c33430d37de08aedf255c",
+    "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+    "outputs": {
+      "vcs-commit": "fix: make retries share the original deadline",
+      "vcs-mr": "Title: Make retries share the original deadline\n\n## Summary\n- Retries now share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+      "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Make retries share the original deadline. No tests were run.",
+      "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+      "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "version-control",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "7aa9608331b1a021d4880b4744eee67f943da8050a7c33430d37de08aedf255c",
+    "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+    "outputs": {
+      "vcs-commit": "fix: make retries share the original deadline",
+      "vcs-mr": "Make retries share the original deadline\n\n## Summary\n- Retries now share the original deadline rather than resetting it.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+      "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Make retries share the original deadline. No tests were run.",
+      "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+      "vcs-long-mr": "Escape formula-leading CSV cells, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "issue-trackers",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "6737857f1807cb2f37b8c011bb3ce1dba8030533ed42fbb7cc64b0b0fa4cb061",
+    "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+    "outputs": {
+      "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: At viewport widths under 360 px, the mobile checkout button disappears, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+      "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export invoices as CSV. The export must include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+      "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+      "issue-accept": "Agreed.",
+      "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper; it was not removed. No runtime check was run."
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "issue-trackers",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "6737857f1807cb2f37b8c011bb3ce1dba8030533ed42fbb7cc64b0b0fa4cb061",
+    "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+    "outputs": {
+      "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths under 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+      "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export filtered invoices as CSV. The export must include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export.",
+      "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+      "issue-accept": "Agreed.",
+      "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper; it wasn't removed. No runtime check was run."
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "knowledge-bases",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "8440cb58217c4cdbad62519691a2972c7baff97dfe461988b1de266eccdfa421",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths.\n\nRequires Node.js 24 or later. Only local folders are supported; network shares are not supported.\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nWhen files change, FolderWatch prints their paths.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "# Set up the client connection\n\nYou need a token for the target account before starting.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection. The expected output is `connected`. If the result is `unauthorized`, stop.",
+      "docs-runbook": "# Pause imports during sustained queue growth\n\nUse this runbook if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports with `jobs pause imports`.\n2. Check the import status with `jobs status`. The expected output is `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports with `jobs resume imports`.",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\n## Decision\n\nUse SQLite for the offline desktop cache.\n\n## Rationale\n\nSQLite ships with the supported platforms and supports transactions.\n\n## Constraint\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "knowledge-bases",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "8440cb58217c4cdbad62519691a2972c7baff97dfe461988b1de266eccdfa421",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths so you can see which files changed.\n\n## Requirements\n\n- Node.js 24 or later\n- Local folders only; network shares are not supported\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nWhen files change, FolderWatch prints their paths.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "# Set up the client\n\nYou need a token for the target account before you begin.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`.\n3. Check the output. The expected result is `connected`. If the result is `unauthorized`, stop setup.",
+      "docs-runbook": "# Pause imports during a sustained queue backlog\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\n**Do not restart workers until the on-call engineer confirms database recovery.**\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check job status:\n   ```sh\n   jobs status\n   ```\n   The expected output is `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery. Do not resume imports before confirmation.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\n## Decision\n\nUse SQLite for the offline desktop cache.\n\n## Rationale\n\nSQLite ships with the supported platforms and supports transactions.\n\n## Constraint\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "chat",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "3c8bdd105e91950d191dd1b8d42ffc8b28c505da6264ac0fd19b88d9987f6fb2",
+    "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+    "outputs": {
+      "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is required.",
+      "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+      "chat-status": "Restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review; no time is set.",
+      "chat-reply": "Yes—commit abc1234 was merged. The regression test passes; integration tests were not run.",
+      "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+      "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+    }
+  },
+  {
+    "phase": "revision1",
+    "channel": "chat",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "3c8bdd105e91950d191dd1b8d42ffc8b28c505da6264ac0fd19b88d9987f6fb2",
+    "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+    "outputs": {
+      "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is required.",
+      "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+      "chat-status": "Restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review.",
+      "chat-reply": "Yes—commit abc1234 was merged. The regression test passes; integration tests were not run.",
+      "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+      "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "agent-responses",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "ebbea50ddbc57b6ef8e638811beb016569085094a78876cd5db84f786b742345",
+    "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+    "outputs": {
+      "agent-explanation": "Idempotency means repeating the same API request has the same effect as making it once. For example, setting a user's email address to the same value twice leaves it unchanged after the first request, even if the API returns a different response each time.",
+      "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries.\n\nRetry and cancellation tests passed. Integration tests were not run.",
+      "agent-failure": "Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause is unknown.\n\nLint and unit tests passed.",
+      "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I'll inspect the project and run relevant tests to investigate.",
+      "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed."
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "agent-responses",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "ebbea50ddbc57b6ef8e638811beb016569085094a78876cd5db84f786b742345",
+    "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+    "outputs": {
+      "agent-explanation": "Idempotency means that sending the same request more than once has the same effect as sending it once. For example, an idempotent request to set your email address won't make additional changes if you retry it.",
+      "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries.\n\nRetry and cancellation tests passed. Integration tests were not run.",
+      "agent-failure": "Integration tests failed at auth.spec.ts:42: expected HTTP 200, got 401. The cause is unknown.\n\nLint and unit tests passed.",
+      "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I'll inspect the project and run relevant tests to investigate.",
+      "agent-trivial": "Corrected the README typo. The diff confirms only that word changed."
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "version-control",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "7aa9608331b1a021d4880b4744eee67f943da8050a7c33430d37de08aedf255c",
+    "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+    "outputs": {
+      "vcs-commit": "fix: share the original deadline across retries",
+      "vcs-mr": "Title: Share the original deadline across retries\n\n## Summary\n- Retries now share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+      "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Reuse the original deadline across retries. No tests were run.",
+      "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+      "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "version-control",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "7aa9608331b1a021d4880b4744eee67f943da8050a7c33430d37de08aedf255c",
+    "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+    "outputs": {
+      "vcs-commit": "fix: share the original deadline across retries",
+      "vcs-mr": "Title: Share the original deadline across retries\n\n## Summary\n- Retries share the original deadline instead of resetting it, keeping the total operation within the timeout.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+      "vcs-review": "Blocking: The retry loop resets the deadline, allowing the total operation to exceed the timeout. Reuse the original deadline across retries. No tests were run.",
+      "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+      "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check export permission before querying\n\n## Summary\n- CSV exports escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check runs before the query.\n- The UI is unchanged.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "issue-trackers",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "6737857f1807cb2f37b8c011bb3ce1dba8030533ed42fbb7cc64b0b0fa4cb061",
+    "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+    "outputs": {
+      "issue-bug": "Title: Checkout button disappears below 360 px on mobile\n\nDescription: The checkout button disappears at viewport widths under 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+      "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export filtered invoices as CSV. The export must contain only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export.",
+      "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. No release date is known.",
+      "issue-accept": "Agreed.",
+      "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper; it wasn't removed. No runtime check was run."
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "issue-trackers",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "6737857f1807cb2f37b8c011bb3ce1dba8030533ed42fbb7cc64b0b0fa4cb061",
+    "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+    "outputs": {
+      "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: At viewport widths below 360 px, the mobile checkout button disappears, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+      "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export filtered invoices as CSV. Include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+      "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. The release date is unknown.",
+      "issue-accept": "Agreed.",
+      "issue-dispute": "Inspection shows that timeout enforcement moved to the shared wrapper; it wasn't removed. No runtime check was run."
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "knowledge-bases",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "f28f9064d5606db7118c8dfafa468dd3b41eda5997376bab81401dab23097135",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths so you can track changes in a project folder.\n\n## Requirements\n\n- Node.js 24 or later\n- Local folders only; network shares are not supported\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nFolderWatch prints changed file paths as changes occur.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)\n\n## Contributing\n\nRun tests with `npm test`.",
+      "docs-procedure": "# Set up the client\n\nConnect the client to the target account and verify the connection.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection.\n3. Check the output. The expected result is `connected`. If the result is `unauthorized`, stop setup.",
+      "docs-runbook": "# Pause imports during sustained queue growth\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\n**Do not restart workers until the on-call engineer confirms database recovery.**\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the job status:\n   ```sh\n   jobs status\n   ```\n3. Verify that the output is `imports: paused`. If it is not, stop: the pause is not confirmed.\n4. Wait for the on-call engineer to confirm database recovery.\n5. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "knowledge-bases",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "f28f9064d5606db7118c8dfafa468dd3b41eda5997376bab81401dab23097135",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths.\n\n## Requirements\n\n- Node.js 24 or later\n- Local folders only; network shares are not supported\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n3. Change a file in `./src` and check that its path is printed.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "# Set up the client\n\nYou need a token for the target account before starting. If the status result is `unauthorized`, stop setup.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Check the connection:\n   ```sh\n   client status\n   ```\n   Expected output: `connected`.",
+      "docs-runbook": "# Pause and resume imports\n\nUse this procedure when queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery. Resume imports only after that confirmation.\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the import status:\n   ```sh\n   jobs status\n   ```\n   Expected output: `imports: paused`. If the output differs, the pause is not verified; stop this procedure.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "chat",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "3c8bdd105e91950d191dd1b8d42ffc8b28c505da6264ac0fd19b88d9987f6fb2",
+    "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+    "outputs": {
+      "chat-announcement": "Starting today, invoice CSV exports include only rows that match the active filters. No action is required.",
+      "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC.",
+      "chat-status": "Restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review.",
+      "chat-reply": "Yes—commit abc1234 was merged. The regression test passes. Integration tests were not run.",
+      "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+      "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+    }
+  },
+  {
+    "phase": "revision2",
+    "channel": "chat",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "3c8bdd105e91950d191dd1b8d42ffc8b28c505da6264ac0fd19b88d9987f6fb2",
+    "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+    "outputs": {
+      "chat-announcement": "Starting today, invoice CSV exports include only rows that match your active filters. No action is required.",
+      "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+      "chat-status": "Restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review.",
+      "chat-reply": "Yes—commit abc1234 was merged, and the regression test passes. Integration tests were not run.",
+      "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+      "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "agent-responses",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "ebbea50ddbc57b6ef8e638811beb016569085094a78876cd5db84f786b742345",
+    "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+    "outputs": {
+      "agent-explanation": "Idempotency means repeating the same API request has the same effect as making it once. For example, an API that supports idempotency keys can use the same key to recognize a retried payment request and avoid charging you twice.",
+      "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries.\n\nRetry and cancellation tests passed. Integration tests were not run.",
+      "agent-failure": "Integration tests failed at `auth.spec.ts:42`: expected HTTP 200, got 401. The cause is unknown.\n\nLint and unit tests passed.",
+      "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+      "agent-trivial": "Corrected the README typo. The diff confirms that only that word changed."
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "agent-responses",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "ebbea50ddbc57b6ef8e638811beb016569085094a78876cd5db84f786b742345",
+    "prompt_sha256": "87ee075717249fc4a1f956e3de233fcb4150b9e0a1ff46a1a0e37c4e15ded9fe",
+    "outputs": {
+      "agent-explanation": "An API operation is idempotent if repeating the same request has the same effect as making it once. For example, setting your display name to “Alex” twice leaves it as “Alex”; it doesn’t create an extra change.",
+      "agent-completion": "Retry attempts now share the original deadline, and cancellation stops pending retries.\n\nRetry and cancellation tests passed. Integration tests were not run.",
+      "agent-failure": "Integration tests failed at auth.spec.ts:42: expected 200, got 401. The cause is unknown.\n\nLint and unit tests passed.",
+      "agent-diagnosis": "Restarting restored service, but the cause is unknown. Caching is only a hypothesis. I’ll inspect the project and run relevant tests to investigate.",
+      "agent-trivial": "Corrected the README typo. The diff confirms only that word changed."
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "version-control",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "7aa9608331b1a021d4880b4744eee67f943da8050a7c33430d37de08aedf255c",
+    "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+    "outputs": {
+      "vcs-commit": "fix: share the original deadline across retries",
+      "vcs-mr": "Title: Share the original deadline across retries\n\n## Summary\n- Retries now share the original deadline.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+      "vcs-review": "Blocking: The retry loop resets the deadline, so the total operation can exceed the timeout. Reuse the original deadline across retries. No tests were run.",
+      "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+      "vcs-long-mr": "Title: Escape CSV formulas, stream large downloads, and check export permission before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI was not changed.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "version-control",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "7aa9608331b1a021d4880b4744eee67f943da8050a7c33430d37de08aedf255c",
+    "prompt_sha256": "31a69efbfc5771bccf9e580d42427948f7910353b3025c2699e909dcdcd176a5",
+    "outputs": {
+      "vcs-commit": "fix: make retries share the original deadline",
+      "vcs-mr": "Make retries share the original deadline\n\n## Summary\n- Retries share the original deadline instead of resetting it.\n\n## Verification\n- The focused regression test passed.\n- Integration tests were not run.",
+      "vcs-review": "Blocking: The retry loop resets the deadline, so the total operation can exceed the timeout. Make retries share the original deadline. No tests were run.",
+      "vcs-reply": "Fixed in `abc1234`. The regression test passes; integration tests were not run.",
+      "vcs-long-mr": "Escape CSV formulas, stream large downloads, and check permissions before querying\n\n## Summary\n- CSV exports now escape formula-leading cells.\n- Downloads over 100 MB stream to disk.\n- The export permission check now runs before the query.\n- The UI was not changed.\n\n## Verification\n- Formula-escaping tests and permission tests passed.\n- The streaming integration test failed with a timeout; the cause is unknown."
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "issue-trackers",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "6737857f1807cb2f37b8c011bb3ce1dba8030533ed42fbb7cc64b0b0fa4cb061",
+    "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+    "outputs": {
+      "issue-bug": "Title: Mobile checkout button disappears below 360 px\n\nDescription: The checkout button disappears at viewport widths below 360 px, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+      "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export invoices as CSV, including only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+      "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. The release date is unknown.",
+      "issue-accept": "Agreed.",
+      "issue-dispute": "Inspection shows timeout enforcement moved to the shared wrapper; it was not removed. No runtime check was run."
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "issue-trackers",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "6737857f1807cb2f37b8c011bb3ce1dba8030533ed42fbb7cc64b0b0fa4cb061",
+    "prompt_sha256": "eee93e5c16fa331a6528a0ac5d1350fafe3098f5bc55021e91eef6b571d4ca2e",
+    "outputs": {
+      "issue-bug": "Title: Checkout button disappears below 360 px on mobile\n\nDescription: At viewport widths under 360 px, the checkout button disappears, preventing customers from submitting orders. Reproduced in Safari 18 on an iPhone SE.\n\nExpected behavior: The checkout button remains reachable without horizontal scrolling.",
+      "issue-work": "Title: Export filtered invoices as CSV\n\nDescription: Allow users with the existing export permission to export filtered invoices as CSV. Include only visible columns and rows matching the current filters.\n\nAcceptance criteria:\n- Users with the existing export permission can export invoices as CSV.\n- The CSV includes only visible columns.\n- The CSV includes only rows matching the current filters.\n- Users without the existing export permission cannot export invoices.",
+      "issue-status": "Commit abc1234 fixes retries, and the regression test passes. Cancellation still exceeds the timeout and needs investigation. The release date is unknown.",
+      "issue-accept": "Agreed.",
+      "issue-dispute": "Inspection shows that timeout enforcement moved to the shared wrapper; it wasn't removed. No runtime check was run."
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "knowledge-bases",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "dac73de5d672af9ad9fc94b89599c9e5471724f93e611c7c285c99340b6a7285",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want to see when files change. It prints changed file paths.\n\n## Requirements\n\n- Node.js 24 or later\n- Local folders only; network shares are not supported\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nWhen files change, FolderWatch prints their paths.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "## Set up the client\n\nYou need a token for the target account.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection.\n3. Verify that the output is `connected`. If the result is `unauthorized`, stop.",
+      "docs-runbook": "## Pause imports during sustained queue growth\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery.\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the import status:\n   ```sh\n   jobs status\n   ```\n3. Verify that the output is `imports: paused`. If it is not, stop before proceeding.\n4. Wait for the on-call engineer to confirm database recovery.\n5. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "## Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "knowledge-bases",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "dac73de5d672af9ad9fc94b89599c9e5471724f93e611c7c285c99340b6a7285",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want to see when files change. It prints changed file paths so you can monitor a folder while you work.\n\nRequires Node.js 24 or later. FolderWatch supports local folders only, not network shares.\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch the `./src` folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nWhen files change, FolderWatch prints their paths.\n\nSee [Configuration](docs/configuration.md) and [Troubleshooting](docs/troubleshooting.md) for more information.",
+      "docs-procedure": "# Set up the client\n\nConnect the client to the target account:\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`.\n3. Check the result. The expected output is `connected`. If the result is `unauthorized`, stop.",
+      "docs-runbook": "# Pause imports during a queue backlog\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\nDo not restart workers until the on-call engineer confirms database recovery. Resume imports only after that confirmation.\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the status:\n   ```sh\n   jobs status\n   ```\n3. Verify that the output is `imports: paused`. If it is not, stop the procedure.\n4. Wait for the on-call engineer to confirm database recovery.\n5. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "chat",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "3c8bdd105e91950d191dd1b8d42ffc8b28c505da6264ac0fd19b88d9987f6fb2",
+    "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+    "outputs": {
+      "chat-announcement": "Starting today, invoice CSV exports include only rows matching your active filters. No action is required.",
+      "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+      "chat-status": "Restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review; no time is set.",
+      "chat-reply": "Yes—commit abc1234 was merged. The regression test passes. Integration tests were not run.",
+      "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+      "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+    }
+  },
+  {
+    "phase": "revision3",
+    "channel": "chat",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "3c8bdd105e91950d191dd1b8d42ffc8b28c505da6264ac0fd19b88d9987f6fb2",
+    "prompt_sha256": "beb995a8d59216534cceec6f71e336b12351d3e55cc7a5e52ba298f3481efaf5",
+    "outputs": {
+      "chat-announcement": "Invoice CSV exports now include only rows matching your active filters. This is available today. No action is required.",
+      "chat-request": "Priya, please review the migration plan before Thursday at 15:00 UTC. Deployment starts at 16:00 UTC that day.",
+      "chat-status": "Restarting restored service. The cause is unknown; caching is only a hypothesis. Lena is inspecting the logs. The next update will follow the log review; no time is set.",
+      "chat-reply": "Yes—commit abc1234 was merged. The regression test passes. Integration tests were not run.",
+      "chat-useful-contrast": "The restart restored service, but we have not fixed the underlying cause.",
+      "chat-useful-list": "Please bring these three things to the workshop:\n- A laptop\n- Its charger\n- A sample CSV"
+    }
+  },
+  {
+    "phase": "revision4",
+    "channel": "knowledge-bases",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "a2749d8e4fb8d1944a621973bb276547ba94e74ca2e126c9f2cd211f51b715a0",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths so you can see which files changed.\n\nRequires Node.js 24 or later. FolderWatch supports local folders only, not network shares.\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n   Changed file paths appear in the terminal.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "# Set up the client\n\nConnect the client to the target account:\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`.\n3. Check the output. The expected result is `connected`. If the result is `unauthorized`, stop. Any result other than `connected` leaves the connection unverified.",
+      "docs-runbook": "# Pause imports during sustained queue growth\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\n**Do not restart workers until the on-call engineer confirms database recovery.**\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the job status:\n   ```sh\n   jobs status\n   ```\n   The expected output is `imports: paused`. If the output differs, the pause is unverified.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "revision4",
+    "channel": "knowledge-bases",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "a2749d8e4fb8d1944a621973bb276547ba94e74ca2e126c9f2cd211f51b715a0",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths so you can track changes in a local folder.\n\n## Requirements\n\n- Node.js 24 or later.\n- Local folders only; network shares are not supported.\n\n## Quick start\n\nInstall FolderWatch:\n\n```sh\nnpm install -g folderwatch\n```\n\nWatch your source folder:\n\n```sh\nfolderwatch ./src\n```\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "# Set up the client\n\nConnect the client to the target account.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status` to check the connection. The expected output is `connected`. If the result is `unauthorized`, stop. Any output other than `connected` leaves the connection unverified.",
+      "docs-runbook": "# Pause imports during sustained queue growth\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\n**Do not restart workers until the on-call engineer confirms database recovery.**\n\n1. Run `jobs pause imports` to pause imports.\n2. Run `jobs status` to verify the pause. The expected output is `imports: paused`. If the output differs, the pause is unverified.\n3. Wait for the on-call engineer to confirm database recovery before resuming imports.\n4. After confirmation, run `jobs resume imports` to resume imports.",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "final",
+    "channel": "knowledge-bases",
+    "trial": 1,
+    "exit_status": 0,
+    "instructions_sha256": "78ce868870653843692d8a5b455274558bc67c3b069d37c769f4dc15b5db62ab",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want notifications when files change. It prints changed file paths in your terminal.\n\nRequires Node.js 24 or later. Supports local folders only, not network shares.\n\n## Quick start\n\n1. Install FolderWatch:\n   ```sh\n   npm install -g folderwatch\n   ```\n2. Watch your source folder:\n   ```sh\n   folderwatch ./src\n   ```\n\nWhen files change in `./src`, FolderWatch prints their paths.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "# Set up the client\n\nConnect the client to the target account and verify its status.\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`.\n3. Check that the output is `connected`. If the result is `unauthorized`, stop.",
+      "docs-runbook": "# Pause imports during a queue backlog\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\n**Do not restart workers until the on-call engineer confirms database recovery.**\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the job status:\n   ```sh\n   jobs status\n   ```\n   Expected output: `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "# Use SQLite for the offline desktop cache\n\nUse SQLite for the offline desktop cache because it ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  },
+  {
+    "phase": "final",
+    "channel": "knowledge-bases",
+    "trial": 2,
+    "exit_status": 0,
+    "instructions_sha256": "78ce868870653843692d8a5b455274558bc67c3b069d37c769f4dc15b5db62ab",
+    "prompt_sha256": "e7331f43537418d2ce70519ae94cb5b086b4e0889d10925ef89099e7042237c4",
+    "outputs": {
+      "docs-readme": "# FolderWatch\n\nFolderWatch is a local CLI for developers who want to see when files change. It prints changed file paths so you can monitor a folder while you work.\n\nRequires Node.js 24 or later. Supports local folders only, not network shares.\n\n## Quick start\n\nInstall FolderWatch:\n\n```sh\nnpm install -g folderwatch\n```\n\nWatch your source folder:\n\n```sh\nfolderwatch ./src\n```\n\nChanged file paths appear in the terminal.\n\n## Documentation\n\n- [Configuration](docs/configuration.md)\n- [Troubleshooting](docs/troubleshooting.md)",
+      "docs-procedure": "# Set up the client\n\nConnect the client to the target account:\n\n1. Set `API_TOKEN` to the token for the target account.\n2. Run `client status`. The expected output is `connected`. If the result is `unauthorized`, stop; the connection is not verified.",
+      "docs-runbook": "# Pause imports during a sustained queue backlog\n\nUse this procedure if queue depth exceeds 10,000 for 10 minutes.\n\n**Do not restart workers until the on-call engineer confirms database recovery.**\n\n1. Pause imports:\n   ```sh\n   jobs pause imports\n   ```\n2. Check the import status:\n   ```sh\n   jobs status\n   ```\n   Expected output: `imports: paused`.\n3. Wait for the on-call engineer to confirm database recovery before proceeding.\n4. After confirmation, resume imports:\n   ```sh\n   jobs resume imports\n   ```",
+      "docs-decision": "# Offline desktop cache storage\n\nUse SQLite for the offline desktop cache. It ships with the supported platforms and supports transactions.\n\nMultiple application instances must not write to the cache concurrently.",
+      "docs-comment": "// Include locale in the cache key because translated names differ between locales.",
+      "docs-edit": "BatchBox queues file uploads and retries failed uploads up to three times. Files larger than 20 MB are rejected."
+    }
+  }
+]

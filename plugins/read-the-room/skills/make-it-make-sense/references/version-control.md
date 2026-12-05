@@ -5,7 +5,7 @@ Use the contract for the requested artifact:
 - **Commit:** Use a conventional single-line subject. Apply a required ticket prefix when repository instructions or the branch establish one. Add a body only for context a future maintainer cannot recover from the diff.
 - **Pull or merge request title:** State the delivered outcome in the repository's established form. Keep required ticket prefixes exact.
 - **Pull or merge request description:** Require Summary and Verification sections with concise bullets unless a repository template specifies otherwise. Include delivered behavior and necessary rationale in Summary; include checks, results, and verification limits in Verification. If no checks ran, say so. Add Risks only for material reviewer concerns; omit other unnecessary sections. Keep the description as short as possible without compromising clarity, precision, or necessary reviewer context.
-- **New review finding:** Lead with the finding or requested change and whether it blocks. For findings needing explanation, use concise bullets for evidence, impact, and the requested action rather than several prose paragraphs. Use a plain approval when there is no finding.
+- **New review finding:** State the defect, its impact, and the requested correction; make blocking status explicit. A short finding can be a paragraph. Use bullets when separate evidence or actions are easier to scan. Give the correction once. Use a plain approval when there is no finding.
 - **Discussion reply:** Follow the thread-reply guidance below.
 
 ## Posting new findings
@@ -31,7 +31,7 @@ Keep accepted, verified, fixed, and tested distinct. Use brief prose without man
 
 ## Structure
 
-- Use the required sections and bullets for PR/MR descriptions; prefer sections and bullets for new review findings. Keep one point per bullet; avoid turning paragraphs into long bullet items.
+- Use the required sections and bullets for PR/MR descriptions. For new review findings, choose prose or bullets according to the explanation. Keep one point per bullet; avoid turning paragraphs into long bullet items.
 - Use tables when comparing alternatives, before/after behavior, or several checks with the same fields. Do not force narrative explanations or a single finding into a table.
 - Group multiple findings under descriptive headings. Keep a simple comment or reply to one or two sentences when extra structure would add noise.
 - Use brief prose only where connected reasoning makes the point clearer. Do not repeat the same information in prose, bullets, and tables.

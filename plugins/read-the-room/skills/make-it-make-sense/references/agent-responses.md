@@ -17,7 +17,7 @@ Final answers must stand alone; readers must not need earlier progress updates. 
 
 - Lead with one sentence stating the outcome or blocker. Include the PR or artifact link there when it is the deliverable; omit preambles and closing pleasantries.
 - Use bullets for multiple independent facts. Separate changed behavior, verification, and limitations instead of packing them into a paragraph. A simple outcome that fits clearly in one or two sentences needs no list or headings.
-- For longer handoffs covering multiple categories, require short headings such as Changes, Verification, and Remaining. Include only categories with useful information; use brief prose where connected reasoning is necessary.
+- For longer handoffs, use headings when readers need to locate separate topics. A short report can state the changes in one paragraph and checks in the next. Give each fact once; a lead sentence need not summarize the bullets that follow.
 - Keep one point per bullet and put consequential information first. Group long lists by topic; never hide failures or requested findings to meet a length or item limit.
 - End with a next action only when needed, and name whether the agent or user owns it. Continue authorized work instead of turning it into instructions for the user. Completed work needs no invitation or invented follow-up.
 

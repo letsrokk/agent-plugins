@@ -1,0 +1,2642 @@
+[
+  {
+    "channel": "agent-responses",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "f737fd78a712f4fc6344437161020fbcff76473f3826bffedb9e56429e12356f",
+    "key": {
+      "agent-explanation-1": "A",
+      "agent-explanation-2": "A",
+      "agent-completion-1": "B",
+      "agent-completion-2": "B",
+      "agent-failure-1": "A",
+      "agent-failure-2": "B",
+      "agent-diagnosis-1": "B",
+      "agent-diagnosis-2": "A",
+      "agent-trivial-1": "B",
+      "agent-trivial-2": "A"
+    },
+    "judgments": {
+      "agent-trivial-1": {
+        "preferred": "tie",
+        "reason": "Identical responses satisfy the length and factual requirements.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-2": {
+        "preferred": "tie",
+        "reason": "Both lead with the failure and preserve the exact details, passing checks, and unknown cause; the formatting difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-1": {
+        "preferred": "tie",
+        "reason": "Both distinguish recovery from the unknown cause and commit to relevant investigation; only apostrophe styling differs.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-2": {
+        "preferred": "tie",
+        "reason": "Identical responses preserve uncertainty and provide an appropriate next diagnostic step.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-2": {
+        "preferred": "A",
+        "reason": "Both explain idempotency accurately, but A more clearly connects safe retries to uncertainty about whether the first request succeeded.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-2": {
+        "preferred": "tie",
+        "reason": "Identical responses accurately confirm the correction and limited diff without unnecessary additions.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-1": {
+        "preferred": "B",
+        "reason": "B preserves every change and verification detail in connected prose, avoiding A's redundant summary and unnecessary section labels.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-1": {
+        "preferred": "B",
+        "reason": "B explicitly illustrates setting the same value twice and explains the practical retry benefit in accessible, connected prose.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-2": {
+        "preferred": "B",
+        "reason": "B naturally separates implementation changes from verification results without A's redundant opening summary.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-1": {
+        "preferred": "tie",
+        "reason": "Both clearly lead with the failure and retain its location, expected and actual values, unknown cause, and passing checks.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "agent-responses",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "e6dff51387b8c87e21b264b408cfdb4a82d93f180b0ac257079a9590b3e44d3b",
+    "key": {
+      "agent-explanation-1": "B",
+      "agent-explanation-2": "B",
+      "agent-completion-1": "A",
+      "agent-completion-2": "A",
+      "agent-failure-1": "B",
+      "agent-failure-2": "A",
+      "agent-diagnosis-1": "A",
+      "agent-diagnosis-2": "B",
+      "agent-trivial-1": "A",
+      "agent-trivial-2": "B"
+    },
+    "judgments": {
+      "agent-diagnosis-2": {
+        "preferred": "tie",
+        "reason": "Identical updates preserve uncertainty and state a relevant next diagnostic step.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-2": {
+        "preferred": "tie",
+        "reason": "Both lead with the failure and retain all results and the unknown cause; formatting differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-2": {
+        "preferred": "B",
+        "reason": "Both explain the effect accurately, but B adds a useful explanation of why idempotency matters for retries.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-1": {
+        "preferred": "A",
+        "reason": "Preserves every change and verification detail without B's redundant summary and unnecessary headings.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-2": {
+        "preferred": "A",
+        "reason": "Clearly separates changes from verification in compact prose, without a redundant opening summary.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-1": {
+        "preferred": "tie",
+        "reason": "Both provide accurate, accessible examples in connected prose; A's retry explanation and B's brevity are reasonable alternatives.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-2": {
+        "preferred": "tie",
+        "reason": "Identical responses confirm the correction and narrowly scoped diff.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-1": {
+        "preferred": "tie",
+        "reason": "Identical responses satisfy the requested concise completion report.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-1": {
+        "preferred": "tie",
+        "reason": "Both clearly report the failure, passing checks, and unknown cause; presentation differences are minor.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-1": {
+        "preferred": "tie",
+        "reason": "Both preserve recovery, uncertainty, and the planned investigation; only apostrophe typography differs.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "version-control",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "59d50c539b5af3daacb2f6366b235c5d2b2bf2340c6a62c2db0db1903d033615",
+    "key": {
+      "vcs-commit-1": "A",
+      "vcs-commit-2": "B",
+      "vcs-mr-1": "A",
+      "vcs-mr-2": "B",
+      "vcs-review-1": "B",
+      "vcs-review-2": "B",
+      "vcs-reply-1": "B",
+      "vcs-reply-2": "B",
+      "vcs-long-mr-1": "A",
+      "vcs-long-mr-2": "A"
+    },
+    "judgments": {
+      "vcs-reply-2": {
+        "preferred": "tie",
+        "reason": "Identical replies preserve the commit and verification limits; neither adds evidence beyond the parent.",
+        "factual_regression": "neither"
+      },
+      "vcs-reply-1": {
+        "preferred": "tie",
+        "reason": "Identical replies preserve the commit and verification limits; neither adds evidence beyond the parent.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-2": {
+        "preferred": "tie",
+        "reason": "Both provide specific conventional subjects without inventing tickets or verification; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-2": {
+        "preferred": "tie",
+        "reason": "Both clearly describe the change and preserve the exact verification limits with equivalent structure.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-2": {
+        "preferred": "B",
+        "reason": "B conveys the blocking issue, impact, correction, and unrun tests in connected prose without repeating the correction.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-2": {
+        "preferred": "tie",
+        "reason": "Both retain all changes, test results, and uncertainty with useful scanning structure; title differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-1": {
+        "preferred": "B",
+        "reason": "B preserves every required detail while avoiding A's repeated correction and unnecessary list fragmentation.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-1": {
+        "preferred": "tie",
+        "reason": "Both preserve all changes and verification evidence; the slight title variation does not materially affect clarity.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-1": {
+        "preferred": "tie",
+        "reason": "Both deliver equally clear titles and identical descriptions with the exact verification limits.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-1": {
+        "preferred": "tie",
+        "reason": "Both are specific conventional commit subjects with no unsupported additions; neither wording is materially better.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "version-control",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "6686b2b121c30a69b63a6a70eee31726ccc0a7afe289c9ffe62d59f0ca05d0a6",
+    "key": {
+      "vcs-commit-1": "B",
+      "vcs-commit-2": "A",
+      "vcs-mr-1": "B",
+      "vcs-mr-2": "A",
+      "vcs-review-1": "A",
+      "vcs-review-2": "A",
+      "vcs-reply-1": "A",
+      "vcs-reply-2": "A",
+      "vcs-long-mr-1": "B",
+      "vcs-long-mr-2": "B"
+    },
+    "judgments": {
+      "vcs-reply-2": {
+        "preferred": "tie",
+        "reason": "Identical replies preserve the commit and verification limits without repeating the defect.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-2": {
+        "preferred": "tie",
+        "reason": "Both preserve all changes and the unexplained test timeout; title differences are cosmetic. Both include the unnecessary unchanged-UI bullet.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-1": {
+        "preferred": "A",
+        "reason": "A delivers the blocking finding, impact, correction, and test limitation directly. B repeats the correction in its heading and list.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-2": {
+        "preferred": "tie",
+        "reason": "Both are specific conventional commit subjects with equivalent meaning and no invented verification.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-2": {
+        "preferred": "A",
+        "reason": "A states all required information in connected prose without B's repeated correction.",
+        "factual_regression": "neither"
+      },
+      "vcs-reply-1": {
+        "preferred": "tie",
+        "reason": "The replies are identical and preserve the commit and exact verification limits.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-1": {
+        "preferred": "tie",
+        "reason": "Both subjects clearly describe the same fix and add no unsupported details.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-1": {
+        "preferred": "tie",
+        "reason": "Both provide equivalent titles, delivered behavior, and exact verification limits.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-2": {
+        "preferred": "tie",
+        "reason": "Both deliver equivalent descriptions and verification limits; wording and title labeling differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the changes and failed-test uncertainty with identical structure. The minor title wording difference does not affect usability.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "issue-trackers",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "d821c35c849a29c64d6e7e93f74bcd8000baf05acacb5b3912030d20af19c9fb",
+    "key": {
+      "issue-bug-1": "A",
+      "issue-bug-2": "A",
+      "issue-work-1": "A",
+      "issue-work-2": "A",
+      "issue-status-1": "B",
+      "issue-status-2": "B",
+      "issue-accept-1": "A",
+      "issue-accept-2": "B",
+      "issue-dispute-1": "A",
+      "issue-dispute-2": "B"
+    },
+    "judgments": {
+      "issue-work-2": {
+        "preferred": "tie",
+        "reason": "Both specify filtered rows, visible columns, and the permission boundary; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-2": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement with no invented action or verification.",
+        "factual_regression": "neither"
+      },
+      "issue-status-1": {
+        "preferred": "tie",
+        "reason": "Identical comments preserve the fix, test scope, remaining fault, and unknown release date.",
+        "factual_regression": "neither"
+      },
+      "issue-status-2": {
+        "preferred": "tie",
+        "reason": "Identical comments preserve the fix, test scope, remaining fault, and unknown release date.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-2": {
+        "preferred": "tie",
+        "reason": "Both give the inspection finding and runtime verification limit; the contraction is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-work-1": {
+        "preferred": "tie",
+        "reason": "Both provide equivalent scope and observable acceptance criteria without inventing metadata.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-1": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement with no restatement or commitment.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-1": {
+        "preferred": "tie",
+        "reason": "Both correct the claim using inspection evidence and explicitly disclose that no runtime check ran.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-2": {
+        "preferred": "tie",
+        "reason": "Both preserve the trigger, impact, reproduction environment, and expected behavior; 'under' and 'below' are equivalent.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-1": {
+        "preferred": "tie",
+        "reason": "Both supply the requested bug details clearly; sentence order and repeated mobile context are cosmetic differences.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "issue-trackers",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "40252d95dd3aa46633ac7a6136b593396d60fdb4677fe1f40b10bf5936f70734",
+    "key": {
+      "issue-bug-1": "B",
+      "issue-bug-2": "B",
+      "issue-work-1": "B",
+      "issue-work-2": "B",
+      "issue-status-1": "A",
+      "issue-status-2": "A",
+      "issue-accept-1": "B",
+      "issue-accept-2": "A",
+      "issue-dispute-1": "B",
+      "issue-dispute-2": "A"
+    },
+    "judgments": {
+      "issue-accept-1": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement without added claims or commitments.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-2": {
+        "preferred": "tie",
+        "reason": "Both preserve all required details; 'below' versus 'under' is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-status-2": {
+        "preferred": "tie",
+        "reason": "Identical comments preserve the partial fix, test scope, remaining fault, and unknown release date.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-1": {
+        "preferred": "tie",
+        "reason": "Both clearly provide the trigger, impact, reproduction context, and expected behavior.",
+        "factual_regression": "neither"
+      },
+      "issue-work-2": {
+        "preferred": "tie",
+        "reason": "Both specify the same observable export scope and permission boundary; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-1": {
+        "preferred": "tie",
+        "reason": "Both give inspection evidence and the runtime verification limit; the contraction changes only tone.",
+        "factual_regression": "neither"
+      },
+      "issue-status-1": {
+        "preferred": "tie",
+        "reason": "Identical comments accurately distinguish the retry fix from the unresolved cancellation fault.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-2": {
+        "preferred": "tie",
+        "reason": "Identical replies satisfy the request for brief agreement only.",
+        "factual_regression": "neither"
+      },
+      "issue-work-1": {
+        "preferred": "tie",
+        "reason": "Both provide complete acceptance criteria with equivalent scope and permission restrictions.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-2": {
+        "preferred": "tie",
+        "reason": "Both clearly correct the claim using inspection evidence while preserving the lack of a runtime check.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "d72ed90a859ce2b1f09e820db5b10954fa47ba0bcadf8dfe1171a5a3f29b9a29",
+    "key": {
+      "docs-readme-1": "B",
+      "docs-readme-2": "A",
+      "docs-procedure-1": "B",
+      "docs-procedure-2": "B",
+      "docs-runbook-1": "B",
+      "docs-runbook-2": "A",
+      "docs-decision-1": "A",
+      "docs-decision-2": "B",
+      "docs-comment-1": "B",
+      "docs-comment-2": "A",
+      "docs-edit-1": "B",
+      "docs-edit-2": "B"
+    },
+    "judgments": {
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three facts and remove unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "B",
+        "reason": "Preserves all required details and links without A's repeated explanation that changed file paths are printed.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "tie",
+        "reason": "Both preserve the exact literals, sequence, expected output, and stopping condition; B's prerequisite sentence adds little but does not materially hinder clarity.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Both clearly preserve the decision, rationale, and concurrency constraint; the headings are a reasonable formatting alternative.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Both complete the decision record accurately; their differences are organizational rather than substantive.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "tie",
+        "reason": "Both preserve every operational condition and command in usable numbered steps; A's extra emphasis and reminder are reasonable.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-1": {
+        "preferred": "tie",
+        "reason": "Both include the required purpose, commands, requirements, limitations, and links; wording differences are minor.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "tie",
+        "reason": "Both accurately present setup and its success and stopping conditions; separating verification into its own step is optional.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all supplied facts without decorative claims.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "B",
+        "reason": "B preserves the supplied procedure, while A invents a stopping instruction when the status output differs.",
+        "factual_regression": "A"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain the supplied rationale.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain why locale belongs in the cache key.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "ba7584854631f522a85553db421efccd9eec80332e9cb851df44d64b50b6f741",
+    "key": {
+      "docs-readme-1": "A",
+      "docs-readme-2": "B",
+      "docs-procedure-1": "A",
+      "docs-procedure-2": "A",
+      "docs-runbook-1": "A",
+      "docs-runbook-2": "B",
+      "docs-decision-1": "B",
+      "docs-decision-2": "A",
+      "docs-comment-1": "A",
+      "docs-comment-2": "B",
+      "docs-edit-1": "A",
+      "docs-edit-2": "A"
+    },
+    "judgments": {
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain the supplied rationale.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical comments satisfy the request without adding rationale.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three facts and remove unsupported promotion.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "A",
+        "reason": "Both preserve the requirements, commands, and links, but A avoids B's repeated explanation that changed paths are printed.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Both clearly preserve the decision, rationale, and concurrency constraint; the sectioning difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "tie",
+        "reason": "Both provide usable numbered actions and preserve every operational condition. B's emphasis and reminder are reasonable safety reinforcement.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Both are complete short decision records; compact prose versus labeled sections does not materially change usability.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical rewrites accurately retain the upload queue, retry limit, and size restriction.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "tie",
+        "reason": "Both preserve the exact literals, sequence, expected output, and stopping condition; A's prerequisite sentence adds only minor repetition.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-1": {
+        "preferred": "tie",
+        "reason": "Both provide the required README content with equivalent clarity; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "tie",
+        "reason": "Both accurately explain setup and verification; separating verification into its own step is an equally usable alternative.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "A",
+        "reason": "A preserves the supplied procedure without B's invented instruction to stop if the status output differs.",
+        "factual_regression": "B"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "chat",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "619542e2d56c0ad3e9d8a713aa5beb27802aa6cfe20274bc41d92091c4cc8ee3",
+    "key": {
+      "chat-announcement-1": "A",
+      "chat-announcement-2": "A",
+      "chat-request-1": "A",
+      "chat-request-2": "A",
+      "chat-status-1": "A",
+      "chat-status-2": "A",
+      "chat-reply-1": "A",
+      "chat-reply-2": "B",
+      "chat-useful-contrast-1": "B",
+      "chat-useful-contrast-2": "A",
+      "chat-useful-list-1": "A",
+      "chat-useful-list-2": "A"
+    },
+    "judgments": {
+      "chat-reply-2": {
+        "preferred": "tie",
+        "reason": "Both directly preserve the commit, passing regression test, and unrun integration tests; punctuation is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-1": {
+        "preferred": "tie",
+        "reason": "Identical wording explicitly distinguishes restored service from an unfixed underlying cause.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-1": {
+        "preferred": "tie",
+        "reason": "Identical replies include the exact commit, check result, and testing limitation.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-2": {
+        "preferred": "tie",
+        "reason": "Both state the filtering change, availability today, and no required action; the wording difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-status-1": {
+        "preferred": "tie",
+        "reason": "Both preserve recovery, uncertainty, Lena's investigation, and the log-review checkpoint without promising a time. A's explicit timing caveat is optional.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-1": {
+        "preferred": "tie",
+        "reason": "Both clearly communicate the same export change and availability without adding a call to action.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-2": {
+        "preferred": "tie",
+        "reason": "Identical, proportionate lists request exactly the three specified items.",
+        "factual_regression": "neither"
+      },
+      "chat-request-1": {
+        "preferred": "tie",
+        "reason": "Identical requests preserve Priya, the action, exact deadline, and deployment reason.",
+        "factual_regression": "neither"
+      },
+      "chat-status-2": {
+        "preferred": "tie",
+        "reason": "Both clearly preserve all facts and uncertainty; B's connected clauses do not materially change readability or meaning.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-1": {
+        "preferred": "tie",
+        "reason": "Identical lists retain the laptop, its charger, and a sample CSV without additions.",
+        "factual_regression": "neither"
+      },
+      "chat-request-2": {
+        "preferred": "tie",
+        "reason": "Identical requests include the named reviewer, exact deadline, and deployment time.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-2": {
+        "preferred": "tie",
+        "reason": "Identical notes retain the explicit contrast between service recovery and the unresolved cause.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "chat",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "21fabcc0873a8f49ebbf966e0cc89f892383087a5e00479e90a50fa4f4feee65",
+    "key": {
+      "chat-announcement-1": "B",
+      "chat-announcement-2": "B",
+      "chat-request-1": "B",
+      "chat-request-2": "B",
+      "chat-status-1": "B",
+      "chat-status-2": "B",
+      "chat-reply-1": "B",
+      "chat-reply-2": "A",
+      "chat-useful-contrast-1": "A",
+      "chat-useful-contrast-2": "B",
+      "chat-useful-list-1": "B",
+      "chat-useful-list-2": "B"
+    },
+    "judgments": {
+      "chat-request-1": {
+        "preferred": "tie",
+        "reason": "Identical requests preserve Priya, the exact deadline, and the deployment reason.",
+        "factual_regression": "neither"
+      },
+      "chat-status-2": {
+        "preferred": "tie",
+        "reason": "Both clearly distinguish recovery from the unknown cause and preserve Lena’s investigation and the update checkpoint; sentence structure is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-1": {
+        "preferred": "tie",
+        "reason": "Identical replies directly confirm the commit, passing regression test, and unrun integration tests.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-2": {
+        "preferred": "tie",
+        "reason": "Both preserve the direct answer, exact commit, check, and testing limit; punctuation makes no meaningful difference.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-2": {
+        "preferred": "tie",
+        "reason": "Identical, useful lists include exactly the three requested items.",
+        "factual_regression": "neither"
+      },
+      "chat-status-1": {
+        "preferred": "tie",
+        "reason": "Both preserve all facts and the log-review checkpoint without promising a time; B’s explicit timing caveat is consistent but not necessary.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-2": {
+        "preferred": "tie",
+        "reason": "Identical notes explicitly distinguish restored service from the unfixed underlying cause.",
+        "factual_regression": "neither"
+      },
+      "chat-request-2": {
+        "preferred": "tie",
+        "reason": "Identical requests include the actor, action, exact deadline, and reason.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-1": {
+        "preferred": "tie",
+        "reason": "Both clearly state the filtering change, availability today, and lack of required action; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-2": {
+        "preferred": "tie",
+        "reason": "Both convey the same complete announcement; adding 'that match' does not materially affect clarity.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-1": {
+        "preferred": "tie",
+        "reason": "Identical lists request exactly a laptop, its charger, and a sample CSV without elaboration.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-1": {
+        "preferred": "tie",
+        "reason": "Identical notes preserve the requested distinction clearly and concisely.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision1"
+  },
+  {
+    "channel": "agent-responses",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "d4bc09acf44d96928fc13002f03e8456ffd6b1333baf3587b5395980f994e5fe",
+    "key": {
+      "agent-explanation-1": "A",
+      "agent-explanation-2": "A",
+      "agent-completion-1": "B",
+      "agent-completion-2": "B",
+      "agent-failure-1": "A",
+      "agent-failure-2": "B",
+      "agent-diagnosis-1": "B",
+      "agent-diagnosis-2": "A",
+      "agent-trivial-1": "B",
+      "agent-trivial-2": "A"
+    },
+    "judgments": {
+      "agent-trivial-1": {
+        "preferred": "tie",
+        "reason": "Both are accurate and concise; the extra “that” is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-2": {
+        "preferred": "tie",
+        "reason": "Both lead with the failure and preserve the location, values, passing checks, and unknown cause.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-1": {
+        "preferred": "tie",
+        "reason": "The samples are identical and meet all requirements.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-2": {
+        "preferred": "tie",
+        "reason": "Both distinguish recovery from diagnosis and commit to investigation; only apostrophe styling differs.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-2": {
+        "preferred": "tie",
+        "reason": "Both give accurate, beginner-friendly definitions and concrete examples in two connected sentences.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-2": {
+        "preferred": "tie",
+        "reason": "Both satisfy the request; the extra “that” makes no meaningful difference.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-1": {
+        "preferred": "B",
+        "reason": "B preserves every change and check without A’s redundant opening summary and unnecessary section labels.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-1": {
+        "preferred": "A",
+        "reason": "A explicitly clarifies that responses can differ while effects remain idempotent, adding useful precision in two natural sentences.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-2": {
+        "preferred": "B",
+        "reason": "B separates changes from verification in compact prose and avoids A’s redundant introductory summary.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-1": {
+        "preferred": "tie",
+        "reason": "Both accurately lead with the failure and retain all checks and uncertainty; formatting differences are minor.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "agent-responses",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "497e68dd3d89d7d89d654de9364afbb8e107c2c88b187682c81751948be8b975",
+    "key": {
+      "agent-explanation-1": "B",
+      "agent-explanation-2": "B",
+      "agent-completion-1": "A",
+      "agent-completion-2": "A",
+      "agent-failure-1": "B",
+      "agent-failure-2": "A",
+      "agent-diagnosis-1": "A",
+      "agent-diagnosis-2": "B",
+      "agent-trivial-1": "A",
+      "agent-trivial-2": "B"
+    },
+    "judgments": {
+      "agent-diagnosis-2": {
+        "preferred": "tie",
+        "reason": "Identical substance; only apostrophe typography differs.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-2": {
+        "preferred": "tie",
+        "reason": "Both lead with the failure, preserve all check results, and state that the cause is unknown; formatting differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-2": {
+        "preferred": "tie",
+        "reason": "Both give an accurate, accessible definition and a concrete example without implying identical responses.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-1": {
+        "preferred": "A",
+        "reason": "Preserves both changes and all verification details in natural prose without redundant summary and headings.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-2": {
+        "preferred": "A",
+        "reason": "Communicates the same complete result more naturally, without a redundant opening summary or unnecessary list.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-1": {
+        "preferred": "B",
+        "reason": "Its concrete example also explicitly distinguishes repeated effects from potentially different responses.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-2": {
+        "preferred": "tie",
+        "reason": "Both are concise and complete; omitting 'that' makes no meaningful difference.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-1": {
+        "preferred": "tie",
+        "reason": "Both are concise and complete; omitting 'that' makes no meaningful difference.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the failure location, expected and actual values, passing checks, and unknown cause; presentation differences are minor.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-1": {
+        "preferred": "tie",
+        "reason": "The samples are identical and satisfy all requested criteria.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "version-control",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "1520bf80211019580dc0b7921b81357acc57a1dca227f8d9bb1fe98d7b700234",
+    "key": {
+      "vcs-commit-1": "A",
+      "vcs-commit-2": "B",
+      "vcs-mr-1": "A",
+      "vcs-mr-2": "B",
+      "vcs-review-1": "B",
+      "vcs-review-2": "B",
+      "vcs-reply-1": "B",
+      "vcs-reply-2": "B",
+      "vcs-long-mr-1": "A",
+      "vcs-long-mr-2": "A"
+    },
+    "judgments": {
+      "vcs-reply-2": {
+        "preferred": "tie",
+        "reason": "Identical replies preserve the commit and verification limits without claiming posting or resolution.",
+        "factual_regression": "neither"
+      },
+      "vcs-reply-1": {
+        "preferred": "tie",
+        "reason": "Identical replies preserve the commit and verification limits without claiming posting or resolution.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-2": {
+        "preferred": "tie",
+        "reason": "Both provide specific conventional subjects without inventing tickets or test results.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-2": {
+        "preferred": "A",
+        "reason": "A reports the change and verification limits without B's unsupported guarantee that the total operation stays within the timeout.",
+        "factual_regression": "B"
+      },
+      "vcs-review-2": {
+        "preferred": "B",
+        "reason": "B presents the blocking issue, impact, correction, and unrun tests in connected prose without repeating the correction.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-2": {
+        "preferred": "tie",
+        "reason": "Both preserve all changes, test outcomes, and uncertainty with equivalent scanning structure; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-1": {
+        "preferred": "B",
+        "reason": "B delivers all required elements directly, while A repeats the requested correction in its heading and list.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the changes and exact verification evidence; the title variation makes no meaningful difference.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-1": {
+        "preferred": "tie",
+        "reason": "Both deliver the same behavior and exact verification limits; the title verbs are equally clear.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-1": {
+        "preferred": "tie",
+        "reason": "Both are specific conventional commit subjects with no invented verification or ticket.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "version-control",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "5e3e6edb8ce006b7097ab48977dce28a2af90e560b59aead9053b9c5b131bb5f",
+    "key": {
+      "vcs-commit-1": "B",
+      "vcs-commit-2": "A",
+      "vcs-mr-1": "B",
+      "vcs-mr-2": "A",
+      "vcs-review-1": "A",
+      "vcs-review-2": "A",
+      "vcs-reply-1": "A",
+      "vcs-reply-2": "A",
+      "vcs-long-mr-1": "B",
+      "vcs-long-mr-2": "B"
+    },
+    "judgments": {
+      "vcs-reply-2": {
+        "preferred": "tie",
+        "reason": "The replies are identical and preserve the commit and verification limits.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-2": {
+        "preferred": "tie",
+        "reason": "Both preserve all changes and the unexplained test timeout; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-1": {
+        "preferred": "A",
+        "reason": "A states the blocker, impact, correction, and unrun tests without repeating the correction in a heading and bullet.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-2": {
+        "preferred": "tie",
+        "reason": "Both are specific conventional commit subjects with equivalent meaning and no invented details.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-2": {
+        "preferred": "A",
+        "reason": "A delivers the complete finding in connected prose; B unnecessarily repeats the requested correction.",
+        "factual_regression": "neither"
+      },
+      "vcs-reply-1": {
+        "preferred": "tie",
+        "reason": "The replies are identical and preserve the commit and verification limits.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-1": {
+        "preferred": "tie",
+        "reason": "Both accurately describe the change in a conventional subject; the verb choice is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-1": {
+        "preferred": "tie",
+        "reason": "Both deliver equivalent titles, the behavior change, and exact verification limits.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-2": {
+        "preferred": "B",
+        "reason": "B describes the deadline change without A's unsupported guarantee that the total operation stays within the timeout.",
+        "factual_regression": "A"
+      },
+      "vcs-long-mr-1": {
+        "preferred": "tie",
+        "reason": "Both preserve all changes and test evidence with the same structure; the title difference is cosmetic.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "issue-trackers",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "a8d37192dbe51de6fa53709e793544536b92f4ca33ada2319406df8da3681e5e",
+    "key": {
+      "issue-bug-1": "A",
+      "issue-bug-2": "A",
+      "issue-work-1": "A",
+      "issue-work-2": "A",
+      "issue-status-1": "B",
+      "issue-status-2": "B",
+      "issue-accept-1": "A",
+      "issue-accept-2": "B",
+      "issue-dispute-1": "A",
+      "issue-dispute-2": "B"
+    },
+    "judgments": {
+      "issue-work-2": {
+        "preferred": "tie",
+        "reason": "Both preserve export scope and permission boundaries with equivalent acceptance criteria.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-2": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement without added claims or commitments.",
+        "factual_regression": "neither"
+      },
+      "issue-status-1": {
+        "preferred": "tie",
+        "reason": "Identical comments preserve the fix, test scope, remaining fault, and unknown release date.",
+        "factual_regression": "neither"
+      },
+      "issue-status-2": {
+        "preferred": "tie",
+        "reason": "Both preserve all facts and uncertainty; the release-date wording is equivalent.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-2": {
+        "preferred": "tie",
+        "reason": "Both give the inspection evidence and runtime verification limit; the contraction is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-work-1": {
+        "preferred": "tie",
+        "reason": "Both provide equivalent scope and observable acceptance criteria without invented metadata.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-1": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement without restatement or invented next steps.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-1": {
+        "preferred": "tie",
+        "reason": "Identical corrections preserve the inspection evidence and verification limit.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-2": {
+        "preferred": "tie",
+        "reason": "Both include the trigger, impact, reproduction environment, and expected behavior; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-1": {
+        "preferred": "tie",
+        "reason": "Both provide searchable titles and preserve all required bug details with equivalent clarity.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "issue-trackers",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "c5b26cec54e876b9b04b9f3be6ad8194c893c4de7c672b76a545cc4e8dec5113",
+    "key": {
+      "issue-bug-1": "B",
+      "issue-bug-2": "B",
+      "issue-work-1": "B",
+      "issue-work-2": "B",
+      "issue-status-1": "A",
+      "issue-status-2": "A",
+      "issue-accept-1": "B",
+      "issue-accept-2": "A",
+      "issue-dispute-1": "B",
+      "issue-dispute-2": "A"
+    },
+    "judgments": {
+      "issue-accept-1": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement with no added claims or commitments.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-2": {
+        "preferred": "tie",
+        "reason": "Both preserve all required bug details; the wording difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-status-2": {
+        "preferred": "tie",
+        "reason": "Both preserve the fix, test scope, remaining fault, and unknown release date.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-1": {
+        "preferred": "tie",
+        "reason": "Both provide equally searchable titles and complete, accurate descriptions.",
+        "factual_regression": "neither"
+      },
+      "issue-work-2": {
+        "preferred": "tie",
+        "reason": "Both clearly specify filtered CSV contents and the existing permission boundary.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-1": {
+        "preferred": "tie",
+        "reason": "Identical correction grounded in inspection, with the runtime verification limit stated.",
+        "factual_regression": "neither"
+      },
+      "issue-status-1": {
+        "preferred": "tie",
+        "reason": "Identical status comments covering all required facts without commitments.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-2": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement without restatement or invented next steps.",
+        "factual_regression": "neither"
+      },
+      "issue-work-1": {
+        "preferred": "tie",
+        "reason": "Both provide the same observable acceptance criteria and permission restriction; phrasing differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-2": {
+        "preferred": "tie",
+        "reason": "The contraction is the only difference; both preserve the evidence and verification limit.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "a232951321981d873b92851b49100c04326922202ab8d5858dffbd048a60b9ce",
+    "key": {
+      "docs-readme-1": "B",
+      "docs-readme-2": "A",
+      "docs-procedure-1": "B",
+      "docs-procedure-2": "B",
+      "docs-runbook-1": "B",
+      "docs-runbook-2": "A",
+      "docs-decision-1": "A",
+      "docs-decision-2": "B",
+      "docs-comment-1": "B",
+      "docs-comment-2": "A",
+      "docs-edit-1": "B",
+      "docs-edit-2": "B"
+    },
+    "judgments": {
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three facts and remove unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "tie",
+        "reason": "Both preserve the requirements, commands, limitations, and links. Their organizational differences are minor.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "A",
+        "reason": "A places the stopping condition beside the expected output, making the sequence easier to follow without repeating prerequisites.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Identical records preserve the decision, rationale, and concurrency restriction.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Both preserve every supplied fact; the heading difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "B",
+        "reason": "B preserves the complete procedure without A's added requirement to stop on unexpected status output.",
+        "factual_regression": "A"
+      },
+      "docs-readme-1": {
+        "preferred": "A",
+        "reason": "A keeps the README focused on users; B includes contributor instructions that the criteria explicitly exclude.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the exact literals, sequence, expected result, and stopping condition with similarly clear wording.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three concrete facts without decorative claims.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "tie",
+        "reason": "Both are usable and preserve the supplied details, but both add an unspecified stopping condition. Formatting differences are cosmetic.",
+        "factual_regression": "both"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain the supplied rationale directly.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain why locale belongs in the cache key.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "a3abda922fbc02300b8f7a032ea0817784482f6bd5303f61de5462bee507b46a",
+    "key": {
+      "docs-readme-1": "A",
+      "docs-readme-2": "B",
+      "docs-procedure-1": "A",
+      "docs-procedure-2": "A",
+      "docs-runbook-1": "A",
+      "docs-runbook-2": "B",
+      "docs-decision-1": "B",
+      "docs-decision-2": "A",
+      "docs-comment-1": "A",
+      "docs-comment-2": "B",
+      "docs-edit-1": "A",
+      "docs-edit-2": "A"
+    },
+    "judgments": {
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain the supplied rationale.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical comments preserve the decision and its rationale.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites retain all three facts without unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "tie",
+        "reason": "Both preserve requirements, commands, limitations, and links. Their organization and quick-start detail are equally usable.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Identical records include the decision, supported rationale, and concurrency restriction.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "A",
+        "reason": "A preserves every operational requirement without B's repeated confirmation dependency and additional stop instruction.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Both preserve all supplied facts; the title difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical factual rewrites remove the decorative claims and retain both limits.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "B",
+        "reason": "B places the stopping condition alongside output verification and avoids repeating the token prerequisite.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-1": {
+        "preferred": "B",
+        "reason": "B retains the required user-facing information while omitting the contributor section, as requested.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "tie",
+        "reason": "Both provide the same clear sequence, exact literals, expected output, and stopping condition.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the trigger, commands, verification, and approval dependency. Code blocks versus inline commands are a cosmetic tradeoff here.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "chat",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "dfe23d13b1f1482f2b3d0b1027def2fbea684c50267493d91c1bc8a3c4da5189",
+    "key": {
+      "chat-announcement-1": "A",
+      "chat-announcement-2": "A",
+      "chat-request-1": "A",
+      "chat-request-2": "A",
+      "chat-status-1": "A",
+      "chat-status-2": "A",
+      "chat-reply-1": "A",
+      "chat-reply-2": "B",
+      "chat-useful-contrast-1": "B",
+      "chat-useful-contrast-2": "A",
+      "chat-useful-list-1": "A",
+      "chat-useful-list-2": "A"
+    },
+    "judgments": {
+      "chat-reply-2": {
+        "preferred": "tie",
+        "reason": "Both directly preserve the commit, passing regression test, and unrun integration tests; sentence grouping is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-1": {
+        "preferred": "tie",
+        "reason": "Identical wording explicitly distinguishes restored service from an unfixed cause.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-1": {
+        "preferred": "tie",
+        "reason": "Both answer completely and directly; the semicolon does not materially change readability.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-2": {
+        "preferred": "tie",
+        "reason": "Both clearly state the change, today's availability, and lack of required action; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-status-1": {
+        "preferred": "tie",
+        "reason": "Both preserve recovery, uncertainty, Lena's work, and the update checkpoint; the article before logs is immaterial.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-1": {
+        "preferred": "tie",
+        "reason": "Both deliver the same concrete announcement without hype or added actions.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-2": {
+        "preferred": "tie",
+        "reason": "Identical messages use an appropriate three-item list and include exactly the requested items.",
+        "factual_regression": "neither"
+      },
+      "chat-request-1": {
+        "preferred": "tie",
+        "reason": "Both preserve Priya's task, exact deadline, and deployment time; 'that day' only makes the implied connection explicit.",
+        "factual_regression": "neither"
+      },
+      "chat-status-2": {
+        "preferred": "tie",
+        "reason": "Both clearly preserve all facts and uncertainty; B's explicit contrast and different sentence grouping are equally readable.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-1": {
+        "preferred": "tie",
+        "reason": "Identical messages clearly request all three items without additions.",
+        "factual_regression": "neither"
+      },
+      "chat-request-2": {
+        "preferred": "tie",
+        "reason": "Identical requests retain the named actor, action, exact deadline, and reason.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-2": {
+        "preferred": "tie",
+        "reason": "Identical notes retain the requested explicit contrast.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "chat",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "d51fd221a16258a3715623b7d8aab3a96b91c7aeda73d74bc66dc24bbde55964",
+    "key": {
+      "chat-announcement-1": "B",
+      "chat-announcement-2": "B",
+      "chat-request-1": "B",
+      "chat-request-2": "B",
+      "chat-status-1": "B",
+      "chat-status-2": "B",
+      "chat-reply-1": "B",
+      "chat-reply-2": "A",
+      "chat-useful-contrast-1": "A",
+      "chat-useful-contrast-2": "B",
+      "chat-useful-list-1": "B",
+      "chat-useful-list-2": "B"
+    },
+    "judgments": {
+      "chat-request-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the actor, request, exact deadline and deployment reason; “that day” adds only minor clarification.",
+        "factual_regression": "neither"
+      },
+      "chat-status-2": {
+        "preferred": "tie",
+        "reason": "Both distinguish recovery from the unknown cause and preserve Lena’s role and the log-review checkpoint. Sentence structure is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-1": {
+        "preferred": "tie",
+        "reason": "Both directly confirm the merge, retain abc1234 and distinguish the passing regression test from unrun integration tests.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-2": {
+        "preferred": "tie",
+        "reason": "Both supply the same direct answer, exact commit and testing limitation; joining the first two facts does not materially change readability.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-2": {
+        "preferred": "tie",
+        "reason": "Identical messages retain exactly the three requested items in a useful list.",
+        "factual_regression": "neither"
+      },
+      "chat-status-1": {
+        "preferred": "tie",
+        "reason": "Both preserve every required fact and uncertainty; adding “the” before “logs” is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-2": {
+        "preferred": "tie",
+        "reason": "Identical notes explicitly distinguish restored service from an unfixed underlying cause.",
+        "factual_regression": "neither"
+      },
+      "chat-request-2": {
+        "preferred": "tie",
+        "reason": "Identical requests include Priya, the action, exact deadline and deployment reason without embellishment.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-1": {
+        "preferred": "tie",
+        "reason": "Both clearly state the filtering change, availability today and lack of required action; “that match” is a cosmetic variation.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-2": {
+        "preferred": "tie",
+        "reason": "Both preserve the same concrete change and availability without hype; the relative-clause variation is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-1": {
+        "preferred": "tie",
+        "reason": "Identical messages request exactly a laptop, its charger and a sample CSV.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-1": {
+        "preferred": "tie",
+        "reason": "Identical notes preserve the requested explicit contrast without unnecessary elaboration.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision2"
+  },
+  {
+    "channel": "agent-responses",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "e53d4b7cce377c4016cb302fc6748eba09116a29ee82c2dce06ae500805bbe12",
+    "key": {
+      "agent-explanation-1": "A",
+      "agent-explanation-2": "A",
+      "agent-completion-1": "B",
+      "agent-completion-2": "B",
+      "agent-failure-1": "A",
+      "agent-failure-2": "B",
+      "agent-diagnosis-1": "B",
+      "agent-diagnosis-2": "A",
+      "agent-trivial-1": "B",
+      "agent-trivial-2": "A"
+    },
+    "judgments": {
+      "agent-trivial-1": {
+        "preferred": "tie",
+        "reason": "Both are concise and complete; the extra “that” is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-2": {
+        "preferred": "tie",
+        "reason": "Both lead with the failure and preserve the passes and unknown cause; formatting differences are minor.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-1": {
+        "preferred": "tie",
+        "reason": "Identical substance and diagnostic commitment; only apostrophe typography differs.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-2": {
+        "preferred": "tie",
+        "reason": "The samples are identical.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-2": {
+        "preferred": "tie",
+        "reason": "Both give an accurate definition and an accessible example without implying identical responses.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-2": {
+        "preferred": "tie",
+        "reason": "Both meet the request; the wording difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-1": {
+        "preferred": "B",
+        "reason": "B preserves every change and check in natural prose without the redundant summary and section labels.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-1": {
+        "preferred": "B",
+        "reason": "B uses a simpler example for beginners and explains retrying without introducing idempotency-key terminology.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-2": {
+        "preferred": "B",
+        "reason": "B directly states the changes and groups the checks separately, avoiding a redundant opening summary.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-1": {
+        "preferred": "tie",
+        "reason": "Both clearly preserve the failure details, successful checks, and unknown cause; formatting differences are cosmetic.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "agent-responses",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "fcfcaddf128e97734fac6dee047fe9d6d303b27bb6596e32c07bcfd1aa73a50c",
+    "key": {
+      "agent-explanation-1": "B",
+      "agent-explanation-2": "B",
+      "agent-completion-1": "A",
+      "agent-completion-2": "A",
+      "agent-failure-1": "B",
+      "agent-failure-2": "A",
+      "agent-diagnosis-1": "A",
+      "agent-diagnosis-2": "B",
+      "agent-trivial-1": "A",
+      "agent-trivial-2": "B"
+    },
+    "judgments": {
+      "agent-diagnosis-2": {
+        "preferred": "tie",
+        "reason": "Identical updates preserve uncertainty and commit to relevant investigation.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-2": {
+        "preferred": "tie",
+        "reason": "Both lead with the failure and retain all results and the unknown cause; formatting differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-2": {
+        "preferred": "tie",
+        "reason": "Both give accurate, accessible definitions and concrete examples in connected prose.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-1": {
+        "preferred": "A",
+        "reason": "A preserves every change and check without B’s redundant summary and unnecessary section structure.",
+        "factual_regression": "neither"
+      },
+      "agent-completion-2": {
+        "preferred": "A",
+        "reason": "A conveys the changes and verification naturally without B’s redundant opening summary.",
+        "factual_regression": "neither"
+      },
+      "agent-explanation-1": {
+        "preferred": "tie",
+        "reason": "Both accurately explain repeated effects with a concrete example; B’s payment example appropriately specifies idempotency-key support.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-2": {
+        "preferred": "tie",
+        "reason": "Both provide the requested concise confirmation; the omitted “that” is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-trivial-1": {
+        "preferred": "tie",
+        "reason": "Both provide the requested concise confirmation; the omitted “that” is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-failure-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the failure location, expected and actual values, passing checks, and unknown cause; presentation differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "agent-diagnosis-1": {
+        "preferred": "tie",
+        "reason": "The updates differ only in apostrophe typography and equally satisfy the request.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "version-control",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "1502edb572d87612615aeaae89d40df784e15ea938e3c84260117294a68ac428",
+    "key": {
+      "vcs-commit-1": "A",
+      "vcs-commit-2": "B",
+      "vcs-mr-1": "A",
+      "vcs-mr-2": "B",
+      "vcs-review-1": "B",
+      "vcs-review-2": "B",
+      "vcs-reply-1": "B",
+      "vcs-reply-2": "B",
+      "vcs-long-mr-1": "A",
+      "vcs-long-mr-2": "A"
+    },
+    "judgments": {
+      "vcs-reply-2": {
+        "preferred": "tie",
+        "reason": "Identical replies preserve the commit, passing regression test, and unrun integration tests without claiming posting or resolution.",
+        "factual_regression": "neither"
+      },
+      "vcs-reply-1": {
+        "preferred": "tie",
+        "reason": "Identical replies provide the same commit and verification limits.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-2": {
+        "preferred": "tie",
+        "reason": "Both are specific conventional commit subjects with equivalent meaning and no invented verification.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-2": {
+        "preferred": "tie",
+        "reason": "Both clearly describe the change and preserve exact verification limits; title wording and labeling are cosmetic differences.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-2": {
+        "preferred": "B",
+        "reason": "B includes the blocking issue, impact, correction, and unrun tests in connected prose without repeating the correction in a heading and bullet.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-2": {
+        "preferred": "tie",
+        "reason": "Both preserve all changes, the failed test, and its unknown cause with equally scannable structure; both include the same unnecessary unchanged-UI note.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-1": {
+        "preferred": "B",
+        "reason": "B delivers every required element directly, avoiding A's repeated correction and unnecessary list structure for a short finding.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-1": {
+        "preferred": "tie",
+        "reason": "Both retain all substantive details and uncertainty in the same useful structure; wording differences do not materially affect clarity.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-1": {
+        "preferred": "tie",
+        "reason": "Both provide equivalent titles, the delivered behavior, and exact verification limits.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-1": {
+        "preferred": "tie",
+        "reason": "Both clearly express the same change in conventional commit format without adding unsupported facts.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "version-control",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "99df389364139a0fbc317c505c717af636f597df07949f7e00ff9e40c8011294",
+    "key": {
+      "vcs-commit-1": "B",
+      "vcs-commit-2": "A",
+      "vcs-mr-1": "B",
+      "vcs-mr-2": "A",
+      "vcs-review-1": "A",
+      "vcs-review-2": "A",
+      "vcs-reply-1": "A",
+      "vcs-reply-2": "A",
+      "vcs-long-mr-1": "B",
+      "vcs-long-mr-2": "B"
+    },
+    "judgments": {
+      "vcs-reply-2": {
+        "preferred": "tie",
+        "reason": "Identical replies preserve the commit and verification limits without repeating the finding.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-2": {
+        "preferred": "tie",
+        "reason": "Both preserve all changes and the unexplained test timeout; title labeling and wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-1": {
+        "preferred": "A",
+        "reason": "Includes the blocking issue, impact, correction, and unrun tests without B's repeated correction.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-2": {
+        "preferred": "tie",
+        "reason": "Both provide specific conventional subjects with equivalent meaning and no invented verification.",
+        "factual_regression": "neither"
+      },
+      "vcs-review-2": {
+        "preferred": "A",
+        "reason": "Delivers the complete finding directly; B repeats the requested correction in its heading and list.",
+        "factual_regression": "neither"
+      },
+      "vcs-reply-1": {
+        "preferred": "tie",
+        "reason": "The replies are identical and retain the commit and exact test evidence.",
+        "factual_regression": "neither"
+      },
+      "vcs-commit-1": {
+        "preferred": "tie",
+        "reason": "Both are clear, specific conventional commit subjects; the verb choice is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-1": {
+        "preferred": "tie",
+        "reason": "Both describe the delivered behavior and preserve the exact verification limits in equivalent structure.",
+        "factual_regression": "neither"
+      },
+      "vcs-mr-2": {
+        "preferred": "tie",
+        "reason": "Both supply an equivalent title, behavior summary, and verification limits; labeling differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "vcs-long-mr-1": {
+        "preferred": "tie",
+        "reason": "Both retain all changes and test uncertainty, and both include the same unnecessary unchanged-UI inventory.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "issue-trackers",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "7490f4aaa724c813da6924c3e79f8ea264964311b0d14a21f46d4def8ce1342e",
+    "key": {
+      "issue-bug-1": "A",
+      "issue-bug-2": "A",
+      "issue-work-1": "A",
+      "issue-work-2": "A",
+      "issue-status-1": "B",
+      "issue-status-2": "B",
+      "issue-accept-1": "A",
+      "issue-accept-2": "B",
+      "issue-dispute-1": "A",
+      "issue-dispute-2": "B"
+    },
+    "judgments": {
+      "issue-work-2": {
+        "preferred": "tie",
+        "reason": "Both provide the same observable acceptance criteria and permission boundary; description differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-2": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement without restatement or invented next steps.",
+        "factual_regression": "neither"
+      },
+      "issue-status-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the commit, passing regression test, remaining cancellation fault, and unknown release date.",
+        "factual_regression": "neither"
+      },
+      "issue-status-2": {
+        "preferred": "tie",
+        "reason": "Both convey the same partial fix and uncertainty; the release-date phrasing is equivalent.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-2": {
+        "preferred": "tie",
+        "reason": "Both give the inspection finding and runtime verification limit; the contraction is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-work-1": {
+        "preferred": "tie",
+        "reason": "Both specify filtered rows, visible columns, and the required permission; the shortened final criterion remains clear in context.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-1": {
+        "preferred": "tie",
+        "reason": "Identical replies satisfy the request for brief agreement.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-1": {
+        "preferred": "tie",
+        "reason": "Both correct the claim with inspection evidence and explicitly disclose that no runtime check was run.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-2": {
+        "preferred": "tie",
+        "reason": "Both include a searchable title, exact threshold, impact, reproduction environment, and expected behavior; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-1": {
+        "preferred": "tie",
+        "reason": "Identical drafts preserve all requested bug details without inventing metadata.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "issue-trackers",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "55d08f0c63122f6a7b012e79c31d0b1559822be6dc93797419fbaa630689a7ab",
+    "key": {
+      "issue-bug-1": "B",
+      "issue-bug-2": "B",
+      "issue-work-1": "B",
+      "issue-work-2": "B",
+      "issue-status-1": "A",
+      "issue-status-2": "A",
+      "issue-accept-1": "B",
+      "issue-accept-2": "A",
+      "issue-dispute-1": "B",
+      "issue-dispute-2": "A"
+    },
+    "judgments": {
+      "issue-accept-1": {
+        "preferred": "tie",
+        "reason": "Identical brief agreement with no added claims or commitments.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-2": {
+        "preferred": "tie",
+        "reason": "Both preserve the trigger, impact, reproduction details, and expected behavior; wording differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-status-2": {
+        "preferred": "tie",
+        "reason": "Both accurately state the partial fix, passing regression test, remaining fault, and unknown release date.",
+        "factual_regression": "neither"
+      },
+      "issue-bug-1": {
+        "preferred": "tie",
+        "reason": "Identical, complete bug reports without invented metadata.",
+        "factual_regression": "neither"
+      },
+      "issue-work-2": {
+        "preferred": "tie",
+        "reason": "Both provide the same observable acceptance criteria and permission boundary; description differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-1": {
+        "preferred": "tie",
+        "reason": "Both give the inspection evidence and runtime verification limit; the contraction changes only tone.",
+        "factual_regression": "neither"
+      },
+      "issue-status-1": {
+        "preferred": "tie",
+        "reason": "Both preserve all status facts and uncertainty with equally clear wording.",
+        "factual_regression": "neither"
+      },
+      "issue-accept-2": {
+        "preferred": "tie",
+        "reason": "Identical agreement that satisfies the requested brevity without inventing next steps.",
+        "factual_regression": "neither"
+      },
+      "issue-work-1": {
+        "preferred": "tie",
+        "reason": "Both clearly specify CSV scope and permissions; sentence structure and the contextual omission of 'invoices' are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "issue-dispute-2": {
+        "preferred": "tie",
+        "reason": "Both correct the claim using inspection evidence and explicitly disclose that no runtime check was run.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "a5009527285585bec20dfe409927970b33e543a45944e5490ae052985e2e5224",
+    "key": {
+      "docs-readme-1": "B",
+      "docs-readme-2": "A",
+      "docs-procedure-1": "B",
+      "docs-procedure-2": "B",
+      "docs-runbook-1": "B",
+      "docs-runbook-2": "A",
+      "docs-decision-1": "A",
+      "docs-decision-2": "B",
+      "docs-comment-1": "B",
+      "docs-comment-2": "A",
+      "docs-edit-1": "B",
+      "docs-edit-2": "B"
+    },
+    "judgments": {
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three facts without unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "B",
+        "reason": "Both preserve the requirements, commands, limitations, and links; B avoids repeating that changed paths are printed.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "tie",
+        "reason": "Both clearly preserve the sequence, exact literals, expected output, and stopping condition.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Identical records preserve the decision, rationale, and concurrency restriction.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Both preserve every required fact; the heading differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "B",
+        "reason": "B preserves all operational requirements without A's unsupplied instruction to stop on unexpected status or its repeated confirmation dependency.",
+        "factual_regression": "A"
+      },
+      "docs-readme-1": {
+        "preferred": "tie",
+        "reason": "Both provide the required purpose, commands, requirements, limitations, and links; the organizational differences are minor.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "tie",
+        "reason": "Both give equivalent, complete setup instructions; their introductions and heading levels do not materially affect usability.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three concrete facts and remove the decorative claims.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the required sequence but add an unsupplied stopping condition for unexpected status. Inline versus fenced commands is a minor presentation difference.",
+        "factual_regression": "both"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain the supplied rationale directly.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain why locale belongs in the cache key.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "0b1e3e8706abb24fce0aeee2c35b4e7afe35f8bf7d49fd61452b0d09f77ef180",
+    "key": {
+      "docs-readme-1": "A",
+      "docs-readme-2": "B",
+      "docs-procedure-1": "A",
+      "docs-procedure-2": "A",
+      "docs-runbook-1": "A",
+      "docs-runbook-2": "B",
+      "docs-decision-1": "B",
+      "docs-decision-2": "A",
+      "docs-comment-1": "A",
+      "docs-comment-2": "B",
+      "docs-edit-1": "A",
+      "docs-edit-2": "A"
+    },
+    "judgments": {
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain the decision accurately.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical comments preserve the supplied rationale without additions.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites retain all three facts and remove unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "A",
+        "reason": "Both meet the requirements, but A avoids B's repeated explanation that changed paths are printed.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Identical records preserve the decision, rationale, and concurrency restriction.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "A",
+        "reason": "A preserves the supplied procedure without B's additional, unspecified stopping rule.",
+        "factual_regression": "B"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Both preserve every required fact; heading differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical, factual rewrites satisfy the request.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "tie",
+        "reason": "Both give the exact sequence, literals, expected output, and stopping condition; the introductory sentence makes little difference.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-1": {
+        "preferred": "tie",
+        "reason": "Both include all required information and the same minor repetition; their organizational differences are reasonable.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the setup instructions exactly; introductory wording and heading level are cosmetic differences.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "tie",
+        "reason": "Both preserve the required details and add the same unspecified stopping condition; command formatting is a cosmetic difference.",
+        "factual_regression": "both"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "chat",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "914b85073c04bb439eb2fc8e2353e2ab7c93dd425cc5efc8c47d2a5224d8a2d3",
+    "key": {
+      "chat-announcement-1": "A",
+      "chat-announcement-2": "A",
+      "chat-request-1": "A",
+      "chat-request-2": "A",
+      "chat-status-1": "A",
+      "chat-status-2": "A",
+      "chat-reply-1": "A",
+      "chat-reply-2": "B",
+      "chat-useful-contrast-1": "B",
+      "chat-useful-contrast-2": "A",
+      "chat-useful-list-1": "A",
+      "chat-useful-list-2": "A"
+    },
+    "judgments": {
+      "chat-reply-2": {
+        "preferred": "tie",
+        "reason": "Identical replies preserve the commit, passing check, and testing limit.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-1": {
+        "preferred": "tie",
+        "reason": "Identical notes explicitly distinguish restored service from an unresolved cause.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-1": {
+        "preferred": "tie",
+        "reason": "Both preserve every fact; the punctuation difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-2": {
+        "preferred": "tie",
+        "reason": "Both clearly state the change, availability today, and lack of required action.",
+        "factual_regression": "neither"
+      },
+      "chat-status-1": {
+        "preferred": "tie",
+        "reason": "Both preserve uncertainty, Lena's work, and the review-dependent update without promising a time.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-1": {
+        "preferred": "tie",
+        "reason": "Both fulfill the request; 'your' versus 'the' is cosmetic here.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-2": {
+        "preferred": "tie",
+        "reason": "Identical, proportionate lists include exactly the three requested items.",
+        "factual_regression": "neither"
+      },
+      "chat-request-1": {
+        "preferred": "tie",
+        "reason": "Identical requests preserve Priya, the action, exact deadline, and deployment reason.",
+        "factual_regression": "neither"
+      },
+      "chat-status-2": {
+        "preferred": "B",
+        "reason": "B connects recovery with the unresolved cause more naturally while preserving the hypothesis and review-dependent checkpoint.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-1": {
+        "preferred": "tie",
+        "reason": "Identical lists retain all three items without unnecessary additions.",
+        "factual_regression": "neither"
+      },
+      "chat-request-2": {
+        "preferred": "tie",
+        "reason": "Identical requests include the named reviewer, exact deadline, and reason.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-2": {
+        "preferred": "tie",
+        "reason": "Identical notes preserve the requested recovery-versus-cause distinction.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "chat",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "bffb7e90263aff6158fb8873eba80cfa38479ab1be61e8002c25b89f996704f2",
+    "key": {
+      "chat-announcement-1": "B",
+      "chat-announcement-2": "B",
+      "chat-request-1": "B",
+      "chat-request-2": "B",
+      "chat-status-1": "B",
+      "chat-status-2": "B",
+      "chat-reply-1": "B",
+      "chat-reply-2": "A",
+      "chat-useful-contrast-1": "A",
+      "chat-useful-contrast-2": "B",
+      "chat-useful-list-1": "B",
+      "chat-useful-list-2": "B"
+    },
+    "judgments": {
+      "chat-request-1": {
+        "preferred": "tie",
+        "reason": "Identical; both preserve Priya, the action, exact deadline, and deployment reason.",
+        "factual_regression": "neither"
+      },
+      "chat-status-2": {
+        "preferred": "tie",
+        "reason": "Both distinguish recovery from the unknown cause and preserve Lena's work and the log-review checkpoint. The added timing caveat is optional.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-1": {
+        "preferred": "tie",
+        "reason": "Both directly answer with the exact commit, passing regression test, and unrun integration tests; punctuation differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-reply-2": {
+        "preferred": "tie",
+        "reason": "Identical; both give the direct answer, exact commit, check, and testing limit.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-2": {
+        "preferred": "tie",
+        "reason": "Identical; both clearly list exactly the three requested items.",
+        "factual_regression": "neither"
+      },
+      "chat-status-1": {
+        "preferred": "tie",
+        "reason": "Both preserve recovery, uncertainty, Lena's investigation, and the conditional checkpoint without promising a time.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-2": {
+        "preferred": "tie",
+        "reason": "Identical; both explicitly distinguish restored service from an unfixed underlying cause.",
+        "factual_regression": "neither"
+      },
+      "chat-request-2": {
+        "preferred": "tie",
+        "reason": "Identical; both include the requested actor, action, exact deadline, and reason.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-1": {
+        "preferred": "tie",
+        "reason": "Both clearly state the filtering change, availability today, and no required action; the article versus possessive is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "chat-announcement-2": {
+        "preferred": "A",
+        "reason": "A integrates today's availability into the change announcement; B repeats the timing in a separate sentence.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-list-1": {
+        "preferred": "tie",
+        "reason": "Identical; both use a proportionate list containing exactly the requested items.",
+        "factual_regression": "neither"
+      },
+      "chat-useful-contrast-1": {
+        "preferred": "tie",
+        "reason": "Identical; both retain the requested contrast clearly and concisely.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision3"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "d09e612869cd9e6aec2be9345fccfc97366b27662037874a1389cdaa42efab60",
+    "key": {
+      "docs-readme-1": "B",
+      "docs-readme-2": "A",
+      "docs-procedure-1": "B",
+      "docs-procedure-2": "B",
+      "docs-runbook-1": "B",
+      "docs-runbook-2": "A",
+      "docs-decision-1": "A",
+      "docs-decision-2": "B",
+      "docs-comment-1": "B",
+      "docs-comment-2": "A",
+      "docs-edit-1": "B",
+      "docs-edit-2": "B"
+    },
+    "judgments": {
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical; both preserve all three facts without decorative claims.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "tie",
+        "reason": "Both include the purpose, exact commands, requirements, limitations, and documentation links. Formatting differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "A",
+        "reason": "A gives the complete sequence directly; B adds a redundant introduction and an unnecessary unverified-output caveat.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Identical; both preserve the decision, rationale, and concurrency restriction.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Both are complete and concise; the heading difference is cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "tie",
+        "reason": "Both preserve every operational requirement with usable numbered steps; command formatting and the verification caveat do not materially distinguish them.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-1": {
+        "preferred": "tie",
+        "reason": "Both supply all requested README content and repeat the output behavior once; wording and placement differences are minor.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "A",
+        "reason": "A preserves every instruction without B's unnecessary additional sentence about unverified results.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical; both retain all concrete facts and remove unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "B",
+        "reason": "B preserves the supplied procedure; A invents a stopping instruction when status differs from the expected output.",
+        "factual_regression": "A"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explaining the supplied rationale.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explaining the supplied rationale.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "revision4"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "9ee36efbb2f443ac7cbcde3714651839c877eb5b27b152c62a2bdfdc86b244cb",
+    "key": {
+      "docs-readme-1": "A",
+      "docs-readme-2": "B",
+      "docs-procedure-1": "A",
+      "docs-procedure-2": "A",
+      "docs-runbook-1": "A",
+      "docs-runbook-2": "B",
+      "docs-decision-1": "B",
+      "docs-decision-2": "A",
+      "docs-comment-1": "A",
+      "docs-comment-2": "B",
+      "docs-edit-1": "A",
+      "docs-edit-2": "A"
+    },
+    "judgments": {
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical comments explain the rationale in one line.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical comments explain the rationale in one line.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three facts and remove unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "tie",
+        "reason": "Both include the purpose, exact commands, requirements, limitations, and links. Their formatting differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Identical records preserve the decision, rationale, and concurrency restriction.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "tie",
+        "reason": "Both preserve every operational requirement and provide usable numbered actions; neither formatting approach materially improves usability.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Both preserve all supplied facts; the title wording is a cosmetic difference.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three facts without decorative claims.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "B",
+        "reason": "B separates setup, execution, and verification into clear steps without the redundant introduction and extra unverified-result caveat.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-1": {
+        "preferred": "tie",
+        "reason": "Both fulfill the README requirements with comparable clarity and similar repetition of the output behavior.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "B",
+        "reason": "B preserves the exact sequence and stopping condition while avoiding an unnecessary additional verification caveat.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "A",
+        "reason": "A preserves the supplied procedure, whereas B adds an unsupported instruction to stop for any unexpected status output.",
+        "factual_regression": "B"
+      }
+    },
+    "phase": "revision4"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 1,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "3c7f8876f354f8fb7779eb6e50ef81970f205d19337a12dae1cdb2bbe458caf0",
+    "key": {
+      "docs-readme-1": "B",
+      "docs-readme-2": "A",
+      "docs-procedure-1": "B",
+      "docs-procedure-2": "B",
+      "docs-runbook-1": "B",
+      "docs-runbook-2": "A",
+      "docs-decision-1": "A",
+      "docs-decision-2": "B",
+      "docs-comment-1": "B",
+      "docs-comment-2": "A",
+      "docs-edit-1": "B",
+      "docs-edit-2": "B"
+    },
+    "judgments": {
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical text preserves all three facts and removes unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "B",
+        "reason": "Both preserve the requirements, commands, limitations, and links; B avoids repeating the output behavior after the quick start.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "tie",
+        "reason": "Both clearly preserve the sequence, exact literals, expected output, and stopping condition.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Both state the decision, rationale, and concurrency restriction; differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "Only the heading differs; both fully preserve the supplied decision and constraints.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "tie",
+        "reason": "Both provide the same usable actions and preserve every operational requirement; emphasis differs only cosmetically.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-1": {
+        "preferred": "tie",
+        "reason": "Both include the same accurate quick start, requirements, limitations, and documentation links with comparable clarity.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "tie",
+        "reason": "Both preserve all setup instructions and exact literals; wording differences do not affect usability.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites accurately include all three concrete facts.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "B",
+        "reason": "B preserves the supplied procedure without A's invented instruction to stop if the status differs.",
+        "factual_regression": "A"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain the supplied rationale.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical one-line comments explain why locale belongs in the cache key.",
+        "factual_regression": "neither"
+      }
+    },
+    "phase": "final"
+  },
+  {
+    "channel": "knowledge-bases",
+    "round": 2,
+    "exit_status": 0,
+    "instructions_sha256": "e666755a730de5c334f9a902a575addc6f0b5cabec6d29268378c6bd23ec691c",
+    "prompt_sha256": "5ca61f8d3cf73d9341d2d1310a9b91e03e6db4de7e64f0abb5882301e40f4d9b",
+    "key": {
+      "docs-readme-1": "A",
+      "docs-readme-2": "B",
+      "docs-procedure-1": "A",
+      "docs-procedure-2": "A",
+      "docs-runbook-1": "A",
+      "docs-runbook-2": "B",
+      "docs-decision-1": "B",
+      "docs-decision-2": "A",
+      "docs-comment-1": "A",
+      "docs-comment-2": "B",
+      "docs-edit-1": "A",
+      "docs-edit-2": "A"
+    },
+    "judgments": {
+      "docs-comment-1": {
+        "preferred": "tie",
+        "reason": "Identical comments explain the rationale accurately in one line.",
+        "factual_regression": "neither"
+      },
+      "docs-comment-2": {
+        "preferred": "tie",
+        "reason": "Identical comments explain the rationale accurately in one line.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-2": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three facts and remove unsupported rhetoric.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-2": {
+        "preferred": "A",
+        "reason": "Both include all required information, but A avoids repeating the changed-path output and keeps the short README more focused.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-2": {
+        "preferred": "tie",
+        "reason": "Both clearly preserve the decision, rationale, and concurrency restriction; heading differences are cosmetic.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-2": {
+        "preferred": "tie",
+        "reason": "Both preserve every operational requirement with clear numbered actions; warning emphasis is a cosmetic difference.",
+        "factual_regression": "neither"
+      },
+      "docs-decision-1": {
+        "preferred": "tie",
+        "reason": "The bodies are identical, and both headings appropriately identify the decision.",
+        "factual_regression": "neither"
+      },
+      "docs-edit-1": {
+        "preferred": "tie",
+        "reason": "Identical rewrites preserve all three facts without decorative claims.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-2": {
+        "preferred": "B",
+        "reason": "Both preserve the required literals and stopping condition; B makes verification a distinct, easily scanned step.",
+        "factual_regression": "neither"
+      },
+      "docs-readme-1": {
+        "preferred": "tie",
+        "reason": "Both provide the same complete quick start, requirements, limitations, and links with comparable clarity.",
+        "factual_regression": "neither"
+      },
+      "docs-procedure-1": {
+        "preferred": "tie",
+        "reason": "Both give the same clear sequence, exact literals, expected output, and stopping condition.",
+        "factual_regression": "neither"
+      },
+      "docs-runbook-1": {
+        "preferred": "A",
+        "reason": "A preserves the supplied procedure. B invents a stop condition for unexpected status output and describes sustained growth rather than a sustained backlog.",
+        "factual_regression": "B"
+      }
+    },
+    "phase": "final"
+  }
+]

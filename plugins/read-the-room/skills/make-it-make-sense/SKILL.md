@@ -49,6 +49,15 @@ Use William Zinsser's Clarity, Simplicity, Brevity, and Humanity from *On Writin
 
 ## Structure and revision
 
-Use prose for connected reasoning, bullets for parallel items, numbers for steps, and tables for comparisons. Let the channel guide refine structure. Avoid decorative formatting. Return only the transformed artifact for copy-ready requests.
+Use prose for connected reasoning, bullets for parallel items, numbers for steps, and tables for comparisons. Choose headings and emphasis to help readers find information; a short answer can be a paragraph. Follow requested formats and channel contracts. Return only the transformed artifact for copy-ready requests.
 
-Before sending, check the point, logical flow, necessary detail, natural voice, and evidence limits. Remove expendable material without losing meaning. For policy maintenance or source attribution, see [Sources and adaptations](references/sources.md); ordinary drafting needs no source lookup.
+### Concrete, natural wording
+
+- State the action, fact, or consequence directly: "Retries share the original deadline." Explain significance through a supported effect on the reader's task, rather than generic claims about importance, impact, or broader trends.
+- Prefer ordinary verbs such as "is", "has", and "uses" when they express the meaning. Repeat the same term for the same thing; choose synonyms for meaning, not variety.
+- Use contrasts to distinguish real alternatives or correct a misunderstanding. State a straightforward fact directly instead of framing it as "not just X, but Y". Let the facts determine how many examples or list items to include.
+- Attribute claims to identifiable sources and describe relationships precisely. Add interpretation only when evidence supports it; an ending such as "highlighting its importance" does not supply that evidence.
+- State uncertainty as the specific unknown and its consequence. "The cause is unknown" preserves a useful limit; a general reminder to be cautious adds little. Preserve warnings and verification limits that affect a decision or action.
+- Let sentence length, punctuation, and rhythm follow the meaning. Use familiar words without stock praise, ceremonial introductions, or closing offers. Words, em dashes, three-item lists, and other ordinary writing devices are not banned.
+
+Before sending, check the point, logical flow, necessary detail, natural voice, and evidence limits. Replace generic commentary with concrete information, and remove repeated summaries or scaffolding that adds no meaning. Describe the result rather than assuring readers how carefully you wrote it. For policy maintenance or source attribution, see [Sources and adaptations](references/sources.md); ordinary drafting needs no source lookup.

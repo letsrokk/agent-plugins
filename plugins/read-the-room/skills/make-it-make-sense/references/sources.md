@@ -32,6 +32,10 @@ Adaptations: user locale and document conventions take precedence over Google's 
 
 The plugin does not enforce the controlled dictionary, restricted verb forms, 20-word procedural or 25-word descriptive sentence limits, or six-sentence paragraph limit. These constraints would be too rigid across its channels. Treat crowded noun phrases as a reason to clarify, not to alter an exact technical name. Do not claim STE compliance.
 
+## Natural wording and presentation
+
+[Wikipedia's Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), read on December 5, 2026, informed the concrete-wording and presentation guidance. It is an advisory field guide for Wikipedia, not an authorship test or a universal style standard. The adaptation targets reader effort: supported facts, precise relationships, proportionate structure, and specific uncertainty. Ordinary punctuation, useful contrasts, and lists remain available. Evaluate the resulting writing with the [comparison scenarios](../../../tests/writing-scenarios.md), not detector scores or counts of forbidden words.
+
 ## Preservation during edits
 
 Keep universal decisions in `SKILL.md`, artifact-specific instructions in channel guides, and source detail here. Preserve factual and authorization boundaries, connecting words, natural voice, honest uncertainty, and necessary detail. Reduce duplicated instructions before shortening meaningful distinctions. Use the README-linked writing scenarios to check a proposed reduction; file size alone does not demonstrate equivalent guidance.

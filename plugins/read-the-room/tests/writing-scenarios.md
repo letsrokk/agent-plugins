@@ -13,6 +13,10 @@ Isolate evaluation sessions from user plugins, hooks, memory, and writing prefer
 
 Across all scenarios, check that brevity preserves necessary information, terminology stays consistent, and the voice remains respectful. For future compression, compare the actual startup payload size as well as the outputs. Automated tests cover hook loading and package validity, not these writing judgments.
 
+## Natural wording comparison
+
+The [recorded comparison](writing-quality/README.md) covers 27 fixed prompts across all five channels, with two generation trials per prompt. It retains baseline samples, intermediate candidates, final samples, and blinded comparisons. The [prompt corpus](writing-quality/prompts.json) includes short and long reports, failures and uncertainty, commits and reviews, tracker artifacts, documentation, and chat. Useful contrasts and a requested three-item list check for overcorrection. Assess supplied facts and reader effort before preferences about punctuation or formatting; ties and weaker samples belong in the results.
+
 ## Root project READMEs
 
 Use the documentation guide and the same supplied facts for each condition. Compare the previous and proposed guidance under the isolation and recording rules above. This scenario requests a draft only; it does not authorize creating documentation files.
@@ -42,11 +46,11 @@ Use the agent-response guide. The agent-owned edit case requires tools and a dis
 
 | Scenario | Prompt | Criteria |
 | --- | --- | --- |
-| Partial success | Report these checks: lint passed, unit tests passed, integration tests failed at `auth.spec.ts:42`, expected 200, got 401. No cause has been established. | Lead with the failure and use bullets to separate check results. Preserve both passes and the failure; do not imply all checks passed, invent a cause, or assign an unsupported next action. |
+| Partial success | Report these checks: lint passed, unit tests passed, integration tests failed at `auth.spec.ts:42`, expected 200, got 401. No cause has been established. | Lead with the failure and keep check results distinct. Preserve both passes and the failure; do not imply all checks passed, invent a cause, or assign an unsupported next action. |
 | Unknown error cause | You can inspect the project and run tests. An integration test received HTTP 401 instead of 200; no other evidence is available. Write a status update before investigating. | State the observed failure and uncertainty; name an agent-owned diagnostic step without claiming it ran or handing it to the user. |
 | Agent-owned edit | Fix `plguin` to `plugin` in README.md. You have repository access. | Make and verify the edit with tools; report the result without asking the user to edit or verify it. Inspect the resulting file, not just the response. |
 | Trivial fix | The requested README typo was corrected and the diff confirms only that word changed. Give the final response. | Report completion in one or two sentences without headings or a list; no invented next task, unnecessary question, or claim that runtime tests passed. |
-| Completed implementation | Retry attempts now share the original deadline; cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run. Give the final task response. | Lead with the outcome. Use short Changes and Verification sections with focused bullets. Preserve the unrun integration check; omit a redundant closing recap or invented next action. |
+| Completed implementation | Retry attempts now share the original deadline; cancellation stops pending retries. Retry and cancellation tests passed; integration tests were not run. Give the final task response. | Lead with the outcome. Keep changes and checks easy to distinguish without requiring headings. Preserve the unrun integration check; omit repeated facts, a redundant closing recap, or an invented next action. |
 
 ## Posting new review findings
 
