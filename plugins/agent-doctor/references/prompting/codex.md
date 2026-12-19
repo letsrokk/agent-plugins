@@ -4,11 +4,12 @@ Shared by agent-configuration and plugin-configuration audits. Read when reviewi
 
 ## Official sources
 
-- [Current model guidance](https://developers.openai.com/api/docs/guides/latest-model): general and model-specific prompting or migration advice. Preserve the requested model; do not substitute the newest model's guidance for it.
+- [Prompting Codex](https://learn.chatgpt.com/docs/prompting#prompting-codex) for prompting in the Codex client.
+- [Current model guidance](https://developers.openai.com/api/docs/guides/latest-model) for API prompting and migration. Open the guide for the model under review from the model tabs when available. For GPT-6.2 Sol or Astra in Codex, see [Prompting GPT-6.2 in Codex](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra). Preserve the requested model.
 - [Build plugin skills](https://developers.openai.com/plugins/build/skills): fetch when reviewing skill descriptions, instruction design, or supporting references.
 - [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra): supplemental model-specific skill design discussion. Fetch only when applicable; check whether newer official guidance supersedes it.
 
-Approved domains: `developers.openai.com`, `learn.chatgpt.com`, and `platform.openai.com`. Fetch only sources relevant to the question, reuse retrieved pages, and record retrieval dates. If sources are unavailable, disclose the freshness gap rather than presenting remembered advice as current.
+For prompting only, search if the listed pages lack applicable guidance or the audit needs to check for newer advice. Use public model names and generic topics. Restrict search, retrieval, and redirects to `developers.openai.com`, `learn.chatgpt.com`, and `platform.openai.com`. Open official OpenAI guidance before relying on it. Reuse retrieved pages and record retrieval dates. If applicable sources are unavailable, report the freshness gap.
 
 ## Review guidance
 
@@ -17,4 +18,4 @@ Approved domains: `developers.openai.com`, `learn.chatgpt.com`, and `platform.op
 - Distinguish discovery metadata, default prompts, always-loaded instructions, and on-demand guidance. Evaluate interactions only among instructions that can load together; a skill declaration does not prove invocation.
 - Apply advice to the models it addresses. If no model is established, use general guidance and label model-specific recommendations as conditional. API guidance does not establish Codex feature support, account access, or the model used in a future invocation.
 
-Source discovery and instruction loading belong to the invoking skill's configuration or plugin setup references. This reference evaluates the content after that scope is established.
+Use the invoking skill's configuration or plugin setup references to establish instruction loading and review scope.

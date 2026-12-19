@@ -4,11 +4,11 @@ Shared by agent-configuration and plugin-configuration audits. Read when reviewi
 
 ## Official sources
 
-- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): current prompting advice. Apply each recommendation only to the models and features it addresses.
+- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) for current prompting advice. When the model under review has a guide in the model-specific table, open that guide for behavior specific to that model.
 - [Prompt-engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview): fetch only when deciding whether prompting addresses the reported problem.
 - [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): fetch when reviewing skill descriptions, instruction design, or supporting references.
 
-Approved domains: `code.claude.com`, `platform.claude.com`, and `docs.anthropic.com`. Fetch only sources relevant to the question, reuse retrieved pages, and record retrieval dates. If sources are unavailable, disclose the freshness gap rather than presenting remembered advice as current.
+For prompting only, search if the listed pages lack applicable guidance or the audit needs to check for newer advice. Use public model names and generic topics. Restrict search, retrieval, and redirects to `code.claude.com`, `platform.claude.com`, and `docs.anthropic.com`. Open official Anthropic guidance before relying on it. Reuse retrieved pages and record retrieval dates. If applicable sources are unavailable, report the freshness gap.
 
 ## Review guidance
 
@@ -19,4 +19,4 @@ For model-specific prompting or context-engineering advice, also use the [Claude
 - For skills, evaluate meaningful descriptions, reference depth, and the amount of context loaded for the task. Treat authoring recommendations as guidance unless the host defines a hard requirement; do not insist on examples, XML tags, or a fixed template for every prompt.
 - Preserve explicit model choices. If no model is established, use general guidance and label model-specific recommendations as conditional. API guidance does not establish Claude Code feature support, account access, or runtime effectiveness.
 
-Source discovery and instruction loading belong to the invoking skill's configuration or plugin setup references. This reference evaluates the content after that scope is established.
+Use the invoking skill's configuration or plugin setup references to establish instruction loading and review scope.
