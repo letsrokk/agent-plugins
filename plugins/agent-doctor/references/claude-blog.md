@@ -1,13 +1,15 @@
 # Claude blog guidance
 
-Use https://claude.dev/blog/ as a supplemental source for Claude harness setup and model-specific prompting advice. Load this reference only when the audit needs those topics; skip it for package structure alone.
+Use Anthropic's https://claude.dev/blog/ as a supplemental source for Claude harness setup and model-specific prompting advice. Load this reference only when the audit needs those topics.
 
 ## Discovery
 
 Open a relevant known article directly. To find newer or more specific guidance, search only `site:claude.dev/blog/` using public model or generation names and the topic under review, such as `Claude Code context configuration` or `Opus prompting`. Never include local paths, configuration content, or private task details. Fetch the article before relying on it; search snippets are not evidence. Keep blog retrieval and redirects within `claude.dev`; use the invoking reference's approved documentation sources for corroboration.
 
-Starting points, subject to retrieval and applicability checks:
+Start with the article that matches the question.
 
+- [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) for `CLAUDE.md` instructions and long-running Claude Code setup.
+- [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) for fixed workflows and workarounds inherited from earlier models.
 - [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)
 - [Getting the most out of Opus 5.5](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/)
 
