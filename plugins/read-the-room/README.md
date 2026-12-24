@@ -82,11 +82,11 @@ For example, ask “Draft a concise pull request description” and the reminder
 
 Skills guide the agent's writing; they do not intercept outgoing messages. Drafting an external artifact does not authorize posting it, changing workflow state, or resolving a discussion.
 
-The root manifest retains Agent Plugins v1 metadata but omits `$schema` to select native Codex loading: Codex 0.153.4 otherwise skips hooks and ignores native MCP configuration. See the [manifest compatibility rules](../../docs/plugin-development.md#choosing-portable-or-native-loading).
+The root manifest retains Agent Plugins v1 metadata but omits `$schema` to select native Codex loading: Codex 0.153.4 otherwise skips hooks and ignores native MCP configuration. See the [manifest compatibility rules](https://github.com/letsrokk/agent-plugins/blob/main/docs/plugin-development.md#choosing-portable-or-native-loading).
 
 ## Additional harnesses
 
-For experimental Copilot CLI, Grok Build, OpenCode, and Pi installation, follow the [agent setup instructions](../../README.md#connect-your-agent). Keep the complete plugin package and Node.js 24 or later available.
+For experimental Copilot CLI, Grok Build, OpenCode, and Pi installation, follow the [agent setup instructions](https://github.com/letsrokk/agent-plugins/blob/main/README.md#connect-your-agent). Keep the complete plugin package and Node.js 24 or later available.
 
 ### Copilot CLI
 

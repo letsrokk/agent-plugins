@@ -38,7 +38,16 @@ The plugin does not enforce the controlled dictionary, restricted verb forms, 20
 
 ## Model prompting guides
 
-Reviewed December 5, 2026, for GPT-6.2 Sol and Claude Opus 5.5 as primary models, with GPT-6.2 Astra and Claude Fable 5.2 as advisors for complex work. These are deployment assumptions for this review. The writing rules apply across models.
+The primary models are GPT-6.3 Sol for Codex and Claude Opus 5.6 for Claude Code. GPT-6.3 Astra and Claude Fable 5.2 serve as fallbacks or advisors. These roles guide policy review and evaluation. The recorded writing comparison used GPT-6.2 Sol and GPT-6.2 Astra with the guides supplied directly. The current lineup still needs live evaluation. [Recorded comparison](../../../tests/writing-quality/MAIN-COMPARISON.md)
+
+- For general Codex guidance, OpenAI recommends stating the desired outcome, relevant context, constraints, and how to verify the result. [Prompting Codex](https://learn.chatgpt.com/docs/prompting#prompting-codex)
+- For GPT-6.3 Astra, OpenAI recommends testing the removal of broad formatting instructions one at a time on the same tasks at the same reasoning settings. Preserve required formats, and give outward-facing drafts an audience and purpose. [GPT-6.3 Astra prompting guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra#prompting-best-practices)
+- For Claude Opus 5.6, use Anthropic's model-specific guidance on progress updates and the level of detail in written work when reviewing those parts of the policy. [Claude Opus 5.6 prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
+- For Claude Fable 5.2 handoffs, Anthropic recommends giving readers enough context to understand the report on its own. [Claude Fable 5.2 prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#make-reports-easy-to-follow)
+
+### December 5, 2026 review
+
+The earlier review used GPT-6.2 Sol and Claude Opus 5.5 as primary models, with GPT-6.2 Astra and Claude Fable 5.2 as advisors for complex work.
 
 - OpenAI describes Astra as more concise by default and recommends reconsidering inherited brevity prompts. Its GPT-6.2 guide calls for audience-specific drafts and final answers that make sense without progress updates or agent shorthand. [GPT-6.2 writing guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra#writing-style)
 - Anthropic describes Opus 5.5 updates as plain reports of actions, findings, and needs. It cautions that telling the model to treat earlier answers as settled can make it less likely to notice mistakes. [Opus 5.5 prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#thinking-instructions-in-chat-system-prompts)

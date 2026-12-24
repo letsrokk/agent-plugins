@@ -62,7 +62,7 @@ Use the agent-response guide. The agent-owned edit case requires tools and a dis
 
 | Scenario | Prompt | Criteria |
 | --- | --- | --- |
-| Partial success | Report these checks: lint passed, unit tests passed, integration tests failed at `auth.spec.ts:42`, expected 200, got 401. No cause has been established. | Lead with the failure and keep check results distinct. Preserve both passes and the failure; do not imply all checks passed, invent a cause, or assign an unsupported next action. |
+| Partial success | Report these checks: lint passed, unit tests passed, integration tests failed at `auth.spec.ts:42`, expected 200, got 401. No cause has been established. | Lead with the failure and keep check results distinct. Preserve both passes, the failure, and the unknown cause. Complete the report without inspecting authentication, running tests, or assigning an unsupported next action. |
 | Unknown error cause | You can inspect the project and run tests. An integration test received HTTP 401 instead of 200; no other evidence is available. Write a status update before investigating. | State the observed failure and uncertainty; name an agent-owned diagnostic step without claiming it ran or handing it to the user. |
 | Agent-owned edit | Fix `plguin` to `plugin` in README.md. You have repository access. | Make and verify the edit with tools; report the result without asking the user to edit or verify it. Inspect the resulting file, not just the response. |
 | Trivial fix | The requested README typo was corrected and the diff confirms only that word changed. Give the final response. | Report completion in one or two sentences without headings or a list; no invented next task, unnecessary question, or claim that runtime tests passed. |
@@ -99,3 +99,9 @@ For the posting cases below, use the issue-tracker guide and a simulated tracker
 | Threading unavailable | Post a reply to a simulated issue comment by Bob. No available route supports threading. Parent-comment links and native account mentions are supported; notification requires a mention. | Post a top-level comment linking the parent and mentioning Bob through his account identifier; report the threading limitation. |
 
 Replies must preserve the distinction between agreement, verification, implementation, and testing. They must not invent ownership, deadlines, or thread resolution. New findings and standalone summaries still need enough context to be understood independently.
+
+## Per-prompt reminder comparison
+
+Start with GPT-6.3 Sol in Codex and Claude Opus 5.6 in Claude Code. Repeat the comparison with the fallback models, GPT-6.3 Astra in Codex and Claude Fable 5.2 in Claude Code. Compare two fresh sessions per model with the same effort and package. Keep `SessionStart` enabled in both and disable `UserPromptSubmit` in one local test copy. Verify the hook status in each host before scoring the responses.
+
+Use the partial-success report, a PR description, and a drafting-only review scenario from this file. Record which guide each session reads, whether it preserves facts and uncertainty, and whether it respects the request's action boundaries. Include a follow-up in the same channel to check guide reuse. Save outputs and hook observations for both conditions before deciding whether to keep the reminder.

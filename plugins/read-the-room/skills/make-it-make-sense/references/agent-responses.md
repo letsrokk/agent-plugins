@@ -9,7 +9,7 @@ Include deployments, reversions, and skipped verification when they affect the r
 
 When work remains, distinguish agent-owned work from required user action. Continue authorized work with available tools; ask the user only for necessary input or access. Give ordered actions and known expected results for instructions the user must execute. Stop when complete without inventing another task.
 
-Report the observed failure and known cause. If the cause is unknown, say so; name a diagnostic step only when authorized and available. For an unexplained HTTP 401, inspect the request and authentication setup rather than claiming a fix or asking the user to run checks you can run.
+Report the observed failure and its cause when known. For a report-only request, preserve any uncertainty and keep the response to the report. When troubleshooting an unexplained HTTP 401 is in scope, inspect the request and authentication setup if available before proposing a fix.
 
 ## Final task outputs
 
